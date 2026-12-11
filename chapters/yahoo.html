@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PC8KNJ6FE8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PC8KNJ6FE8');</script>
+<title>The real auction · Patrick R. Jordan</title>
+<meta name="description" content="Chapter III, 2010 to 2012: real-time bidding and reserve pricing at Yahoo! Labs.">
+<link rel="canonical" href="https://patrickrjordan.com/chapters/yahoo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The real auction · Patrick R. Jordan">
+<meta property="og:description" content="Chapter III, 2010 to 2012: real-time bidding and reserve pricing at Yahoo! Labs.">
+<meta property="og:url" content="https://patrickrjordan.com/chapters/yahoo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and exact: a chapter of a monograph, the move from simulated markets to real ones
+   IDEA the trading desk's day chart: one campaign's spend against plan across 24 hours, the instrument an ad scientist watches
+   PICTURE a live pacing simulation: traffic curve, planned spend, actual spend with and without the pacing controller; a second figure splits credit for a sale across a funnel of ads
+   COLOUR the series' white ground, black ink, concrete planes; safety yellow for the controlled path and for my own work; night #1a1a19
+   TYPE Hanken Grotesk for display, labels and data; Newsreader for narrative prose
+   LAYOUT laptop: title and lede across the top, the day chart wide with readouts and controls at its right; phone: title, chart, controls, then one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe7);--mute:light-dark(#5d5d58,#a3a29b);--plane:light-dark(#efefeb,#242422);--plane2:light-dark(#d8d8d4,#33332f);--rule:light-dark(#c9c9c4,#3b3b38);--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);font:500 14px/1 "Hanken Grotesk",system-ui,sans-serif;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;height:56px}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}
+nav .home{font-weight:800;font-size:16px}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;color:var(--mute)}
+h1{font:800 clamp(36px,4.6vw,58px)/1.02 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font:800 clamp(28px,3.2vw,40px)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+h3{font:700 19px/1.25 "Hanken Grotesk",sans-serif;margin:0 0 8px}
+p{margin:0 0 1em;max-width:36em}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.when{font:700 15px/1.3 "Hanken Grotesk",sans-serif;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.when span{background:var(--plane);padding:5px 9px;border-radius:3px;font-weight:500}
+.lede{font-size:clamp(17px,1.5vw,19px);margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);background:var(--plane);border-radius:4px;padding:clamp(12px,2vw,28px)}
+.fig{position:relative;min-height:400px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--plane);stroke-width:4px}
+svg .m{fill:var(--mute);font-weight:500}
+.panel{font:400 15px/1.45 "Hanken Grotesk",sans-serif;display:flex;flex-direction:column;gap:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stats div{background:var(--bg);padding:10px 12px}
+.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.stats small{color:var(--mute);font-size:13px}
+.lbl{font-weight:700;font-size:13px;color:var(--mute);margin-bottom:6px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1 "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+button:hover{background:var(--plane2)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;border-radius:0}
+.seg button+button{border-left:1px solid var(--ink)}
+.note{font:500 13px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute);margin-top:10px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.q{border-top:2px solid var(--ink);padding-top:16px;font:400 15px/1.5 "Hanken Grotesk",sans-serif}
+.q .src{display:block;font-size:13px;color:var(--mute);margin-top:10px;border-left:3px solid var(--hi);padding-left:10px}
+.q p{margin:0 0 8px}
+.attr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.funnel{display:flex;flex-direction:column;gap:10px;font:500 14px/1.3 "Hanken Grotesk",sans-serif}
+.frow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.frow .bar{height:26px;background:var(--plane);border-radius:2px;position:relative;overflow:hidden}
+.frow .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .5s}
+.frow.last .bar i{background:var(--hi);outline:1px solid var(--ink)}
+.frow b{text-align:right;font-variant-numeric:tabular-nums}
+.tl .row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font:400 15px/1.45 "Hanken Grotesk",sans-serif}
+.tl .row b{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.tl .row.me{background:linear-gradient(90deg,var(--hi) 0 6px,transparent 6px);padding-left:18px;margin-left:-18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px)}
+.confirm{display:inline-flex;gap:8px;align-items:center;font:500 13px/1.3 "Hanken Grotesk",sans-serif;background:var(--plane);padding:6px 10px;border-radius:3px}
+.confirm::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hi);outline:1px solid var(--ink)}
+.coda{background:var(--ink);color:var(--bg)}
+.coda .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.coda a.btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:1px solid currentColor;padding:0 16px;border-radius:3px;font:600 15px/1 "Hanken Grotesk",sans-serif;margin:0 8px 8px 0}
+.coda a.btn:hover{background:var(--hi);color:#111;border-color:var(--hi)}
+.srcs{font:400 14px/1.5 "Hanken Grotesk",sans-serif;color:var(--mute);columns:2 320px;column-gap:40px;padding-left:18px}
+.srcs li{margin-bottom:6px;break-inside:avoid}
+.srcs a{overflow-wrap:anywhere}
+@media(max-width:900px){.head,.coda .wrap,.two,.attr{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}.frow{grid-template-columns:6.5em minmax(0,1fr) 3em}nav .links{gap:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="#top">Patrick R. Jordan</a><div class="links"><a href="#pace">Pacing</a><a href="#questions">The questions</a><a href="#credit">Credit</a><a href="#field">The field</a></div></div></nav>
+
+<header class="band" id="top" style="padding-bottom:20px"><div class="wrap head">
+  <div>
+    <div class="when">The real auction <span>Yahoo! Labs</span><span>2010 to 2012</span></div>
+    <h1>When the market is real, every bid spends money</h1>
+  </div>
+  <p class="lede">After Michigan I joined Yahoo! Labs as a scientist in JC Mao's advertising sciences organization, and served as science lead on display advertising projects: a real-time bidding stack, automated reserve pricing, ad exchange validation and multiple attribution. The questions from the Ad Auctions game came back with real advertisers, real budgets and real money behind every bid. I worked with many great people at Yahoo! Labs, and it was where I first worked with Eren Manavoglu and Rukmini Iyer, whom I would keep working with throughout my time at Microsoft.</p>
+</div></header>
+
+<section class="band" id="pace" style="padding-top:0"><div class="wrap">
+  <div class="stage">
+    <div class="fig" id="fig" role="img" aria-label="Chart of one day of an ad campaign. Grey area is ad traffic by hour, the dashed line is the planned spend, and the yellow line is actual spend. Without pacing the budget runs out by midday; with pacing actual spend follows the plan."><svg id="svg"></svg></div>
+    <div class="panel">
+      <div>
+        <h3>One campaign, one day</h3>
+        <p style="margin:6px 0 0;font-size:15px">An advertiser sets a daily budget and wants it spent evenly. Traffic does not cooperate: it surges in the evening and changes without warning. A bidder that ignores pacing spends everything by midday and misses the best audiences. A pacing controller watches spend against plan and adjusts its bids each hour.</p>
+      </div>
+      <div class="stats">
+        <div><b id="sOut">–</b><small>budget gone at</small></div>
+        <div><b id="sDev">–</b><small>worst gap from plan</small></div>
+      </div>
+      <div><div class="lbl">Bidder</div><div class="seg" role="group" aria-label="Bidder"><button id="bN" aria-pressed="false">No pacing</button><button id="bP" aria-pressed="true">Pacing controller</button></div></div>
+      <div><div class="lbl">Traffic</div><div class="ctrls"><button id="tS">Surprise surge</button><button id="tR">New day</button></div></div>
+    </div>
+  </div>
+  <p class="note">An illustration with invented traffic, not Yahoo's system. The controller follows the idea in our 2012 bid pacing filing: update a pacing parameter from current spend and the forecast supply for the rest of the period, so realised spend tracks the advertiser's plan.</p>
+</div></section>
+
+<section class="band" id="questions" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Six questions a real ad market asks</h2>
+  <p>Each one started as a theoretical puzzle and ended as a decision a production system makes millions of times a day.</p>
+  <div class="qs" id="qs"></div>
+</div></section>
+
+<section class="band" id="credit" style="border-top:1px solid var(--rule)"><div class="wrap attr">
+  <div>
+    <h2>Who sold the shoes?</h2>
+    <p>A shopper sees a display ad on Monday, searches on Wednesday, clicks a retargeting ad on Friday and buys. Pay-per-conversion advertising pays for the sale, so someone has to decide which ads earned it. The standard answer then was the last ad shown.</p>
+    <p>With Mahdian, Vassilvitskii and Vee, I showed that last-ad attribution makes allocation inefficient, because buyers move through a funnel and rarely buy because of one ad alone. We modelled how a sequence of impressions leads to a conversion, solved for the efficient allocation, and paired it with payments that keep advertisers honest and treat publishers fairly.</p>
+    <div class="ctrls" style="margin-top:8px"><div class="seg" role="group" aria-label="Attribution rule"><button id="aL" aria-pressed="false">Last ad gets credit</button><button id="aF" aria-pressed="true">Credit across the funnel</button></div></div>
+  </div>
+  <div>
+    <div class="funnel" id="funnel"></div>
+    <p class="note">Illustrative credit shares for one purchase path, not results from the paper.</p>
+  </div>
+</div></section>
+
+<section class="band" id="field" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>How the market changed under us</h2>
+    <p>These were the years online advertising turned into a real-time market. Exchanges began auctioning single impressions in the milliseconds before a page loaded, advertisers started paying for outcomes instead of views, and user data became a currency of its own. The questions moved from economics seminars into serving systems.</p>
+    <p>One thread ran straight through from graduate school. David Pardoe, who led TacTex, our toughest rival in the Trading Agent Competition, was a co-inventor on the pacing work. And Yahoo's search advertising moved onto Microsoft's platform under the 2010 search alliance, the platform I would join next.</p>
+  </div>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band coda"><div class="wrap">
+  <h2 style="margin:0">Next: Bing Ads, and learning to lead</h2>
+  <div><p>From Yahoo! Labs to Microsoft's search ads marketplace, and from writing the models to building the teams that write them.</p><a class="btn" href="microsoft-advertising.html">Next chapter</a><a class="btn" href="michigan.html">Previous chapter</a><a class="btn" href="/">All chapters</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <h3>Sources</h3>
+  <ul class="srcs">
+    <li><a href="https://doi.org/10.1007/978-3-642-24829-0_5">Jordan, Mahdian, Vassilvitskii, Vee. The Multiple Attribution Problem in Pay-Per-Conversion Advertising. SAGT 2011</a></li>
+    <li><a href="https://cris.iucc.ac.il/en/publications/ad-auctions-with-data/">Fu, Jordan, Mahdian, Nadav, Talgam-Cohen, Vassilvitskii. Ad Auctions with Data. 2012</a></li>
+    <li><a href="https://www.gsb.stanford.edu/faculty-research/publications/lattice-games-economics-aggregators">Jordan, Nadav, Punera, Skrzypacz, Varghese. Lattice Games and the Economics of Aggregators. WWW 2012</a></li>
+    <li><a href="https://patents.google.com/patent/US20140006141">US 2014/0006141: bid pacing with pacing constraints for display advertising (filed 2012)</a></li>
+    <li><a href="https://patents.google.com/patent/US20130325589A1/en">US 2013/0325589: using campaign allocation optimisation results to calculate bids (filed 2012)</a></li>
+    <li>My professional profile, 2026: roles, dates and projects</li>
+    <li><a href="https://en.wikipedia.org/wiki/Jianchang_Mao">Jianchang Mao: Yahoo! Labs advertising sciences, then Microsoft (2012)</a></li>
+  </ul>
+  <p class="note">© 2026 Patrick R. Jordan · Opinions are my own.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const QS=[["What should the reserve price be?","In the Ad Auctions game, reserve scores turned out to be the most powerful lever a market designer has. At Yahoo the lever was real: I worked on algorithms that set reserve prices automatically for the exchange.","Science lead, automated reserve pricing; patent filing on calculating auction reserve prices"],
+["Can you trust what the exchange is doing?","A real-time bidding stack answers each impression in milliseconds, across many buyers. We built the bidding stack and the validation technology that checks an exchange behaves as designed, with offline experimentation to test changes before they touch money.","Science lead, real-time bidding stack and ad exchange validation"],
+["How should a campaign spend through the day?","Budgets are set per day, but traffic and prices change by the hour. A pacing controller turns the plan into bids, reacting to spend so far and forecast supply rather than trusting a long-range prediction.","2012 filing with Vassilvitskii, Mahdian, Leggetter, Krishnamurthy, Pardoe and Nadav"],
+["How do you bid for brand and performance at once?","Many display campaigns carry guaranteed delivery contracts and performance goals together. When an impression arrives, find the contracts it could satisfy, price each, and bid for the one that matters most.","2012 filing"],
+["Does more user data help the seller?","Targeting on gender, location or browsing history lets advertisers bid more precisely. In the optimal auction extra data always raises revenue; in the second-price auctions used in practice it can lower revenue, but only by a small constant factor.","Ad Auctions with Data, 2012, with Fu, Mahdian, Nadav, Talgam-Cohen and Vassilvitskii"],
+["How do content aggregators compete?","News and niche sites bundle content to save readers search effort. Modelled as a game on a lattice of interests, equilibria exist but are hard to compute; we gave a fast strategy, Frontier Descent, that guarantees positive profits for early entrants.","Lattice Games and the Economics of Aggregators, WWW 2012, with Nadav, Punera, Skrzypacz and Varghese"]];
+$("#qs").innerHTML=QS.map(q=>`<div class="q"><h3>${q[0]}</h3><p>${q[1]}</p><span class="src">${q[2]}</span></div>`).join("");
+
+const TL=[[2007,"Yahoo buys the Right Media ad exchange",0],[2009,"Pay-per-conversion and real-time bidding spread across display advertising",0],[2010,"Yahoo and Microsoft search alliance: Yahoo search ads move to Microsoft's platform",0],[2010,"January: I join Yahoo! Labs in Santa Clara as a scientist",1],[2011,"Multiple attribution in pay-per-conversion ads (SAGT)",1],[2012,"Ad auctions with data; lattice games (WWW); pacing and bidding filings",1],[2012,"JC Mao moves to lead Microsoft's advertising products and engineering, and Eren Manavoglu moves too; Rukmini Iyer had gone ahead. In July I join Microsoft as well",0]];
+$("#tl").innerHTML=TL.map(r=>`<div class="row ${r[2]?"me":""}"><b>${r[0]}</b><div>${r[1]}</div></div>`).join("");
+
+// Attribution figure
+const PATH=[["Display ad, Mon",[0,22]],["Search ad, Wed",[0,30]],["Video ad, Thu",[0,14]],["Retargeting, Fri",[100,34]]];
+let mode=1;
+function funnel(){$("#funnel").innerHTML=PATH.map((p,i)=>`<div class="frow ${i===PATH.length-1?"last":""}"><span>${p[0]}</span><div class="bar"><i style="width:${p[1][mode]}%"></i></div><b>${p[1][mode]}%</b></div>`).join("")+`<div class="frow"><span style="font-weight:700">Purchase</span><div></div><b></b></div>`}
+const seg=(a,b,fn)=>{a.onclick=()=>{a.setAttribute("aria-pressed","true");b.setAttribute("aria-pressed","false");fn()}};
+seg($("#aL"),$("#aF"),()=>{mode=0;funnel()});seg($("#aF"),$("#aL"),()=>{mode=1;funnel()});
+funnel();
+
+// Pacing simulation: 96 quarter-hours
+let seed=21;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const T=96,BUDGET=1000;let traffic=[],surge=false,paced=true;
+function newDay(){traffic=[];const ph=rnd()*6.28;for(let t=0;t<T;t++){const h=t/4;const base=.35+.4*Math.exp(-((h-12.5)**2)/18)+.75*Math.exp(-((h-20.5)**2)/6)+.08*Math.sin(h*1.3+ph);traffic.push(Math.max(.08,base*(1+(rnd()-.5)*.25)))}surge=false}
+const forecast=()=>traffic.map((v,t)=>{const h=t/4;return .35+.4*Math.exp(-((h-12.5)**2)/18)+.75*Math.exp(-((h-20.5)**2)/6)});
+function simulate(){const tr=traffic.map((v,t)=>surge&&t>=36&&t<52?v*2.4:v);const fc=forecast();const fcTot=fc.reduce((a,b)=>a+b,0);
+ const plan=[];let acc=0;for(let t=0;t<T;t++){acc+=fc[t]/fcTot*BUDGET;plan.push(acc)}
+ const spend=[];let s=0,alpha=1,out=null;const greedyRate=BUDGET/(fcTot*.42);
+ for(let t=0;t<T;t++){let want;
+  if(paced){const remainF=fc.slice(t).reduce((a,b)=>a+b,0);const target=(BUDGET-s)/Math.max(remainF,1e-6);alpha=.6*alpha+.4*target/greedyRate;alpha=Math.max(0,Math.min(1.5,alpha));want=tr[t]*greedyRate*alpha}
+  else want=tr[t]*greedyRate;
+  const got=Math.min(want,BUDGET-s);s+=got;spend.push(s);if(out===null&&s>=BUDGET-1e-6)out=t}
+ let dev=0;for(let t=0;t<T;t++)dev=Math.max(dev,Math.abs(spend[t]-plan[t]));
+ return{tr,plan,spend,out,dev}}
+const fig=$("#fig"),svg=$("#svg");
+function draw(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const small=W<520;
+ const m={l:small?40:52,r:small?10:18,t:16,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b;const r=simulate();
+ const X=t=>m.l+t/(T-1)*iw,Y=v=>m.t+ih-v/BUDGET*ih;const trMax=Math.max(...r.tr)*1.1,YT=v=>m.t+ih-v/trMax*ih*.45;
+ let o="";
+ o+=`<path d="M${X(0)} ${YT(0)} ${r.tr.map((v,t)=>`L${X(t)} ${YT(v)}`).join(" ")} L${X(T-1)} ${YT(0)} Z" fill="var(--plane2)"/>`;
+ for(const v of[0,250,500,750,1000])o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v===1000?"100%":v===0?"0":v/10+"%"}</text>`;
+ for(let h=0;h<=24;h+=small?6:3)o+=`<text class="m" x="${X(Math.min(T-1,h*4))}" y="${H-14}" text-anchor="middle">${h===24?"24h":h===0?"0h":h}</text>`;
+ o+=`<path d="${r.plan.map((v,t)=>(t?"L":"M")+X(t)+" "+Y(v)).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+ o+=`<path d="${r.spend.map((v,t)=>(t?"L":"M")+X(t)+" "+Y(v)).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/><path d="${r.spend.map((v,t)=>(t?"L":"M")+X(t)+" "+Y(v)).join(" ")}" fill="none" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round"/>`;
+ if(surge)o+=`<rect x="${X(36)}" y="${m.t}" width="${X(52)-X(36)}" height="${ih}" fill="var(--hi)" opacity=".12"/><text x="${X(44)}" y="${m.t+16}" text-anchor="middle">Surprise surge</text>`;
+ if(!small){o+=`<text x="${X(30)}" y="${Y(r.plan[30])-12}" text-anchor="middle">Plan</text><text x="${X(88)}" y="${YT(r.tr[88])-8}" text-anchor="end" class="m">Traffic</text>`;const lt=r.out!==null?Math.min(r.out,T-1):66;o+=`<text x="${Math.min(X(lt)+12,W-m.r-100)}" y="${Math.max(m.t+30,Y(r.spend[lt])+22)}">Actual spend</text>`}
+ svg.innerHTML=o;
+ const hh=t=>{const h=Math.floor(t/4),mm=(t%4)*15;return String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0")};
+ $("#sOut").textContent=r.out!==null&&r.out<T-2?hh(r.out+1):"end of day";$("#sDev").textContent=Math.round(r.dev/BUDGET*100)+"% of budget";
+}
+seg($("#bN"),$("#bP"),()=>{paced=false;draw()});seg($("#bP"),$("#bN"),()=>{paced=true;draw()});
+$("#tS").onclick=()=>{surge=!surge;$("#tS").setAttribute("aria-pressed",surge);draw()};
+$("#tR").onclick=()=>{newDay();$("#tS").setAttribute("aria-pressed","false");draw()};
+newDay();
+const ro=new ResizeObserver(draw);ro.observe(fig);draw();
+}
+</script>
+</body>
+</html>

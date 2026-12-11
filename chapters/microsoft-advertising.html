@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PC8KNJ6FE8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PC8KNJ6FE8');</script>
+<title>The search marketplace · Patrick R. Jordan</title>
+<meta name="description" content="Chapter IV, 2012 to 2021: search auctions and auto-bidding at Microsoft Advertising.">
+<link rel="canonical" href="https://patrickrjordan.com/chapters/microsoft-advertising.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The search marketplace · Patrick R. Jordan">
+<meta property="og:description" content="Chapter IV, 2012 to 2021: search auctions and auto-bidding at Microsoft Advertising.">
+<meta property="og:url" content="https://patrickrjordan.com/chapters/microsoft-advertising.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and exact: a chapter of a monograph, nine years tuning a live marketplace and learning to lead
+   IDEA the marketplace tuning console: a results page and the revenue versus user value frontier side by side
+   PICTURE a live auction lab: a sample results page re-ranks as the quality weight, reserve and ad count change; a frontier chart plots every setting, with the current one in yellow
+   COLOUR the series' white ground, black ink, concrete planes; safety yellow for the chosen setting and my own milestones; night #1a1a19
+   TYPE Hanken Grotesk for display, labels and data; Newsreader for narrative prose
+   LAYOUT laptop: title and lede across the top; the lab as a wide panel, results page left, frontier right, controls under; phone: title, frontier, controls, page */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe7);--mute:light-dark(#5d5d58,#a3a29b);--plane:light-dark(#efefeb,#242422);--plane2:light-dark(#d8d8d4,#33332f);--rule:light-dark(#c9c9c4,#3b3b38);--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);font:500 14px/1 "Hanken Grotesk",system-ui,sans-serif;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;height:56px}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}
+nav .home{font-weight:800;font-size:16px}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;color:var(--mute)}
+h1{font:800 clamp(36px,4.6vw,58px)/1.02 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font:800 clamp(28px,3.2vw,40px)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+h3{font:700 19px/1.25 "Hanken Grotesk",sans-serif;margin:0 0 8px}
+p{margin:0 0 1em;max-width:36em}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.when{font:700 15px/1.3 "Hanken Grotesk",sans-serif;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.when span{background:var(--plane);padding:5px 9px;border-radius:3px;font-weight:500}
+.lede{font-size:clamp(17px,1.5vw,19px);margin:0}
+.lab{background:var(--plane);border-radius:4px;padding:clamp(12px,2vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px)}
+.serp{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;font:400 14px/1.4 "Hanken Grotesk",sans-serif;display:flex;flex-direction:column;gap:10px;min-height:400px}
+.serp .q{display:flex;gap:8px;align-items:center;border:1px solid var(--rule);border-radius:20px;padding:8px 14px;font-weight:500}
+.serp .q::before{content:"";width:12px;height:12px;border:2px solid var(--mute);border-radius:50%}
+.ad{border-left:4px solid var(--hi);padding:4px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.ad b{font-weight:700}
+.ad small{color:var(--mute);font-size:13px}
+.ad .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;color:var(--mute)}
+.org{padding:4px 10px;color:var(--mute)}
+.org i{display:block;height:9px;background:var(--plane2);border-radius:2px;margin:5px 0}
+.right{display:flex;flex-direction:column;gap:16px}
+.fig{position:relative;min-height:320px;flex:1}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--plane);stroke-width:4px}
+svg .m{fill:var(--mute);font-weight:500}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font:500 14px/1.3 "Hanken Grotesk",sans-serif}
+.ctl label{display:flex;flex-direction:column;gap:6px}
+.ctl output{font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:#111;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);font:400 13px/1.3 "Hanken Grotesk",sans-serif}
+.stats div{background:var(--bg);padding:8px 10px}
+.stats b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats small{color:var(--mute)}
+.note{font:500 13px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute);margin-top:10px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin-top:24px}
+.rung{background:var(--plane);border-top:3px solid var(--ink);padding:14px;font:400 14px/1.45 "Hanken Grotesk",sans-serif;display:flex;flex-direction:column;gap:6px}
+.rung b{font-size:13px;color:var(--mute);font-weight:600}
+.rung h3{font-size:17px;margin:0}
+.rung.mgr{border-top-color:var(--hi);border-top-width:6px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:28px}
+.work div{border-top:2px solid var(--ink);padding-top:14px;font:400 15px/1.5 "Hanken Grotesk",sans-serif}
+.work p{margin:0}
+.big{font:800 clamp(40px,5vw,64px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.03em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px)}
+.tl .row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font:400 15px/1.45 "Hanken Grotesk",sans-serif}
+.tl .row b{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.tl .row.me{background:linear-gradient(90deg,var(--hi) 0 6px,transparent 6px);padding-left:18px;margin-left:-18px}
+.coda{background:var(--ink);color:var(--bg)}
+.coda .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.coda a.btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:1px solid currentColor;padding:0 16px;border-radius:3px;font:600 15px/1 "Hanken Grotesk",sans-serif;margin:0 8px 8px 0}
+.coda a.btn:hover{background:var(--hi);color:#111;border-color:var(--hi)}
+.srcs{font:400 14px/1.5 "Hanken Grotesk",sans-serif;color:var(--mute);columns:2 320px;column-gap:40px;padding-left:18px}
+.srcs li{margin-bottom:6px;break-inside:avoid}
+.srcs a{overflow-wrap:anywhere}
+@media(max-width:900px){.head,.coda .wrap,.two{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}.serp{order:2;min-height:0}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.work{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr)}.work,.ladder{grid-template-columns:minmax(0,1fr)}.stats b{font-size:18px}nav .links{gap:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="#top">Patrick R. Jordan</a><div class="links"><a href="#lab">The auction</a><a href="#lead">Leading</a><a href="#work">The work</a><a href="#field">The field</a></div></div></nav>
+
+<header class="band" id="top" style="padding-bottom:20px"><div class="wrap head">
+  <div>
+    <div class="when">The search marketplace <span>Microsoft, Bing Ads</span><span>2012 to 2021</span></div>
+    <h1>Tuning a market that never closes</h1>
+  </div>
+  <p class="lede">In July 2012 I joined Microsoft's search advertising marketplace, the auction behind every ad on Bing and, through the search alliance, Yahoo. Over nine years I went from senior scientist to partner scientist manager, leading the teams that designed its auctions, tuned its parameters and built the bidding strategies advertisers relied on.</p>
+</div></header>
+
+<section class="band" id="lab" style="padding-top:0"><div class="wrap">
+  <div class="lab">
+    <div class="serp" aria-live="polite">
+      <div class="q" id="query">running shoes</div>
+      <div id="ads"></div>
+      <div class="org">Organic results<i></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:70%"></i></div>
+    </div>
+    <div class="right">
+      <div><h3 style="margin:0 0 4px">Every query is an auction</h3><p style="margin:0;font:400 15px/1.45 'Hanken Grotesk',sans-serif">In this simplified textbook version, ads are ranked by bid times a quality score, and each pays just enough to keep its place. Production auctions weigh quality in more refined ways. How much weight quality gets, how high the reserve sits and how many ads may show decide who wins, what they pay, and whether searchers are well served. Each dot is one setting, scored over 400 sample queries.</p></div>
+      <div class="fig" id="fig" role="img" aria-label="Scatter of marketplace settings: revenue on the vertical axis, value to searchers on the horizontal. The current setting is highlighted in yellow."><svg id="svg"></svg></div>
+      <div class="stats"><div><b id="sRev">–</b><small>revenue per 1,000 searches</small></div><div><b id="sUtil">–</b><small>value to searchers</small></div><div><b id="sAds">–</b><small>ads per page</small></div></div>
+      <div class="ctl">
+        <label>Quality weight <output id="oQ"></output><input type="range" id="rQ" min="0" max="2" step="0.25" value="1"></label>
+        <label>Reserve score <output id="oR"></output><input type="range" id="rR" min="0" max="1.2" step="0.15" value="0.3"></label>
+        <label>Max ads on top <output id="oK"></output><input type="range" id="rK" min="1" max="4" step="1" value="3"></label>
+      </div>
+    </div>
+  </div>
+  <p class="note">A toy marketplace with invented advertisers, bids and click rates; values are relative. The levers are the real ones named in my work: quality-weighted ranking and pricing, reserves for thin markets, and page layout.</p>
+</div></section>
+
+<section class="band" id="lead" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>From building models to building teams</h2>
+  <p>I arrived as a scientist leading working groups. By 2015 I was managing, and by 2019 I led a diverse team of scientists and engineers responsible for the market mechanisms, advertiser bidding strategies and customer success optimisation across Bing Ads' whole portfolio of advertising products.</p>
+  <div class="ladder" id="ladder"></div>
+</div></section>
+
+<section class="band" id="work" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <div class="two" style="align-items:end">
+    <h2 style="margin:0">What the teams built</h2>
+    <div><div class="big">Double-digit</div><p class="note" style="margin-top:4px">revenue increases, while maintaining or improving user experience and advertiser return on investment.</p></div>
+  </div>
+  <div class="work" id="workg"></div>
+</div></section>
+
+<section class="band" id="field" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>Advertisers learn to delegate</h2>
+    <p>Across this decade search advertising changed character. Advertisers once chose exact keywords and set every bid by hand. Bit by bit they handed decisions to the platform: first which searches to match, then how much to bid, with automated strategies aiming at a target cost or return.</p>
+    <p>That shift ran through my work, from improving return on investment when advertisers delegate matching to building the bidding strategies they delegate to. A marketplace full of automated bidders is a market of agents, the same game I studied in graduate school, now at the scale of a business worth billions a year.</p>
+  </div>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band coda"><div class="wrap">
+  <h2 style="margin:0">Next: the network</h2>
+  <div><p>From the search auction to Microsoft's worldwide advertising network, as general manager of the Microsoft Audience Network.</p><a class="btn" href="audience-network.html">Next chapter</a><a class="btn" href="yahoo.html">Previous chapter</a><a class="btn" href="/">All chapters</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <h3>Sources</h3>
+  <ul class="srcs">
+    <li>My professional profile, 2026: roles, dates, team scope and results</li>
+    <li><a href="https://patents.google.com/patent/US20140372203A1/en">US 2014/0372203: Quality-weighted second-price auctions for advertisements (Powell, Jordan, Athey; filed 2013)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Microsoft_Advertising">Microsoft Advertising: history from adCenter to Bing Ads to Microsoft Advertising</a></li>
+    <li><a href="https://backlinko.com/bing-users">Search and news advertising revenue, FY2020 and FY2021 (Microsoft, via eMarketer)</a></li>
+  </ul>
+  <p class="note">© 2026 Patrick R. Jordan · Opinions are my own.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const LADDER=[["Jul 2012","Senior Scientist","Led the advertiser value working group and teams that shipped new paid search auction features.",0],["Sep 2014","Principal Applied Scientist, Tech Lead","Led the Marketplace Optimization Team for search, keeping the US marketplace tuned.",0],["Sep 2015","Principal Scientist Manager","First management role: market mechanisms, advertiser bidding strategies and customer success optimisation.",1],["Jun 2019","Partner Scientist Manager","Technical direction, product definition and operational oversight across Bing Ads' portfolio.",1]];
+$("#ladder").innerHTML=LADDER.map((r,i)=>`<div class="rung ${r[3]?"mgr":""}" style="min-height:${130+i*28}px"><b>${r[0]}</b><h3>${r[1]}</h3><span>${r[2]}</span></div>`).join("");
+const WORK=[["Quality-weighted auctions","A patent filed with Susan Athey and Nathaniel Powell in 2013 describing one way to weigh quality in the auction: ranking and pricing by bid times quality, with satisfied clicks as the measure of quality, and using quality to decide how many ads to show."],["Better scoring","New scoring techniques that gave a significantly better trade-off between user utility and revenue: the frontier in the lab above."],["Page layout after the auction","A more efficient post-auction page layout: deciding where ads go once the auction has decided who wins."],["Thin markets","Improved monetisation for queries with few advertisers, where reserves and pricing matter most."],["Tuning at scale","Market mechanisms that made tuning more efficient, and distributed optimisation technology for keeping a large marketplace at its best parameters."],["Bringing auto-bidding","I brought auto-bidding to Microsoft Advertising, owning the algorithmic and AI aspects of the first product, and managed the team that built the complete product."]];
+$("#workg").innerHTML=WORK.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
+const TL=[[2010,"Search alliance: Yahoo's search ads move onto Microsoft's adCenter",0],[2012,"adCenter becomes Bing Ads; in July I join as a senior scientist",1],[2013,"Quality-weighted second-price auction filing, with Susan Athey",1],[2015,"Microsoft becomes exclusive seller of Bing ads; I begin managing",1],[2019,"Bing Ads becomes Microsoft Advertising; I become partner scientist manager",1],[2020,"Search and news advertising revenue: $8.52 billion (fiscal year)",0],[2021,"$9.27 billion; Microsoft Advertising passes $10 billion a year",0]];
+$("#tl").innerHTML=TL.map(r=>`<div class="row ${r[2]?"me":""}"><b>${r[0]}</b><div>${r[1]}</div></div>`).join("");
+
+// Toy marketplace
+let seed=33;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const POS=[1,.62,.42,.3],ANNOY=.55;
+const NAMES=["Stride Running Co.","TrailPeak Outfitters","ShoeBarn Outlet","Velo Sports","QuickKicks","Summit Gear","Pace Lab","Marathon Depot"];
+const Q=[];for(let i=0;i<400;i++){const n=1+Math.floor(rnd()*7);const ads=[];for(let j=0;j<n;j++){const q=.02+rnd()**1.4*.12;const v=.3+rnd()*2.2;const u=-.4+1.6*q/.14+(rnd()-.5)*.6;ads.push({q,b:v,u})}Q.push(ads)}
+function run(ads,s,res,K){const sc=ads.map(a=>({...a,sc:a.b*Math.pow(a.q,s)})).filter(a=>a.b*a.q>=res*.06).sort((a,b)=>b.sc-a.sc).slice(0,K);
+ let rev=0,ut=0;sc.forEach((a,i)=>{const nx=sc[i+1];const rp=res*.06/a.q;let p=nx?Math.max(nx.sc/Math.pow(a.q,s),rp):rp;p=Math.min(p,a.b);const ctr=POS[i]*a.q;rev+=ctr*p;ut+=ctr*a.u*10-ANNOY*POS[i]*.1});return{rev,ut,n:sc.length,list:sc}}
+function score(s,res,K){let R=0,U=0,N=0;for(const ads of Q){const r=run(ads,s,res,K);R+=r.rev;U+=r.ut;N+=r.n}return{R:R/Q.length*1000,U:U/Q.length*100,N:N/Q.length}}
+const GRID=[];for(let s=0;s<=2;s+=.25)for(let r=0;r<=1.2001;r+=.15)for(let k=1;k<=4;k++)GRID.push({s,r,k,...score(s,r,k)});
+const fig=$("#fig"),svg=$("#svg");
+const cur=()=>({s:+$("#rQ").value,r:+$("#rR").value,k:+$("#rK").value});
+function draw(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const m={l:46,r:14,t:12,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const xs=GRID.map(g=>g.U),ys=GRID.map(g=>g.R);const x0=Math.min(...xs),x1=Math.max(...xs),y0=0,y1=Math.max(...ys)*1.05;
+ const X=v=>m.l+(v-x0)/(x1-x0)*iw,Y=v=>m.t+ih-(v-y0)/(y1-y0)*ih;const c=cur();
+ let o=`<line x1="${m.l}" x2="${W-m.r}" y1="${m.t+ih}" y2="${m.t+ih}" stroke="var(--ink)"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)"/>`;
+ o+=`<text class="m" x="${W-m.r}" y="${H-8}" text-anchor="end">Value to searchers →</text><text class="m" x="${m.l+6}" y="${m.t+14}">↑ Revenue</text>`;
+ // frontier
+ const pts=GRID.slice().sort((a,b)=>b.U-a.U);let best=-1,fr=[];for(const g of pts){if(g.R>best){fr.push(g);best=g.R}}
+ o+=`<path d="${fr.map((g,i)=>(i?"L":"M")+X(g.U)+" "+Y(g.R)).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+ for(const g of GRID){const on=Math.abs(g.s-c.s)<1e-6&&Math.abs(g.r-c.r)<1e-6&&g.k===c.k;if(!on)o+=`<circle cx="${X(g.U)}" cy="${Y(g.R)}" r="3" fill="var(--mute)" opacity=".45"/>`}
+ const g=GRID.find(g=>Math.abs(g.s-c.s)<1e-6&&Math.abs(g.r-c.r)<1e-6&&g.k===c.k);
+ if(g){o+=`<circle cx="${X(g.U)}" cy="${Y(g.R)}" r="9" fill="var(--hi)" stroke="var(--ink)" stroke-width="2"/>`;
+  $("#sRev").textContent=g.R.toFixed(1);$("#sUtil").textContent=g.U.toFixed(1);$("#sAds").textContent=g.N.toFixed(2)}
+ if(fr.length&&W>420){const f=fr[Math.floor(fr.length*.35)];o+=`<text x="${X(f.U)-6}" y="${Y(f.R)-14}" text-anchor="end">Best trade-offs</text>`}
+ svg.innerHTML=o;
+ // sample page: first query with 6+ advertisers
+ const sample=Q.find(a=>a.length>=6)||Q[0];const r=run(sample,c.s,c.r,c.k);
+ $("#ads").innerHTML=r.list.length?r.list.map((a,i)=>{const idx=sample.indexOf(sample.find(x=>x.b===a.b&&x.q===a.q));const nx=r.list[i+1];const rp=c.r*.06/a.q;const p=Math.min(a.b,nx?Math.max(nx.sc/Math.pow(a.q,c.s),rp):rp);return `<div class="ad"><b>${NAMES[idx%NAMES.length]}</b><span class="n">bid ${a.b.toFixed(2)}</span><small>Ad · quality ${(a.q*100).toFixed(1)}</small><span class="n">pays ${p.toFixed(2)}</span></div>`}).join(""):'<div class="org">No ad clears the reserve for this query.</div>';
+ $("#oQ").textContent=c.s.toFixed(2);$("#oR").textContent=c.r.toFixed(2);$("#oK").textContent=c.k;
+}
+["#rQ","#rR","#rK"].forEach(id=>$(id).addEventListener("input",draw));
+const ro=new ResizeObserver(draw);ro.observe(fig);draw();
+}
+</script>
+</body>
+</html>

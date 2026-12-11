@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PC8KNJ6FE8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PC8KNJ6FE8');</script>
+<title>The network · Patrick R. Jordan</title>
+<meta name="description" content="Chapter V, 2021 to 2024: running the Microsoft Audience Network.">
+<link rel="canonical" href="https://patrickrjordan.com/chapters/audience-network.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The network · Patrick R. Jordan">
+<meta property="og:description" content="Chapter V, 2021 to 2024: running the Microsoft Audience Network.">
+<meta property="og:url" content="https://patrickrjordan.com/chapters/audience-network.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and exact: a chapter of a monograph, running a worldwide marketplace as a general manager
+   IDEA the network operations board: one impression's journey through the systems I owned, start to finish
+   PICTURE a live pipeline: from a page view through discovery, ranking and pricing, delivery and quality, with candidate counts narrowing on a log scale and a latency budget filling
+   COLOUR the series' white ground, black ink, concrete planes; safety yellow for the impression in flight and my own milestones; night #1a1a19
+   TYPE Hanken Grotesk for display, labels and data; Newsreader for narrative prose
+   LAYOUT laptop: title and lede across the top; pipeline as a wide panel with the served ad and controls at right; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe7);--mute:light-dark(#5d5d58,#a3a29b);--plane:light-dark(#efefeb,#242422);--plane2:light-dark(#d8d8d4,#33332f);--rule:light-dark(#c9c9c4,#3b3b38);--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);font:500 14px/1 "Hanken Grotesk",system-ui,sans-serif;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;height:56px}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}
+nav .home{font-weight:800;font-size:16px}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;color:var(--mute)}
+h1{font:800 clamp(36px,4.6vw,58px)/1.02 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font:800 clamp(28px,3.2vw,40px)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+h3{font:700 19px/1.25 "Hanken Grotesk",sans-serif;margin:0 0 8px}
+p{margin:0 0 1em;max-width:36em}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.when{font:700 15px/1.3 "Hanken Grotesk",sans-serif;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.when span{background:var(--plane);padding:5px 9px;border-radius:3px;font-weight:500}
+.lede{font-size:clamp(17px,1.5vw,19px);margin:0}
+.board{background:var(--plane);border-radius:4px;padding:clamp(12px,2vw,28px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.stages{display:flex;flex-direction:column;gap:8px;font:400 14px/1.35 "Hanken Grotesk",sans-serif}
+.st{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:14px;align-items:center;padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:3px;transition:border-color .2s,box-shadow .2s}
+.st b{font-weight:700;font-size:15px}
+.st small{display:block;color:var(--mute);font-size:13px}
+.st .bar{height:22px;background:var(--plane);border-radius:2px;position:relative;overflow:hidden}
+.st .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .45s}
+.st .n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st.on{border-color:var(--ink);box-shadow:inset 6px 0 0 var(--hi)}
+.st.on .bar i{background:var(--hi);outline:1px solid var(--ink)}
+.side{display:flex;flex-direction:column;gap:16px;font:400 15px/1.45 "Hanken Grotesk",sans-serif}
+.page{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.page .top{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.page .top span{color:var(--mute);font-weight:500}
+.page i{display:block;height:9px;background:var(--plane2);border-radius:2px}
+.slot{border:1.5px dashed var(--rule);border-radius:3px;padding:10px;min-height:66px;display:flex;flex-direction:column;justify-content:center;font-size:14px}
+.slot.filled{border:1.5px solid var(--ink);background:color-mix(in srgb,var(--hi) 30%,var(--bg))}
+.slot small{color:var(--mute);font-size:13px}
+.lat{display:flex;height:14px;border-radius:2px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.lat i{height:100%;background:var(--ink);border-right:1px solid var(--bg);transition:width .3s}
+.lat i.on{background:var(--hi)}
+.lbl{font-weight:700;font-size:13px;color:var(--mute);margin-bottom:6px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1 "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+button:hover{background:var(--plane2)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button.go{background:var(--hi);color:#111;border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{font:500 13px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute);margin-top:10px}
+.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:28px}
+.own div{border-top:2px solid var(--ink);padding-top:14px;font:400 15px/1.5 "Hanken Grotesk",sans-serif}
+.own p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px)}
+.rev{display:flex;flex-direction:column;gap:8px;font:500 14px/1.3 "Hanken Grotesk",sans-serif;margin-top:20px}
+.rev .r{display:grid;grid-template-columns:4em minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.rev .r .b{height:24px;background:var(--plane);border-radius:2px;position:relative}
+.rev .r .b i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.rev .r.me .b i{background:var(--hi);outline:1px solid var(--ink)}
+.rev .r span:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl .row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font:400 15px/1.45 "Hanken Grotesk",sans-serif}
+.tl .row b{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.tl .row.me{background:linear-gradient(90deg,var(--hi) 0 6px,transparent 6px);padding-left:18px;margin-left:-18px}
+.coda{background:var(--ink);color:var(--bg)}
+.coda .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.coda a.btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:1px solid currentColor;padding:0 16px;border-radius:3px;font:600 15px/1 "Hanken Grotesk",sans-serif;margin:0 8px 8px 0}
+.coda a.btn:hover{background:var(--hi);color:#111;border-color:var(--hi)}
+.srcs{font:400 14px/1.5 "Hanken Grotesk",sans-serif;color:var(--mute);columns:2 320px;column-gap:40px;padding-left:18px}
+.srcs li{margin-bottom:6px;break-inside:avoid}
+.srcs a{overflow-wrap:anywhere}
+@media(max-width:900px){.head,.coda .wrap,.two,.board{grid-template-columns:minmax(0,1fr)}.own{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.st{grid-template-columns:7em minmax(0,1fr) 5em;gap:8px}.own{grid-template-columns:minmax(0,1fr)}nav .links{gap:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="#top">Patrick R. Jordan</a><div class="links"><a href="#board">One impression</a><a href="#own">What I owned</a><a href="#field">The field</a></div></div></nav>
+
+<header class="band" id="top" style="padding-bottom:20px"><div class="wrap head">
+  <div>
+    <div class="when">The network <span>Microsoft Audience Network</span><span>2021 to 2024</span></div>
+    <h1>Running a marketplace the size of a business</h1>
+  </div>
+  <p class="lede">In August 2021 I became general manager of the Microsoft Audience Network (MSAN), leading the engineers, scientists and product managers behind Microsoft's multi-billion-dollar worldwide advertising network. I owned strategy and execution across discovery, delivery and quality, through a rapid expansion with multi-year double-digit growth, and I was part of the team that acquired Xandr.</p>
+</div></header>
+
+<section class="band" id="board" style="padding-top:0"><div class="wrap">
+  <div class="board">
+    <div>
+      <h3 style="margin:0 0 4px">One impression, a fraction of a second</h3>
+      <p style="margin:0 0 14px;font:400 15px/1.45 'Hanken Grotesk',sans-serif">Every time a page with an ad slot loads, the network has to find the right ad among millions, price it, check it against the advertiser's budget and the publisher's standards, and serve it before the page finishes drawing.</p>
+      <div class="stages" id="stages"></div>
+    </div>
+    <div class="side">
+      <div><div class="lbl">Where the page is</div><div class="ctrls" id="surf" role="group" aria-label="Surface"></div></div>
+      <div class="page" aria-live="polite"><div class="top"><b id="pName">MSN</b><span>news</span></div><i></i><i style="width:85%"></i><div class="slot" id="slot"><small>Ad slot waiting</small></div><i style="width:70%"></i></div>
+      <div><div class="lbl">Latency budget</div><div class="lat" id="lat"></div><div class="note" id="latn" style="margin-top:6px"></div></div>
+      <div class="ctrls"><button class="go" id="serve">Serve an impression</button></div>
+    </div>
+  </div>
+  <p class="note">An illustration: stage names follow the systems I owned, but candidate counts, timings and advertisers are invented and shown on a logarithmic scale.</p>
+</div></section>
+
+<section class="band" id="own" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>What I owned</h2>
+  <p>A general manager's job is less about any one model and more about the whole system working together: the people, the roadmap and the money it moves.</p>
+  <div class="own" id="ownG"></div>
+</div></section>
+
+<section class="band" id="field" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>The open web rebuilt around privacy</h2>
+    <p>I took the network over as display advertising was being rebuilt. Apple required apps to ask before tracking users, Google spent years trying to retire third-party cookies, and advertisers moved toward first-party data, retail media and streaming television. Networks had to grow while depending less on following people around the web.</p>
+    <p>Microsoft bought Xandr, AT&T's advertising technology business, in 2022 to add a full programmatic platform to its own network. I was on the acquisition team, and later took responsibility for the engineering team behind Xandr Invest, its platform for advertisers to buy programmatic ads.</p>
+    <div class="rev" id="rev"></div>
+    <p class="note">Microsoft search and news advertising revenue by fiscal year, as reported in its annual 10-K filings, for context. It includes Bing and MSN, not the network alone.</p>
+  </div>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band coda"><div class="wrap">
+  <h2 style="margin:0">Next: agents in the market</h2>
+  <div><p>From running a marketplace to building the reasoning systems, and then the agents, that will take part in it.</p><a class="btn" href="agents.html">Next chapter</a><a class="btn" href="microsoft-advertising.html">Previous chapter</a><a class="btn" href="/">All chapters</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <h3>Sources</h3>
+  <ul class="srcs">
+    <li>My professional profile, 2026: role, dates, scope and results</li>
+    <li><a href="https://searchengineland.com/microsoft-launches-new-audience-network-audience-ads-at-bing-partner-summit-297336">Microsoft launches its audience network (2018)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Xandr">Xandr: AT&T to Microsoft, announced December 2021, completed June 2022</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Microsoft_Advertising">Microsoft Advertising history</a></li>
+    <li><a href="https://sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm">Microsoft Form 10-K, fiscal 2023: revenue by product, search and news advertising</a></li>
+    <li><a href="https://backlinko.com/bing-users">Search and news advertising revenue by year, compiled</a></li>
+  </ul>
+  <p class="note">© 2026 Patrick R. Jordan · Opinions are my own.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STAGES=[["Page view","A slot opens on a page",1,4],["Discovery","Retrieve candidate ads that fit the page and person",4.6e6,18],["Ranking and pricing","Predict value, score and run the auction",3200,26],["Delivery","Budgets, pacing and frequency",240,10],["Quality","Policy, brand safety and fraud checks",60,12],["Served","One ad wins the slot",1,6]];
+const SURF=[["MSN","news"],["Outlook","inbox"],["Edge","new tab"],["Partner site","publisher"]];
+const ADS=[["Trailhead Outfitters","Spring gear, 20% off"],["Northwind Travel","Fares to Lisbon from $389"],["Contoso Bank","Open a savings account"],["Fabrikam Home","Smart thermostats on sale"],["Tailspin Coffee","Beans roasted this week"]];
+let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let surf=0,step=-1,timer=0,counts=STAGES.map(s=>s[2]),lat=STAGES.map(s=>s[3]);
+$("#surf").innerHTML=SURF.map((s,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${s[0]}</button>`).join("");
+const LOG=v=>Math.log10(Math.max(1,v))/Math.log10(5e6)*100;
+const fmt=v=>v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/100)/10+"k":String(Math.round(v));
+function render(){
+ $("#stages").innerHTML=STAGES.map((s,i)=>`<div class="st ${i<=step?"on":""}"><div><b>${s[0]}</b><small>${s[1]}</small></div><div class="bar"><i style="width:${i<=step?Math.max(2,LOG(counts[i])):0}%"></i></div><span class="n">${i<=step?(i===0?"1 slot":i===STAGES.length-1?"1 ad":fmt(counts[i])+" ads"):"–"}</span></div>`).join("");
+ const tot=lat.reduce((a,b)=>a+b,0);
+ $("#lat").innerHTML=lat.map((v,i)=>`<i class="${i===step?"on":""}" style="width:${i<=step?v/120*100:0}%"></i>`).join("");
+ const used=lat.slice(0,step+1).reduce((a,b)=>a+b,0);$("#latn").textContent=step<0?"Press serve to follow one impression.":`${Math.round(used)} ms of a ~120 ms budget`;
+}
+function serve(){clearTimeout(timer);seed+=7;counts=STAGES.map((s,i)=>i===0||i===STAGES.length-1?1:s[2]*(.6+rnd()*.8));lat=STAGES.map(s=>s[3]*(.7+rnd()*.6));step=-1;$("#slot").className="slot";$("#slot").innerHTML="<small>Ad slot waiting</small>";
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const adv=()=>{step++;render();if(step<STAGES.length-1)timer=setTimeout(adv,reduce?0:420);else{const a=ADS[Math.floor(rnd()*ADS.length)];$("#slot").className="slot filled";$("#slot").innerHTML=`<b>${a[0]}</b><span>${a[1]}</span><small>Ad</small>`}};
+ if(reduce){for(let i=0;i<STAGES.length;i++){step=i}render();const a=ADS[Math.floor(rnd()*ADS.length)];$("#slot").className="slot filled";$("#slot").innerHTML=`<b>${a[0]}</b><span>${a[1]}</span><small>Ad</small>`}else adv()}
+$("#serve").onclick=serve;
+$("#surf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;surf=+b.dataset.i;document.querySelectorAll("#surf button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#pName").textContent=SURF[surf][0];document.querySelector(".page .top span").textContent=SURF[surf][1];serve()});
+
+const OWN=[["Discovery","Finding the right ad for each page and person among millions of candidates, as privacy changes removed many of the old signals."],["Delivery","Getting each advertiser's budget spent well across the network: pacing, bidding and allocation at worldwide scale."],["Quality","Keeping the network trustworthy for people, publishers and advertisers: policy, brand safety and invalid traffic."],["Growth","Guiding the network through a rapid expansion phase that delivered multi-year, double-digit growth."],["Xandr acquisition modeling","Modeling the 2022 acquisition of AT&T's programmatic advertising business as part of the acquisition team. Later, I was responsible for the Xandr Invest engineering team."],["The team","A global team of engineers, scientists and product managers, working as one organisation across time zones."]];
+$("#ownG").innerHTML=OWN.map(o=>`<div><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join("");
+const REV=[["FY20",8.52,0],["FY21",9.27,0],["FY22",11.59,0],["FY23",12.21,0]];
+$("#rev").innerHTML=REV.map(r=>`<div class="r ${r[2]?"me":""}"><span>${r[0]}</span><div class="b"><i style="width:${r[1]/13*100}%"></i></div><span>$${r[1].toFixed(2)}B</span></div>`).join("");
+const TL=[[2018,"Microsoft launches its audience network of native ads on MSN, Outlook and Edge",0],[2021,"April: Apple's App Tracking Transparency asks users before apps track them",0],[2021,"August: I become general manager of the Microsoft Audience Network",1],[2021,"December: Microsoft agrees to buy Xandr from AT&T",0],[2022,"June: the Xandr acquisition completes, at about $1 billion; I was on the acquisition team",1],[2023,"The Xandr name is retired and folded into Microsoft Advertising",1],[2024,"March: I move to lead the Advanced Reasoning Group",1]];
+$("#tl").innerHTML=TL.map(r=>`<div class="row ${r[2]?"me":""}"><b>${r[0]}</b><div>${r[1]}</div></div>`).join("");
+render();
+setTimeout(serve,500);
+}
+</script>
+</body>
+</html>

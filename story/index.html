@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PC8KNJ6FE8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PC8KNJ6FE8');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="From gamma-ray telescopes to trading agents, auctions, a worldwide ad marketplace and agentic economies: Patrick R. Jordan's career as a scroll story.">
+    <link rel="canonical" href="https://patrickrjordan.com/story/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Patrick R. Jordan · Story">
+    <meta property="og:description" content="Twenty years of designing markets where software makes the decisions, told as one evolving simulation of agents.">
+    <meta property="og:url" content="https://patrickrjordan.com/story/">
+    <meta property="og:image" content="https://patrickrjordan.com/talks/when-everyone-has-an-agent/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+<title>Patrick R. Jordan · Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a personal story, the house style patrickrjordan.com can adopt
+   IDEA one market simulation that keeps re-forming as the career moves from signals to games to auctions to agents
+   PICTURE a pinned canvas of ~900 agents that morph chapter by chapter
+   COLOUR white (deep night ink in dark), ultramarine agents, vermilion for whatever clears or wins
+   TYPE Inter Tight 700 + Inter
+   LAYOUT laptop: story column left 40%, pinned stage right 60%; phone: stage sticky across the top half, story beneath */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e17);--ink:light-dark(#14151c,#eceef6);--soft:light-dark(#585b68,#a3a7b8);--rule:light-dark(#e2e3ea,#262838);--dim:light-dark(#c3c5d2,#3a3d55);--blue:light-dark(#2d2de0,#8a8aff);--red:light-dark(#ee4516,#ff6b45);--panel:light-dark(#f3f3fb,#141525)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:var(--blue)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px}
+.topbar a{color:var(--ink);text-decoration:none;font-weight:600}
+.topbar nav{display:flex;gap:22px}
+.topbar nav a{font-weight:500;color:var(--soft)}
+.topbar nav a:hover{color:var(--blue)}
+.foot{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
+@media (max-width:600px){.topbar nav{display:none}}
+.story{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+.steps{grid-column:1;grid-row:1;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:clamp(16px,3vw,48px)}
+.stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh;align-self:start}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:28px;right:max(5vw,16px,env(safe-area-inset-right,0px));top:max(28px,env(safe-area-inset-top,0px));margin:0;font-size:14px;line-height:1.45;color:var(--soft);max-width:30rem}
+.rail{position:absolute;left:28px;right:max(5vw,16px,env(safe-area-inset-right,0px));bottom:28px;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding-top:10px}
+.rail span{transition:color .3s}
+.rail span.on{color:var(--red);font-weight:600}
+.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:14vh;max-width:34rem}
+.when{font-size:15px;color:var(--soft);margin:0 0 14px}
+.step h2{font-size:clamp(30px,3.3vw,44px);margin-bottom:18px}
+.step p{margin:0 0 14px}
+.hero h1{font-size:clamp(52px,7vw,86px);margin-bottom:22px}
+.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45}
+.facts{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--rule)}
+.facts li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.5;display:grid;grid-template-columns:18px minmax(0,1fr)}
+.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:.55em}
+.facts li.key::before{background:var(--red)}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.record{background:var(--panel)}
+.record h2{font-size:clamp(34px,4vw,52px);margin-bottom:10px}
+.record .sub{color:var(--soft);margin:0 0 36px;max-width:40rem}
+.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.record h3{font-size:22px;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.role{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:18px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.role .y{font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.6em}
+.role b{display:block;font-weight:600;line-height:1.35}
+.role span{display:block;font-size:15px;color:var(--soft);line-height:1.45;margin-top:3px}
+.list{list-style:none;padding:0;margin:0 0 34px}
+.list li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.45}
+.list li small{display:block;color:var(--soft);font-size:14px}
+.contact{background:var(--blue);color:#fff}
+.contact h2{font-size:clamp(34px,4.4vw,56px);max-width:14em;margin-bottom:28px}
+.contact .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;border-top:1px solid rgba(255,255,255,.35);padding-top:22px}
+.contact .links div{font-size:14px;opacity:.85}
+.contact a{color:#fff;font-size:19px;font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere;opacity:1}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+@media (max-width:860px){
+.story{display:block}
+.stage{position:sticky;top:0;height:46svh;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+.steps{padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.step{min-height:78svh;padding-block:7svh}
+.hero{min-height:60svh}
+.rail{display:none}
+.cap{top:auto;bottom:10px;left:16px;right:16px;font-size:13px}
+.cols{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="probe" aria-hidden="true"><i style="color:var(--dim)"></i><i style="color:var(--blue)"></i><i style="color:var(--red)"></i><i style="color:var(--ink)"></i><i style="color:var(--soft)"></i><i style="color:var(--rule)"></i></div>
+
+<header class="topbar">
+  <a href="/">Patrick R. Jordan</a>
+  <nav aria-label="Primary"><a href="/#now">Now</a><a href="/#demos">Demos</a><a href="/#talks">Talks</a><a href="/#shipped">Shipped</a></nav>
+</header>
+
+<main class="story">
+  <div class="stage" aria-hidden="true">
+    <canvas id="c"></canvas>
+    <p class="cap" id="cap"></p>
+    <div class="rail" id="rail"></div>
+  </div>
+
+  <div class="steps">
+    <section class="step hero" data-cap="A field of independent agents, each about to make a decision.">
+      <p class="when">Member of Technical Staff, Agentic Economies, Microsoft</p>
+      <h1>Patrick Jordan</h1>
+      <p class="lead">For twenty years I've designed markets where software makes the decisions. Now the participants are AI agents, and the markets they will trade in still have to be built.</p>
+      <p style="color:var(--soft);font-size:15px">Scroll for the story, or <a href="#record">jump to the full record</a>.</p>
+    </section>
+
+    <section class="step" data-y="1998" data-cap="A Cherenkov telescope camera. Each dot is a pixel; a gamma-ray air shower lights an ellipse.">
+      <p class="when">1998 to 2004, Iowa State University</p>
+      <h2>Finding faint signals in noise</h2>
+      <p>As a research programmer in the Gamma Ray Astronomy Group, I engineered light-collection devices for VERITAS, the gamma-ray telescope array at the Fred Lawrence Whipple Observatory.</p>
+      <ul class="facts">
+        <li>Papers on stereoscopic analysis for Cherenkov telescope arrays and a multi-time-scale trigger for sub-millisecond bursts</li>
+        <li>BS in Mathematics and BS in Computer Engineering</li>
+      </ul>
+    </section>
+
+    <section class="step" data-y="2005" data-cap="A three-strategy game. Each dot is one population's mix of strategies, spiralling toward equilibrium.">
+      <p class="when">2005 to 2009, University of Michigan</p>
+      <h2>Teaching software agents to compete</h2>
+      <p>In the Strategic Reasoning Group I worked on empirical game-theoretic analysis: simulate the strategies agents might play, then search the resulting game for approximate equilibria.</p>
+      <ul class="facts">
+        <li class="key">Trading Agent Competition, Supply Chain Management: top four every year, and first every year I was team lead</li>
+        <li>Co-designed the TAC Ad Auctions game, architected its server and led a team of eight students</li>
+        <li>Built a Google AdWords bid optimizer for clients that ran on its own for months at a time</li>
+        <li>PhD and MSE in Computer Science, MSE in Financial Engineering; Outstanding EECS Graduate Student Instructor, 2007–08</li>
+      </ul>
+    </section>
+
+    <section class="step" data-y="2010" data-cap="Sixteen auctions side by side. Bids clear only above each auction's reserve; the winner is marked.">
+      <p class="when">2010 to 2012, Yahoo!</p>
+      <h2>Real auctions, in real time</h2>
+      <p>As a scientist and science lead in display advertising, I took the theory to live traffic.</p>
+      <ul class="facts">
+        <li>A real-time bidding technology stack</li>
+        <li class="key">Automated reserve-pricing algorithms</li>
+        <li>Ad exchange validation technology</li>
+        <li>Multiple-attribution modeling for pay-per-conversion advertising</li>
+      </ul>
+    </section>
+
+    <section class="step" data-y="2012" data-cap="Supply meets demand. The bids that clear sit at the crossing.">
+      <p class="when">2012 to 2021, Microsoft Advertising</p>
+      <h2>Tuning a national marketplace</h2>
+      <p>From senior scientist to Partner Scientist Manager, I led the teams that build and tune Bing Ads' market mechanisms and the bidding strategies advertisers rely on.</p>
+      <ul class="facts">
+        <li>Auction innovations: post-auction page layout, scoring with a better trade-off between user utility and revenue, monetization in thin markets</li>
+        <li>Led Marketplace Optimization for the US search market, with distributed optimization for large markets</li>
+        <li class="key">Double-digit revenue increases while maintaining or improving user experience and advertiser ROI</li>
+        <li>Patents on bid agent pools, auction reserve prices and offline experimentation environments</li>
+      </ul>
+    </section>
+
+    <section class="step" data-y="2021" data-cap="One marketplace, worldwide.">
+      <p class="when">2021 to 2024, Microsoft Audience Network</p>
+      <h2>Running a worldwide marketplace</h2>
+      <p>As General Manager of Microsoft Audience Network (MSAN), I led the engineers, scientists and product managers behind Microsoft's multi-billion-dollar worldwide advertising marketplace.</p>
+      <ul class="facts">
+        <li>Owned strategy and execution for discovery, delivery and quality systems</li>
+        <li class="key">Multi-year double-digit growth through a rapid expansion phase</li>
+        <li>Led the network through the Xandr acquisition</li>
+      </ul>
+    </section>
+
+    <section class="step" data-y="2024" data-cap="Signals moving through a model, from inputs to decisions.">
+      <p class="when">2024 to 2026, Advanced Reasoning Group</p>
+      <h2>Putting reasoning into the products</h2>
+      <p>As General Manager I led a global engineering and science org building the intelligence, platforms and applications for Microsoft's advertising and commerce ecosystem.</p>
+      <ul class="facts">
+        <li class="key">Microsoft Advertising's auction and auto-bidding technology</li>
+        <li>Copilot Pay and agentic commerce experiences</li>
+        <li>Advertiser Copilot and Copilot Recipes</li>
+        <li>Image and content generation for Microsoft Advertising</li>
+      </ul>
+    </section>
+
+    <section class="step" data-y="2026" data-cap="Consumer agents and business agents finding each other and negotiating.">
+      <p class="when">2026 to now, Agentic Economies</p>
+      <h2>Now the bidders are agents</h2>
+      <p>I'm building market infrastructure and decision intelligence for an economy where AI agents act for people and businesses.</p>
+      <ul class="facts">
+        <li class="key">Agentic Engagement Marketplace: moving from attention-based advertising to intent-driven, agent-to-agent engagement, including the incentives, privacy and trust it needs</li>
+        <li>Decision Machines: specialized models for fast, structured decisions in relevance, matching, bidding and allocation, with the stack to train, evaluate and serve them</li>
+      </ul>
+    </section>
+
+    <section class="step" data-y="Next" data-cap="An organization of agents, coordinated by one well-designed mechanism.">
+      <p class="when">What comes next</p>
+      <h2>Autonomous organizations</h2>
+      <p>Agents won't only trade with each other. They will run whole organizations, coordinating work, budgets and resources with little human input. Most of those choices are System 1 decisions: fast, structured and made millions of times a day.</p>
+      <ul class="facts">
+        <li class="key">Autonomous organizations: the incentives, mechanisms and trust that let teams of agents allocate work and resources well</li>
+        <li>System 1 models: fast, specialized decision models that act as the reflexes of a multi-agent system. They handle routine choices in milliseconds, so agents can coordinate at scale and save deliberate reasoning for the hard calls</li>
+        <li>The same toolkit I've used for twenty years: game theory, mechanism design and decision systems at production scale</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<section class="band record" id="record">
+  <div class="wrap">
+    <h2>The record</h2>
+    <p class="sub">Every role, degree, paper and patent, for readers who want the whole picture.</p>
+    <div class="cols">
+      <div>
+        <h3>Experience</h3>
+        <div id="roles"></div>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <ul class="list" id="edu"></ul>
+        <h3>Selected publications</h3>
+        <ul class="list" id="pubs"></ul>
+        <h3>Selected patents</h3>
+        <ul class="list" id="pats"></ul>
+        <h3>Recent ships</h3>
+        <ul class="list"><li>Copilot Checkout<small>January 2026. Purchasing directly inside Microsoft Copilot.</small></li><li>Price Insights<small>November 2025. Price history and deal timing in Copilot and Edge.</small></li><li>Copilot in Microsoft Advertising<small>March 2025. An assistant that creates, optimizes and analyzes campaigns.</small></li><li>Auction and auto-bidding<small>The marketplace and bidding technology behind Microsoft Advertising.</small></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact">
+  <div class="wrap">
+    <h2>See the ideas at work.</h2>
+    <div class="links">
+      <div>Try the demo<br><a href="/demos/espresso-arena/">Espresso Arena</a><br>Two recommender agents compete for one buyer, run through the empirical game-theoretic loop.</div>
+      <div>Watch the keynote<br><a href="/talks/when-everyone-has-an-agent/">When Everyone Has an Agent</a><br>GenAIECommerce at ACM RecSys 2026.</div>
+      <div>Follow along<br><a href="/">patrickrjordan.com</a><br><a href="https://www.linkedin.com/in/patrickrjordan">LinkedIn</a> · <a href="https://github.com/pjordan">GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">© 2026 Patrick R. Jordan. Opinions are my own.</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roles = [
+  ['2026–now','Member of Technical Staff, Agentic Economies','Microsoft. Agentic Engagement Marketplace and Decision Machines.'],
+  ['2024–2026','General Manager, Advanced Reasoning Group','Microsoft. Auction and auto-bidding, Copilot Pay, Advertiser Copilot, agentic commerce, Copilot Recipes, generative content.'],
+  ['2021–2024','General Manager, Microsoft Audience Network (MSAN)','Microsoft. A multi-billion-dollar worldwide ad marketplace; multi-year double-digit growth; Xandr acquisition. Partner Scientist Manager, May to August 2021.'],
+  ['2021','Director, Sponsored Search Supply','Amazon, March to April 2021.'],
+  ['2019–2021','Partner Scientist Manager','Microsoft Advertising, AI & Research. Market mechanisms, bidding strategies, customer success optimization; double-digit revenue increases.'],
+  ['2015–2019','Principal Scientist Manager','Microsoft Advertising, AI & Research.'],
+  ['2014–2015','Principal Applied Scientist, Tech Lead','Microsoft Advertising, Silicon Valley. Marketplace Optimization for the US search market.'],
+  ['2012–2014','Senior Scientist','Microsoft Advertising, Silicon Valley. Advertiser value, forecasting, paid-search auction innovations.'],
+  ['2010–2012','Scientist','Yahoo!, Santa Clara. Real-time bidding, reserve pricing, ad exchange validation, multiple attribution.'],
+  ['2010–now','Advisor','Beeminder. Streamlined the architecture of a commitment-contract startup through 30x user growth and the Portland Seed Fund.'],
+  ['2005–2012','Owner','Sweeney & Jordan, LLC. Custom e-commerce for online advertising and supply chains; an autonomous AdWords bid optimizer.'],
+  ['2005–2009','Research Assistant','Strategic Reasoning Group, University of Michigan. A dozen-plus refereed papers; TAC competitions; TAC Ad Auctions game.'],
+  ['2005','Programmer Analyst','Computational Linguistics and Information Retrieval Group, University of Michigan. Graph-based NLP software.'],
+  ['1998–2004','Research Programmer','Gamma Ray Astronomy Group, Iowa State University. Light collection for VERITAS.']
+];
+const edu = [['PhD, Computer Science & Engineering','University of Michigan, 2005–2009'],['MSE, Computer Science & Engineering','University of Michigan, 2005–2007'],['MSE, Financial Engineering','University of Michigan, 2004–2006'],['BS, Mathematics','Iowa State University, 1999–2004'],['BS, Computer Engineering','Iowa State University, 1999–2003']];
+const pubs = ['Searching for approximate equilibria in empirical games','Best-first search for approximate equilibria in empirical games','The multiple attribution problem in pay-per-conversion advertising','Minimal stereoscopic analysis for imaging atmospheric Cherenkov telescope arrays','A multi-time-scale trigger to search for sub-millisecond burst phenomena'];
+const pats = ['Bid agent pool','Method of calculating a reserve price for an auction and apparatus conducting the same','Method of offline experimentation environment and apparatus conducting the same','Method of creating online advertising campaigns for small business entities based on online user traffic pattern','Method and system for integrating deals from web to mobile'];
+document.getElementById('roles').innerHTML = roles.map(r => `<div class="role"><div class="y">${esc(r[0])}</div><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join('');
+document.getElementById('edu').innerHTML = edu.map(e => `<li>${esc(e[0])}<small>${esc(e[1])}</small></li>`).join('');
+document.getElementById('pubs').innerHTML = pubs.map(p => `<li>${esc(p)}</li>`).join('');
+document.getElementById('pats').innerHTML = pats.map(p => `<li>${esc(p)}</li>`).join('');
+
+const steps = [...document.querySelectorAll('.step')];
+const rail = document.getElementById('rail'), cap = document.getElementById('cap');
+rail.innerHTML = steps.map((s, k) => s.dataset.y ? `<span data-k="${k}">${esc(s.dataset.y)}</span>` : '').join('');
+const railSpans = [...rail.children];
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), stage = cv.parentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N = innerWidth < 700 ? 620 : 960;
+const H1 = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+const r1 = [], r2 = [], r3 = [], r4 = [];
+for (let i = 0; i < N; i++) { r1.push(H1(i, 1)); r2.push(H1(i, 2)); r3.push(H1(i, 3)); r4.push(H1(i, 4)); }
+const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const sstep = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+
+let col = [], soft = '#888', rule = '#ddd';
+const probes = document.querySelectorAll('.probe i');
+function readColors() { const c = [...probes].map(p => getComputedStyle(p).color); col = c.slice(0, 4); soft = c[4]; rule = c[5]; }
+readColors();
+new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style', 'class'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
+
+let W = 0, H = 0, g = {};
+function size() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = stage.clientWidth; H = stage.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const small = W < 600 || H < 500;
+  g = { W, H, cx: W * 0.5, cy: small ? H * 0.46 : H * 0.52, S: Math.min(W * (small ? 0.4 : 0.38), H * (small ? 0.36 : 0.34)) };
+}
+const ro = new ResizeObserver(size); ro.observe(stage); size();
+
+/* shared geometry */
+const hex = [];
+for (let q = -18; q <= 18; q++) for (let r = -18; r <= 18; r++) { if (Math.abs(-q - r) > 18) continue; const x = q + r / 2, y = r * 0.866; hex.push([x, y, Math.hypot(x, y)]); }
+hex.sort((a, b) => a[2] - b[2]);
+const hexR = hex[N - 1][2];
+const fib = [];
+for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + 0.5) / N, rr = Math.sqrt(1 - y * y), a = i * 2.39996; fib.push([Math.cos(a) * rr, y, Math.sin(a) * rr]); }
+const LAY = [5, 9, 13, 13, 9, 5], NODES = LAY.reduce((a, b) => a + b, 0);
+const nodeAt = (l, k) => ({ x: g.cx + (l / (LAY.length - 1) - 0.5) * 2.1 * g.S, y: g.cy + (k - (LAY[l] - 1) / 2) * (1.7 * g.S / 12) });
+const nodeIdx = []; LAY.forEach((n, l) => { for (let k = 0; k < n; k++) nodeIdx.push([l, k]); });
+const AG = 36;
+const agentAt = (side, k) => { const rad = 0.3 * g.S * Math.sqrt((k + 0.5) / AG), a = k * 2.39996; return { x: g.cx + (side ? 0.68 : -0.68) * g.S + Math.cos(a) * rad, y: g.cy + Math.sin(a) * rad }; };
+const dem = q => 0.92 - 0.78 * Math.pow(q, 0.9), sup = q => 0.08 + 0.84 * Math.pow(q, 1.5);
+let qs = 0.5; { let lo = 0, hi = 1; for (let k = 0; k < 40; k++) { qs = (lo + hi) / 2; if (dem(qs) > sup(qs)) lo = qs; else hi = qs; } }
+const ps = dem(qs);
+const mbox = () => ({ l: g.cx - 1.05 * g.S, r: g.cx + 1.05 * g.S, t: g.cy - 0.85 * g.S, b: g.cy + 0.85 * g.S });
+
+function label(t, x, y, a, align = 'left', c = soft) { ctx.globalAlpha = a; ctx.fillStyle = c; ctx.font = '500 13px Inter, system-ui, sans-serif'; ctx.textAlign = align; ctx.fillText(t, x, y); }
+function line(pts, a, c = rule, w = 1, dash) { ctx.globalAlpha = a; ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.setLineDash([]); }
+
+/* auction state, rebuilt each round */
+let aRound = -1, aBid = new Float32Array(N), aMax = [], aRes = [], aK = 16;
+function auctionPrep(t) {
+  const K = g.W < 600 ? 10 : 16, rd = Math.floor(t / 2.6);
+  if (rd === aRound && K === aK) return; aRound = rd; aK = K; aMax = Array(K).fill(0); aRes = [];
+  for (let c = 0; c < K; c++) aRes.push(0.22 + 0.32 * H1(c, rd * 3 + 1));
+  for (let i = 0; i < N; i++) { aBid[i] = Math.pow(H1(i, rd * 7 + 3), 1.9); const c = i % K; if (aBid[i] > aMax[c]) aMax[c] = aBid[i]; }
+}
+const abox = () => ({ l: g.cx - 1.15 * g.S, w: 2.3 * g.S, b: g.cy + 0.8 * g.S, h: 1.6 * g.S });
+
+const F = [
+  { p(i, t, o) { o.x = g.cx + (r1[i] - 0.5) * g.W * 0.9 + Math.sin(t * 0.4 + r3[i] * 9) * 14; o.y = g.cy + (r2[i] - 0.5) * g.H * 0.72 + Math.cos(t * 0.35 + r4[i] * 9) * 14; o.s = 1.2 + r3[i] * 1.8; o.c = r4[i] < 0.09 ? 1 : 0; o.a = 0.85; } },
+  { p(i, t, o) {
+      const h = hex[i], sc = g.S * 1.02 / hexR, cyc = t * 0.33, n = Math.floor(cyc), f = cyc - n;
+      o.x = g.cx + h[0] * sc; o.y = g.cy + h[1] * sc;
+      const ang = -0.4 + 0.9 * H1(n, 2), ex = g.cx + (0.1 + 0.25 * H1(n, 3) + 0.12 * f) * g.S * Math.cos(ang * 2), ey = g.cy + (H1(n, 4) - 0.5) * 0.5 * g.S;
+      const dx = o.x - ex, dy = o.y - ey, u = dx * Math.cos(ang) + dy * Math.sin(ang), v = -dx * Math.sin(ang) + dy * Math.cos(ang);
+      const I = Math.exp(-((u / (0.42 * g.S)) ** 2 + (v / (0.12 * g.S)) ** 2) * 2.2) * Math.sin(Math.PI * f) ** 2;
+      o.s = sc * 0.3 + I * sc * 0.28; o.c = I > 0.18 ? 2 : 0; o.a = I > 0.18 ? 0.45 + 0.55 * Math.min(1, I * 1.4) : 0.75;
+    },
+    o(a) { const R = g.S * 1.1; const pts = []; for (let k = 0; k <= 6; k++) { const an = k * TAU / 6 + Math.PI / 6; pts.push([g.cx + Math.cos(an) * R, g.cy + Math.sin(an) * R]); } line(pts, a); } },
+  { p(i, t, o) {
+      const E = { x: g.cx + 0.05 * g.S, y: g.cy + 0.12 * g.S }, rad0 = g.S * (0.03 + 0.37 * Math.sqrt(r2[i])), tau = (t * 0.12 + r3[i]) % 1, s = tau * 5;
+      const rad = rad0 * Math.exp(-0.36 * s), an = r1[i] * TAU + 1.5 * s;
+      o.x = E.x + rad * Math.cos(an); o.y = E.y + rad * Math.sin(an) * 0.92; o.s = 1.5 + r4[i] * 1.4; o.c = rad < 0.05 * g.S ? 2 : 1; o.a = 0.85;
+    },
+    o(a) {
+      const v = [[0, -1], [-0.866, 0.5], [0.866, 0.5]].map(p => [g.cx + p[0] * 1.08 * g.S, g.cy + 0.06 * g.S + p[1] * 1.08 * g.S]);
+      line([...v, v[0]], a, soft);
+      label('Strategy A', v[0][0], v[0][1] - 10, a, 'center'); label('Strategy B', v[1][0], v[1][1] + 22, a, 'center'); label('Strategy C', v[2][0], v[2][1] + 22, a, 'center');
+      const E = [g.cx + 0.05 * g.S, g.cy + 0.12 * g.S]; ctx.globalAlpha = a; ctx.strokeStyle = col[2]; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(E[0], E[1], 0.08 * g.S, 0, TAU); ctx.stroke();
+      line([[E[0] + 0.06 * g.S, E[1] - 0.06 * g.S], [E[0] + 0.34 * g.S, E[1] - 0.46 * g.S]], a, col[2]);
+      label('Equilibrium', E[0] + 0.36 * g.S, E[1] - 0.48 * g.S, a, 'left', col[3]);
+    } },
+  { prep: auctionPrep, p(i, t, o) {
+      const K = aK, c = i % K, B = abox(), cw = B.w / K, v = aBid[i];
+      o.x = B.l + (c + 0.5) * cw + (r1[i] - 0.5) * cw * 0.5; o.y = B.b - v * B.h;
+      const win = v === aMax[c] && v > aRes[c]; o.s = win ? 4.2 : 1.6 + r4[i]; o.c = win ? 2 : v > aRes[c] ? 1 : 0; o.a = v > aRes[c] ? 0.9 : 0.6;
+    },
+    o(a) {
+      const B = abox(), cw = B.w / aK; line([[B.l, B.b + 6], [B.l + B.w, B.b + 6]], a, soft);
+      for (let c = 0; c < aK; c++) { const y = B.b - aRes[c] * B.h; line([[B.l + c * cw + cw * 0.12, y], [B.l + (c + 1) * cw - cw * 0.12, y]], a, col[3], 1.5); }
+      label('Reserve price', B.l, B.b - aRes[0] * B.h - 10, a);
+    } },
+  { p(i, t, o) {
+      const B = mbox(), side = i % 2, q = (r1[i] + t * 0.025 * (side ? 1 : -1) + 10) % 1, p = side ? sup(q) : dem(q);
+      o.x = B.l + q * (B.r - B.l); o.y = B.b - p * (B.b - B.t) + (r2[i] - 0.5) * 0.035 * (B.b - B.t);
+      const near = Math.abs(q - qs) < 0.045; o.s = near ? 2.8 : 1.5 + r4[i] * 1.2; o.c = near ? 2 : side ? 3 : 1; o.a = near ? 1 : 0.75;
+    },
+    o(a) {
+      const B = mbox(), X = B.l + qs * (B.r - B.l), Y = B.b - ps * (B.b - B.t);
+      line([[B.l, B.t], [B.l, B.b], [B.r, B.b]], a, soft);
+      line([[B.l, Y], [X, Y], [X, B.b]], a, col[2], 1, [4, 4]);
+      label('Demand', B.l + 0.06 * (B.r - B.l), B.b - dem(0.06) * (B.b - B.t) - 14, a, 'left', col[1]);
+      label('Supply', B.r, B.b - sup(0.96) * (B.b - B.t) + 22, a, 'right', col[3]);
+      label('Clearing price', B.l + 8, Y - 8, a, 'left', col[2]);
+      label('Quantity', B.r, B.b + 20, a, 'right'); label('Price', B.l, B.t - 10, a);
+    } },
+  { p(i, t, o) {
+      const p = fib[i], rot = t * 0.22, tl = 0.38, R = g.S * 1.02;
+      const X = p[0] * Math.cos(rot) - p[2] * Math.sin(rot), Z = p[0] * Math.sin(rot) + p[2] * Math.cos(rot);
+      const Y2 = p[1] * Math.cos(tl) - Z * Math.sin(tl), Z2 = p[1] * Math.sin(tl) + Z * Math.cos(tl);
+      o.x = g.cx + X * R; o.y = g.cy - Y2 * R;
+      const front = Z2 > 0, hub = front && r3[i] < 0.045;
+      o.s = hub ? 3 + 1.4 * Math.sin(t * 3 + i) : front ? 1.3 + 1.4 * Z2 : 1.1; o.c = hub ? 2 : front ? 1 : 0; o.a = front ? 0.35 + 0.6 * Z2 : 0.3;
+    },
+    o(a) { ctx.globalAlpha = a; ctx.strokeStyle = rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(g.cx, g.cy, g.S * 1.04, 0, TAU); ctx.stroke(); } },
+  { p(i, t, o) {
+      const L = LAY.length;
+      if (i < NODES) { const [l, k] = nodeIdx[i], n = nodeAt(l, k); o.x = n.x; o.y = n.y; o.s = 4.2; o.c = l === L - 1 ? 2 : 3; o.a = 1; return; }
+      const tau = (t * 0.2 + r1[i]) % 1, seg = tau * (L - 1), l = Math.floor(seg), f = sstep(seg - l);
+      const a = nodeAt(l, Math.floor(H1(i, l + 10) * LAY[l])), b = nodeAt(l + 1, Math.floor(H1(i, l + 11) * LAY[l + 1]));
+      o.x = lerp(a.x, b.x, f); o.y = lerp(a.y, b.y, f); o.s = 1.5; o.c = l >= L - 2 ? 2 : 1; o.a = 0.8;
+    },
+    o(a) {
+      ctx.globalAlpha = a * 0.55; ctx.strokeStyle = rule; ctx.lineWidth = 1; ctx.beginPath();
+      for (let l = 0; l < LAY.length - 1; l++) for (let j = 0; j < LAY[l]; j++) for (let k = 0; k < LAY[l + 1]; k++) { const p = nodeAt(l, j), q = nodeAt(l + 1, k); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); }
+      ctx.stroke(); label('Inputs', nodeAt(0, 0).x, nodeAt(1, 0).y - 18, a, 'center'); label('Decisions', nodeAt(5, 0).x, nodeAt(4, 0).y - 18, a, 'center');
+    } },
+  { p(i, t, o) {
+      if (i < 2 * AG) { const side = i >= AG ? 1 : 0, n = agentAt(side, i % AG); o.x = n.x; o.y = n.y; o.s = 4.4; o.c = side ? 3 : 1; o.a = 1; return; }
+      const A = agentAt(0, Math.floor(H1(i, 21) * AG)), B = agentAt(1, Math.floor(H1(i, 22) * AG));
+      const tau = (t * 0.16 + r1[i]) % 1, u = sstep(tau < 0.5 ? tau * 2 : 2 - tau * 2);
+      const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + (0.25 + 0.35 * r2[i]) * g.S * (r3[i] < 0.5 ? 1 : -1);
+      o.x = (1 - u) ** 2 * A.x + 2 * (1 - u) * u * mx + u * u * B.x; o.y = (1 - u) ** 2 * A.y + 2 * (1 - u) * u * my + u * u * B.y;
+      o.s = 1.4; o.c = 2; o.a = 0.65;
+    },
+    o(a) { const A = agentAt(0, 0), B = agentAt(1, 0); label('Consumer agents', A.x, g.cy + 0.48 * g.S, a, 'center', col[1]); label('Business agents', B.x, g.cy + 0.48 * g.S, a, 'center', col[3]); } },
+  { p(i, t, o) {
+      const rad = g.S * 1.0 * Math.sqrt((i + 0.5) / N), an = i * 2.39996 + t * 0.06;
+      o.x = g.cx + Math.cos(an) * rad; o.y = g.cy + Math.sin(an) * rad; o.s = 1.2 + (1 - rad / g.S) * 1.9; o.c = rad < 0.13 * g.S ? 2 : 1; o.a = 0.85;
+    } }
+];
+
+const px = new Float32Array(N), py = new Float32Array(N), ps2 = new Float32Array(N);
+const oa = {}, ob = {};
+for (let i = 0; i < N; i++) { F[0].p(i, 0, oa); px[i] = oa.x; py[i] = oa.y; ps2[i] = oa.s; }
+
+let lastCap = -1;
+function progress() {
+  const sb = stage.getBoundingClientRect(), mobile = sb.left < 20;
+  const top = mobile ? sb.bottom : 0, mid = top + (innerHeight - top) * (mobile ? 0.4 : 0.5);
+  const m = steps.map(s => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+  if (mid <= m[0]) return 0;
+  for (let k = 0; k < m.length - 1; k++) if (mid < m[k + 1]) return k + (mid - m[k]) / (m[k + 1] - m[k]);
+  return m.length - 1;
+}
+
+function frame(now) {
+  const t = reduce ? 6 : now / 1000, pos = progress();
+  const A = Math.floor(pos), B = Math.min(A + 1, F.length - 1), e = sstep((pos - A - 0.3) / 0.4);
+  const k = e < 0.5 ? A : B;
+  if (k !== lastCap) { lastCap = k; cap.textContent = steps[k].dataset.cap || ''; railSpans.forEach(s => s.classList.toggle('on', +s.dataset.k === k)); }
+  F[A].prep && F[A].prep(t); F[B].prep && F[B].prep(t);
+  ctx.clearRect(0, 0, W, H);
+  if (F[A].o && e < 1) F[A].o(1 - e);
+  if (F[B].o && B !== A && e > 0) F[B].o(e);
+  const sp = reduce ? 1 : 0.085;
+  for (let i = 0; i < N; i++) {
+    F[A].p(i, t, oa); F[B].p(i, t, ob);
+    px[i] += (lerp(oa.x, ob.x, e) - px[i]) * sp; py[i] += (lerp(oa.y, ob.y, e) - py[i]) * sp; ps2[i] += (lerp(oa.s, ob.s, e) - ps2[i]) * 0.2;
+    ctx.globalAlpha = lerp(oa.a, ob.a, e); ctx.fillStyle = col[e < 0.5 ? oa.c : ob.c];
+    ctx.beginPath(); ctx.arc(px[i], py[i], Math.max(0.6, ps2[i]), 0, TAU); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+
+</body>
+</html>

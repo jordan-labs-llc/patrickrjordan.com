@@ -1,194 +1,609 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PC8KNJ6FE8"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-PC8KNJ6FE8');
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PC8KNJ6FE8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PC8KNJ6FE8');</script>
+<title>Patrick R. Jordan · A long game</title>
+<meta name="description" content="How AI agents went from the lab and trading competitions to real money, whole markets and everyday life, told through six chapters of my working life.">
+<link rel="canonical" href="https://patrickrjordan.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Patrick R. Jordan · A long game">
+<meta property="og:description" content="How AI agents went from the lab and trading competitions to real money, whole markets and everyday life, told through six chapters of my working life.">
+<meta property="og:url" content="https://patrickrjordan.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and exact: the front page of one long working life, read as a story
+   IDEA agents went from something tested in a lab and in tournaments to something the economy runs on; my chapters climb that same ladder
+   PICTURE one climb chart: time across, where agents operate going up (lab, competitions, real money, whole markets, everyday life); then each chapter is a full-height live scene of that chapter's agents, growing in number and stakes
+   COLOUR a near-black frame; six chapter palettes (night sky and Cherenkov blue, paper and red, phosphor terminal, search blue, pale violet, felt grey); safety yellow for my path and for agents acting
+   TYPE Newsreader, light and large, for display and prose; IBM Plex Mono small caps for kickers, labels and data
+   LAYOUT laptop: opener text left, chart right; chapters as a sticky scene left with a column of short steps right; phone: scene pinned on top, steps scroll beneath */
+:root{
+ color-scheme:dark;
+ --frame:#0f1113;--frame-ink:#ebe8e1;--frame-dim:#8c9097;--hi:#ffe600;
+ --display:"Newsreader",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--frame);color:var(--frame-ink);font:19px/1.45 var(--display);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+svg{display:block}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.kick{font:500 11.5px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--frame-dim)}
+/* opener */
+.open{max-width:1560px;margin:0 auto;padding-block:32px 40px;display:grid;gap:20px 48px;align-items:center;min-height:min(100svh,920px)}
+@media(min-width:1000px){.open{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}}
+.open .txt{display:grid;gap:22px}
+.open h1{font-size:clamp(56px,7vw,116px);line-height:.9;letter-spacing:-.035em;font-weight:300;font-variation-settings:"opsz" 72}
+.open h1 em{font-style:italic;font-weight:300}
+.open .dek{font-size:clamp(19px,1.6vw,23px);line-height:1.42;max-width:46ch;font-variation-settings:"opsz" 24}
+.open .dek p+p{margin-top:.8em}
+.open .cue{font:400 11.5px/1.5 var(--mono);color:var(--frame-dim);letter-spacing:.04em}
+#openTree{width:100%;aspect-ratio:1000/620}
+#openTree svg{width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 11px/1.4 var(--mono);color:var(--frame-dim);letter-spacing:.03em;margin-top:6px}
+.legend i{display:inline-block;width:22px;vertical-align:middle;margin-right:6px}
+/* contents interlude */
+.inter{max-width:1100px;margin:0 auto;padding-block:40px 56px}
+.inter .kick{text-align:center;margin-bottom:22px}
+.toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2a2e33;border:1px solid #2a2e33;border-radius:6px;overflow:hidden}
+.toc a{display:flex;flex-direction:column;gap:6px;padding:18px 18px 20px;background:#15181b;text-decoration:none;height:100%}
+.toc a:hover{background:#1c2024}
+.toc a:focus-visible{outline:2px solid var(--hi);outline-offset:-2px}
+.toc .m{font:400 11px/1.4 var(--mono);color:var(--frame-dim);letter-spacing:.04em}
+.toc .t{font-size:22px;line-height:1.15;font-variation-settings:"opsz" 36}
+.toc .sw{display:flex;gap:4px;margin-top:auto;padding-top:8px}
+.toc .sw i{width:14px;height:6px;border-radius:2px}
+@media(max-width:800px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.toc{grid-template-columns:minmax(0,1fr)}}
+/* chapters */
+.ch{position:relative;background:var(--bg);color:var(--ink)}
+.ch .wrap{display:grid;grid-template-columns:minmax(0,1fr) min(470px,38vw)}
+.ch .gfx{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg)}
+.ch .gfx svg{width:100%;height:100%}
+.ch .col{padding:30vh 36px 38vh 24px}
+.ch .head{margin-bottom:36vh}
+.ch .eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:12px}
+.ch h2{font-size:clamp(32px,3.1vw,48px);line-height:1.04;letter-spacing:-.018em;font-weight:400;font-variation-settings:"opsz" 72;text-wrap:balance}
+.ch .lede{font-size:17px;line-height:1.45;max-width:38ch;opacity:.8;margin-top:18px;font-family:var(--mono);font-size:13px;letter-spacing:.01em}
+.ch .step{min-height:62vh;display:flex;align-items:center}
+.ch .step>div{max-width:38ch;opacity:.38;transition:opacity .5s}
+.ch .step.on>div{opacity:1}
+.ch .step p{font-size:20px;line-height:1.48;font-variation-settings:"opsz" 20}
+.ch .step b{font-weight:500}
+.ch .src{display:block;font:400 11px/1.5 var(--mono);letter-spacing:.02em;opacity:.7;margin-top:12px}
+.ch .read{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:3px;text-decoration:none;font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.ch .read:hover{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.ch .read:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:899px){
+ .ch .wrap{grid-template-columns:minmax(0,1fr)}
+ .ch .gfx{height:54svh;z-index:1}
+ .ch .col{padding:8vh 0 26vh}
+ .ch .head{margin-bottom:18vh}
+ .ch .step{min-height:44vh;align-items:flex-end;padding-bottom:4vh}
+ .ch .step p{font-size:18px}
+ .ch .step>div{max-width:none}
+}
+.c1{--bg:#0b1430;--ink:#e8eefc;--dim:#6f84b8;--ghost:#26386a;--acc:#8fc3ff;--node:#0b1430}
+.c2{--bg:#f3eedd;--ink:#1d1b16;--dim:#8f8670;--ghost:#cfc6aa;--acc:#b8322a;--node:#f3eedd}
+.c3{--bg:#030906;--ink:#72f58e;--dim:#2f7a4c;--ghost:#164a2b;--acc:#ffb347;--node:#030906}
+.c4{--bg:#0b2558;--ink:#eaf1ff;--dim:#6d8fd0;--ghost:#21427f;--acc:#ffd166;--node:#0b2558}
+.c5{--bg:#f3eef7;--ink:#3b1a5c;--dim:#9a84b2;--ghost:#d9cce6;--acc:#8a4fbe;--node:#f3eef7}
+.c6{--bg:#1a1a19;--ink:#f6f5f0;--dim:#9a998f;--ghost:#3a3a35;--acc:#ffe600;--node:#1a1a19}
+/* closing */
+.closing{max-width:1400px;margin:0 auto;padding-block:90px 60px;display:grid;gap:40px;align-items:center}
+@media(min-width:1000px){.closing{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.closing h2{font-size:clamp(38px,5vw,78px);line-height:1;letter-spacing:-.02em;font-weight:300;font-variation-settings:"opsz" 72;text-wrap:balance}
+.closing .body{font-size:20px;line-height:1.45;max-width:44ch;margin-top:22px}
+.closing .body p+p{margin-top:.8em}
+footer{max-width:1400px;margin:0 auto;padding-block:20px 48px;font:400 11px/1.5 var(--mono);color:var(--frame-dim);letter-spacing:.03em}
+/* fixed mini tree */
+#mini{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:14px;width:150px;z-index:4;pointer-events:none;padding:8px 8px 6px;border-radius:4px;background:var(--mini-bg,transparent);color:var(--mini-ink,#fff);transition:opacity .4s,background .4s}
+#mini .cap{font:400 10.5px/1.3 var(--mono);margin-top:3px;opacity:.85}
+@media(max-width:899px){#mini{display:none}}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patrick R. Jordan · Strategic reasoning for agents</title>
-    <meta name="description" content="Patrick R. Jordan builds agents that reason strategically, and designs the markets they meet in.">
-    <meta name="theme-color" content="#0F0805">
-    <link rel="canonical" href="https://patrickrjordan.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Patrick R. Jordan · Strategic reasoning for agents">
-    <meta property="og:description" content="I build agents that reason strategically, and design the markets they meet in.">
-    <meta property="og:url" content="https://patrickrjordan.com/">
-    <meta property="og:image" content="https://patrickrjordan.com/talks/when-everyone-has-an-agent/og.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css">
+/* agents story additions */
+#openChart{width:100%;aspect-ratio:1000/640}
+#openChart svg,#endChart svg{width:100%;height:100%}
+.ch .gfx canvas{width:100%;height:100%;display:block}
+.ladder{position:absolute;left:max(4vw,16px);top:22px;display:grid;gap:3px;font:500 10.5px/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase;pointer-events:none}
+.ladder .k{opacity:.6;margin-bottom:4px}
+.ladder span{display:flex;align-items:center;gap:8px;color:var(--dim)}
+.ladder span::before{content:"";width:14px;height:2px;background:currentColor;opacity:.5}
+.ladder span.on{color:var(--acc)}
+.ladder span.on::before{width:26px;height:3px;opacity:1}
+.ladder span.next{color:var(--ink);opacity:.55}
+.ladder span.next::before{background:none;border-top:2px dashed currentColor;height:0}
+.gkey{position:absolute;left:max(4vw,16px);bottom:22px;right:24px;font:400 11px/1.5 var(--mono);letter-spacing:.03em;color:var(--dim);pointer-events:none}
+@media(max-width:899px){.ladder{top:12px;font-size:9.5px}.ladder .k{display:none}.gkey{bottom:10px;font-size:10px}}
+</style>
 </head>
 <body>
-    <header class="site-header">
-        <div class="wrap">
-            <a href="/" class="brand" aria-label="Patrick R. Jordan, home">
-                <span class="monogram" aria-hidden="true">PJ</span>
-                <span class="brand-name">Patrick R. Jordan</span>
-            </a>
-            <nav class="nav" aria-label="Primary">
-                <a class="section-link" href="/story/">Story</a>
-                <a class="section-link" href="#now">Now</a>
-                <a class="section-link" href="#demos">Demos</a>
-                <a class="section-link" href="#talks">Talks</a>
-                <a class="section-link" href="#shipped">Shipped</a>
-                <span class="divider" aria-hidden="true"></span>
-                <span class="icons">
-                    <a class="icon-link" href="https://www.linkedin.com/in/patrickrjordan/" aria-label="LinkedIn" title="LinkedIn">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    </a>
-                    <a class="icon-link" href="https://github.com/pjordan" aria-label="GitHub" title="GitHub">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                    </a>
-                </span>
-            </nav>
-        </div>
-    </header>
+<div id="mini" hidden></div>
 
-    <main>
-        <section class="hero">
-            <div class="wrap">
-                <div class="hero-copy">
-                    <p class="eyebrow">Strategic reasoning for agents</p>
-                    <h1>I build agents that reason strategically, <span class="accent-italic">and design the markets they meet in.</span></h1>
-                    <p class="lede">I am a member of the technical staff in AI Experiences.</p>
-                    <div class="actions">
-                        <a class="btn btn-primary" href="/demos/espresso-arena/">Explore Espresso Arena</a>
-                        <a class="btn" href="/talks/when-everyone-has-an-agent/">Watch the keynote</a>
-                        <a class="btn" href="/story/">How I got here</a>
-                    </div>
-                </div>
-<pre class="id-card" aria-label="Profile as JSON">{
-  <span class="k">"protocol"</span>: <span class="s">"HCP/1.0"</span>,
-  <span class="k">"entity"</span>: {
-    <span class="k">"name"</span>: <span class="s">"Patrick R. Jordan"</span>,
-    <span class="k">"type"</span>: <span class="s">"human"</span>,
-    <span class="k">"role"</span>: <span class="s">"Member of Technical Staff"</span>,
-    <span class="k">"team"</span>: <span class="s">"AI Experiences"</span>
-  },
-  <span class="k">"interests"</span>: [
-    <span class="s">"strategic reasoning"</span>,
-    <span class="s">"multi-agent systems"</span>,
-    <span class="s">"empirical game theory"</span>,
-    <span class="s">"market design"</span>
-  ]
-}</pre>
-            </div>
-        </section>
+<section class="open pad" id="top">
+  <div class="txt">
+    <div class="kick">Understanding agents · Patrick R. Jordan · 1998 to now</div>
+    <h1>From the lab to the <em>economy</em></h1>
+    <div class="dek">
+      <p>For most of my working life I have built software that acts on its own. When I started, it lived in a physics lab, and then in tournaments where agents traded against agents for a ranking.</p>
+      <p>Then the agents started spending real money, then running whole markets. Now they compare, decide and pay for people. Agents went from something we tested to something the economy runs on, and soon something all of us will rely on.</p>
+    </div>
+    <div class="cue">Six chapters. Scroll to climb ↓</div>
+  </div>
+  <div>
+    <div id="openChart" role="img" aria-label="A chart from 1998 to 2030. The vertical axis is where agents operate, rising from the lab, to competitions, to real money, to whole markets, to everyday life. A yellow line climbs through my six chapters, and grey markers show field milestones: the first Trading Agent Competition in 2000, real-time bidding around 2009, ChatGPT in 2022, MCP in 2024 and agent payment protocols in 2025. A dashed line continues to everyday life by 2030."></div>
+    <div class="legend"><span><i style="height:5px;background:var(--hi);border-radius:3px"></i>My work, chapter by chapter</span><span><i style="border-top:1px dotted #8c9097"></i>Milestones in the field</span><span><i style="border-top:2px dashed #ebe8e1"></i>Where it is heading</span></div>
+  </div>
+</section>
 
-        <section class="section" id="now">
-            <div class="wrap">
-                <div class="now-head">
-                    <div>
-                        <p class="eyebrow">Now</p>
-                        <h2>When everyone has an agent, every recommendation is a move in a game.</h2>
-                    </div>
-                    <p>Each agent’s best move depends on what the others do. I’m working on agents that reason about that, and on environments where useful behavior is also the winning strategy.</p>
-                </div>
-                <div class="pillars">
-                    <div class="pillar">
-                        <p class="num">01</p>
-                        <h3>Strategic agents</h3>
-                        <p>Agents that anticipate other agents, not just predict what a user wants.</p>
-                    </div>
-                    <div class="pillar">
-                        <p class="num">02</p>
-                        <h3>Empirical game theory</h3>
-                        <p>Simulate the game, solve it, learn a better response, repeat.</p>
-                    </div>
-                    <div class="pillar">
-                        <p class="num">03</p>
-                        <h3>Market design</h3>
-                        <p>Access, payment, and mobility: the knobs that decide who agents work for.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="inter pad">
+  <div class="kick">Six chapters, from the lab to everyday life</div>
+  <ol class="toc" id="toc"></ol>
+</section>
 
-        <section class="section" id="demos">
-            <div class="wrap">
-                <h2 class="eyebrow">Demos</h2>
-                <a class="feature" href="/demos/espresso-arena/">
-                    <img src="/img/espresso-arena.jpg" width="1200" height="750" alt="Espresso Arena: the demo's title screen reading Five machines. One buyer. Two offers.">
-                    <div class="feature-body">
-                        <p class="kicker">Interactive · runs in your browser</p>
-                        <h3>Espresso Arena</h3>
-                        <p class="tagline">Five machines. One buyer. Two offers.</p>
-                        <p>Two recommender agents compete for one buyer. Watch strategies gain and lose share, run the EGTA loop epoch by epoch, and see how the incentive changes what the agents learn.</p>
-                        <span class="more">Explore the arena →</span>
-                    </div>
-                </a>
-            </div>
-        </section>
+<div id="chapters"></div>
 
-        <section class="section" id="talks">
-            <div class="wrap">
-                <h2 class="eyebrow">Talks</h2>
-                <div class="talk">
-                    <a href="/talks/when-everyone-has-an-agent/" aria-label="When Everyone Has an Agent, talk page">
-                        <img src="/talks/when-everyone-has-an-agent/cover-preview.jpg" width="1280" height="720" loading="lazy" alt="Title slide: When Everyone Has an Agent, from better decisions to better markets">
-                    </a>
-                    <div class="talk-body">
-                        <p class="talk-meta">Keynote · GenAIECommerce 2026 at ACM RecSys · Minneapolis · September 2026</p>
-                        <h3><a href="/talks/when-everyone-has-an-agent/" style="color: inherit;">When Everyone Has an Agent</a></h3>
-                        <p class="sub">From better decisions to better markets</p>
-                        <p>Recommendation games, LLM agents as strategic players, empirical game-theoretic analysis, and the knobs a market designer controls.</p>
-                        <div class="actions">
-                            <a class="btn btn-primary btn-sm" href="/talks/when-everyone-has-an-agent/slides.html">Slides</a>
-                            <a class="btn btn-sm" href="/talks/when-everyone-has-an-agent/slides.pdf">PDF</a>
-                            <a class="btn btn-sm" href="/talks/when-everyone-has-an-agent/#references">References</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="closing pad" id="end">
+  <div id="endChart" style="aspect-ratio:1000/640" role="img" aria-label="The whole climb again, from the lab in 1998 to everyday life."></div>
+  <div>
+    <h2>Agents left the lab. Now they have to work for everyone.</h2>
+    <div class="body">
+      <p>For years, agents were something we tested: in a lab, in a tournament. Then they spent real money and ran whole markets. Next they will act for all of us.</p>
+      <p>The question I keep working on has not changed: when a system is full of agents, how do you make it work well for the people behind them? The chapter pages hold the details and their sources.</p>
+    </div>
+  </div>
+</section>
+<footer class="pad">© 2026 Patrick R. Jordan · Opinions are my own.</footer>
 
-        <section class="section" id="shipped">
-            <div class="wrap">
-                <div class="shipped-head">
-                    <h2 class="eyebrow">Shipped with my teams</h2>
-                    <p>Agentic commerce, in production.</p>
-                </div>
-                <div class="shipped">
-                    <article>
-                        <p class="date">January 2026</p>
-                        <h3>Copilot Checkout</h3>
-                        <p>Purchases directly inside Microsoft Copilot.</p>
-                        <p class="press"><a href="https://searchengineland.com/microsoft-launches-copilot-checkout-and-brand-agents-467175" target="_blank" rel="noopener">Search Engine Land</a> · <a href="https://about.ads.microsoft.com/en/blog/post/january-2026/conversations-that-convert-copilot-checkout-and-brand-agents" target="_blank" rel="noopener">Microsoft Ads Blog</a></p>
-                    </article>
-                    <article>
-                        <p class="date">November 2025</p>
-                        <h3>Price Insights</h3>
-                        <p>Price history and deal timing in Copilot and Edge.</p>
-                        <p class="press"><a href="https://www.theverge.com/news/829180/microsoft-copilot-ai-personal-shopper" target="_blank" rel="noopener">The Verge</a> · <a href="https://blogs.windows.com/msedgedev/2025/11/25/shop-smarter-with-copilot-in-edge-this-holiday-season/" target="_blank" rel="noopener">Windows Blog</a></p>
-                    </article>
-                    <article>
-                        <p class="date">March 2025</p>
-                        <h3>Copilot in Microsoft Advertising</h3>
-                        <p>An assistant for creating, optimizing, and analyzing campaigns.</p>
-                        <p class="press"><a href="https://searchengineland.com/microsoft-brings-copilot-to-the-advertising-platform-for-all-440026" target="_blank" rel="noopener">Search Engine Land</a> · <a href="https://about.ads.microsoft.com/en/blog/post/march-2025/transforming-the-future-of-audience-engagement" target="_blank" rel="noopener">Microsoft Ads Blog</a></p>
-                    </article>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="wrap">
-            <p>© 2026 Patrick R. Jordan · Opinions are my own.</p>
-            <nav aria-label="Footer">
-                <a href="/protocols/">Protocol notes: UCP, MCP, A2A →</a>
-                <a href="/pulse.html">Repo pulse</a>
-            </nav>
-        </div>
-    </footer>
+<script>
+(function(){
+'use strict';
+const A="";
+const TIERS=["Lab","Competitions","Real money","Whole markets","Everyday life"];
+const CH=[
+ {n:"I",at:1998,tier:0,lt:0,yrs:"1998 to 2004",title:"Evolving a light cone",url:"/chapters/iowa.html",
+  q:"The first program I built searched on its own, in a physics lab.",role:"Research programmer · Iowa State University Gamma-Ray Astronomy Group",
+  key:"A light cone in section above a camera tube. Bright rays reach the tube. The wall shape evolves.",
+  steps:["Ground telescopes catch the faint blue flash a gamma ray makes when it hits the atmosphere. Every photon counts, so the light has to be funnelled into each camera pixel.",
+   "I wrote the AI software for the Gamma-Ray Astronomy Group at Iowa State University: <b>genetic algorithms</b> that kept the better cone shapes, varied them, and searched again, generation after generation.",
+   "The evolved design, published with Frank Krennrich in 2004, was later used in VERITAS, raising light collection from <b>about 55 to 75 percent</b>.<span class='src'>Jordan &amp; Krennrich 2004 · VERITAS focal plane, 2007</span>"]},
+ {n:"II",at:2005,tier:1,lt:1,yrs:"2005 to 2010",title:"The simulated market",url:"/chapters/michigan.html",
+  q:"Then agents traded with agents, in tournaments.",role:"University of Michigan · Strategic Reasoning Group with Michael Wellman",
+  key:"Paper models of the two tournament games, then the payoff landscape that simulating them approximates. Higher layers pay more.",
+  steps:["The Trading Agent Competition, started in 2000, let research teams pit their software traders against each other in simulated markets.",
+   "Our agent <b>DeepMaize</b> won the TAC Supply Chain Management competition in 2008 and 2009. Those games are far too large to write down, so we simulated them and built models from what the simulations revealed.",
+   "I also co-designed <b>TAC Ad Auctions</b>, a game in which agents bid for the ad slots on search results, and architected the server that ran it. It was the market I would spend the next decade in, in miniature.",
+   "The deeper question was what a good strategy is when every trader is an agent. With Schvartzman and Wellman, I named the <b>strategy exploration</b> problem and introduced MRCP, an idea later built on by PSRO.<span class='src'>Jordan, Schvartzman &amp; Wellman, AAMAS 2010</span>"]},
+ {n:"III",at:2010,tier:2,lt:2,yrs:"2010 to 2012",title:"The real auction",url:"/chapters/yahoo.html",
+  q:"Then the agents started spending real money.",role:"Scientist · Yahoo! Labs",
+  key:"A model of real-time bidding: an impression goes to the exchange, bidding agents raise their bids, and the winner pays the publisher.",
+  steps:["At Yahoo! Labs the auctions stopped being simulations. In real-time bidding, software decides in a fraction of a second whether to bid on an ad, and <b>every bid spends an advertiser's money</b>.",
+   "I worked on the real-time bidding stack, <b>automated reserve prices</b>, validation for the ad exchange, and attribution across the steps that lead to a purchase.",
+   "It was also where I first worked with <b>JC Mao, Eren Manavoglu, Rukmini Iyer</b>, and others, whom I kept working with at Microsoft."]},
+ {n:"IV",at:2012.5,tier:3,lt:3,yrs:"2012 to 2021",title:"The search marketplace",url:"/chapters/microsoft-advertising.html",
+  q:"Advertisers handed the bidding to an agent.",role:"Senior Scientist to Partner Scientist Manager · Bing Ads, now Microsoft Advertising",
+  key:"A miniature market: each block is an advertiser and its height is the bid. Every search rolls in and starts an auction. Gold: an agent bidding for its advertiser.",
+  steps:["Search runs an auction on every query that shows ads, and <b>the market never closes</b>. I joined Bing Ads in 2012 and stayed nine years, tuning how ads are ranked, priced and laid out.",
+   "For years advertisers set bids by hand. With auto-bidding, an advertiser states a goal and an agent bids in every auction for them.",
+   "I, together with the newly formed team, brought <b>auto-bidding</b> to Microsoft Advertising, owning the algorithmic and AI aspects of the first product. The bidders in the market were becoming <b>agents</b>."]},
+ {n:"V",at:2021.6,tier:3.3,lt:3,yrs:"2021 to 2024",title:"The network",url:"/chapters/audience-network.html",
+  q:"At scale, agents became the market.",role:"General Manager · Microsoft Audience Network",
+  key:"The ad network as a nucleus, sites and apps as electrons in orbit. Each flash of light is an automated auction.",
+  steps:["Display advertising runs on automated auctions across publishers' sites and apps, each decided in a fraction of a second. <b>No person is in the loop for any single ad.</b>",
+   "As general manager of the <b>Microsoft Audience Network</b>, I led the engineers, scientists and product managers behind it through multi-year double-digit growth, while privacy changes rewrote the rules.",
+   "I was on the <b>Xandr acquisition</b> team, and later responsible for the Xandr Invest engineering team."]},
+ {n:"VI",at:2024.2,tier:3.75,lt:4,yrs:"2024 to now",title:"Agents in the market",url:"/chapters/agents.html",
+  q:"Now everyone gets an agent.",role:"Member of Technical Staff, Agentic Economies",
+  key:"Buyers on the left, sellers on the right. Habit pulls buyers toward the same sellers; agents (yellow) break the pull and find better matches. A ring is a purchase.",
+  steps:["People began asking assistants instead of searching, and then letting them act: <b>compare, decide and pay</b>. Agents are leaving the ad auction for everyday life.",
+   "As general manager of the Advanced Reasoning Group, my teams shipped Copilot in Microsoft Advertising, price insights and Copilot Checkout, reimagined the auction mechanism, and engineered state-of-the-art advances in auto-bidding. I was Microsoft's representative on the <b>UCP Tech Council</b>, for an open standard for agentic commerce.",
+   "Since May 2026 I have been building agentic economies. When the buyer and the seller both send an agent, <b>the market itself has to be designed to work for people</b>."]}
+];
+const FIELD=[
+ {at:2000.5,yr:"2000",t:"First Trading Agent Competition",ly:2.35,anc:"start"},
+ {at:2009,yr:"c. 2009",t:"Real-time bidding spreads",ly:.95,anc:"start"},
+ {at:2022.9,yr:"2022",t:"ChatGPT launches",ly:1.75,anc:"end"},
+ {at:2024.9,yr:"2024",t:"MCP: agents get tools",ly:1.15,anc:"end"},
+ {at:2025.7,yr:"2025",t:"Agent payment protocols",ly:.55,anc:"end"}
+];
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MONO='"IBM Plex Mono",monospace',DISP='Newsreader,serif';
+/* ---------- the climb: time across, where agents operate going up ---------- */
+const W=1000,H=640,START=1992.6,END=2030.6,NOW=2026.94,TOP=70,BOT=540;
+const X=t=>(t-START)/(END-START)*W, Y=v=>BOT-v/4*(BOT-TOP), R=i=>10+i*2.6;
+const P=CH.map(c=>[X(c.at),Y(c.tier)]);
+const seg=(a,b)=>`C${(a[0]+b[0])/2},${a[1]} ${(a[0]+b[0])/2},${b[1]} ${b[0]},${b[1]}`;
+const NOWP=[X(NOW),Y(3.95)],FUT=[X(2030.2),Y(4.32)];
+function chart(svg,pal,o){
+ svg.textContent="";const g=el("g",{},svg);const upto=o.upto??5;
+ if(o.axis!==false){
+  TIERS.forEach((t,k)=>{const y=Y(k);el("line",{x1:0,x2:W,y1:y,y2:y,stroke:pal.ghost,"stroke-width":1},g);
+   if(o.labels!==false){const s=el("text",{x:0,y:y-8,fill:k===4?pal.ink:pal.dim,"font-size":11.5,"font-family":MONO,"letter-spacing":".08em"},g);s.textContent=t.toUpperCase()}});
+  el("line",{x1:0,x2:W,y1:BOT+40,y2:BOT+40,stroke:pal.dim,"stroke-width":1},g);
+  if(o.labels!==false)for(let y=2000;y<=2030;y+=5){el("line",{x1:X(y),x2:X(y),y1:BOT+40,y2:BOT+46,stroke:pal.dim},g);const t=el("text",{x:X(y),y:BOT+62,"text-anchor":"middle",fill:pal.dim,"font-size":12,"font-family":MONO},g);t.textContent=y}
+  el("line",{x1:X(NOW),x2:X(NOW),y1:TOP-40,y2:BOT+40,stroke:pal.dim,"stroke-dasharray":"2 5"},g);
+  if(o.labels!==false){const t=el("text",{x:X(NOW)+6,y:TOP-30,fill:pal.dim,"font-size":11,"font-family":MONO,"letter-spacing":".06em"},g);t.textContent="NOW"}}
+ if(o.field!==false)FIELD.forEach(f=>{const x=X(f.at),y=Y(f.ly);
+  el("line",{x1:x,x2:x,y1:BOT+40,y2:y,stroke:pal.dim,"stroke-dasharray":"1 4","stroke-width":1.2},g);
+  el("path",{d:`M${x},${y-5} l5,5 l-5,5 l-5,-5z`,fill:pal.dim},g);
+  const tx=f.anc==="end"?x-10:x+10;
+  const a=el("text",{x:tx,y:y-3,"text-anchor":f.anc,fill:pal.dim,"font-size":11,"font-family":MONO,"letter-spacing":".04em","paint-order":"stroke",stroke:pal.bg,"stroke-width":5},g);a.textContent=f.yr;
+  const b=el("text",{x:tx,y:y+13,"text-anchor":f.anc,fill:pal.ink,"font-size":15,"font-family":DISP,"paint-order":"stroke",stroke:pal.bg,"stroke-width":5,opacity:.8},g);b.textContent=f.t});
+ // the climb
+ let d=`M${P[0][0]},${P[0][1]}`;for(let k=1;k<=upto;k++)d+=" "+seg(P[k-1],P[k]);
+ if(upto>=5)d+=" "+seg(P[5],NOWP);
+ if(upto>=5&&o.future!==false){el("path",{d:`M${NOWP[0]},${NOWP[1]} `+seg(NOWP,FUT),fill:"none",stroke:pal.ink,"stroke-width":3,"stroke-dasharray":"7 7","stroke-linecap":"round"},g);
+  if(o.labels!==false){const t=el("text",{x:FUT[0],y:FUT[1]-14,"text-anchor":"end",fill:pal.ink,"font-size":17,"font-family":DISP,"font-style":"italic"},g);t.textContent="an agent for everyone"}}
+ el("path",{d,fill:"none",stroke:pal.under,"stroke-width":11,"stroke-linecap":"round"},g);
+ const yp=el("path",{d,fill:"none",stroke:pal.acc,"stroke-width":6,"stroke-linecap":"round"},g);
+ if(o.animate&&!reduce){const L=yp.getTotalLength();yp.style.strokeDasharray=L;yp.style.strokeDashoffset=L;requestAnimationFrame(()=>requestAnimationFrame(()=>{yp.style.transition="stroke-dashoffset 2.6s cubic-bezier(.4,.1,.2,1)";yp.style.strokeDashoffset=0}))}
+ CH.forEach((c,i)=>{if(i>upto)return;const [x,y]=P[i],r=R(i),f=i===o.focus;
+  if(f)el("circle",{cx:x,cy:y,r:r+9,fill:"none",stroke:pal.acc,"stroke-width":2,"stroke-opacity":.6},g);
+  el("circle",{cx:x,cy:y,r,fill:f?pal.acc:pal.node,stroke:pal.ink,"stroke-width":2.4},g);
+  const t=el("text",{x,y:y+4.5,"text-anchor":"middle",fill:f?pal.bg:pal.ink,"font-size":11.5,"font-family":MONO,"font-weight":500},g);t.textContent=c.n;
+  if(o.labels!==false){const up=i>=3||i===0,tx=i===0?x-r:up?x+r+4:x,ty=up?y-r-30:y+r+24,anc=i===0?"start":up?"end":"middle";
+   const a=el("text",{x:tx,y:ty,"text-anchor":anc,fill:pal.ink,"font-size":18,"font-family":DISP,"paint-order":"stroke",stroke:pal.bg,"stroke-width":6},g);a.textContent=c.title;
+   const b=el("text",{x:tx,y:ty+16,"text-anchor":anc,fill:pal.dim,"font-size":10.5,"font-family":MONO,"letter-spacing":".05em","paint-order":"stroke",stroke:pal.bg,"stroke-width":6},g);b.textContent=c.yrs.toUpperCase()}});
+}
+const FRAME={bg:"#0f1113",ink:"#ebe8e1",dim:"#8c9097",ghost:"#24282d",acc:"#ffe600",node:"#0f1113",under:"#000"};
+const mk=host=>el("svg",{viewBox:`0 0 ${W} ${H}`,role:"presentation"},document.getElementById(host));
+chart(mk("openChart"),FRAME,{focus:-1,animate:true});
+chart(mk("endChart"),FRAME,{focus:5});
+// contents
+const SW=["#0b1430,#8fc3ff","#f3eedd,#b8322a","#030906,#72f58e","#0b2558,#ffd166","#f3eef7,#8a4fbe","#1a1a19,#ffe600"];
+document.getElementById("toc").innerHTML=CH.map((c,i)=>`<li><a href="#ch${i+1}"><span class="m">${c.n} · ${TIERS[c.lt].toUpperCase()} · ${c.yrs.toUpperCase()}</span><span class="t">${c.title}</span><span class="sw">${SW[i].split(",").map(x=>`<i style="background:${x}"></i>`).join("")}</span></a></li>`).join("");
+// chapter sections
+const host=document.getElementById("chapters");
+host.innerHTML=CH.map((c,i)=>`<section class="ch c${i+1} pad" id="ch${i+1}" data-i="${i}"><div class="wrap">
+ <div class="gfx"><canvas role="img" aria-label="${c.key}"></canvas>
+  <div class="ladder" aria-hidden="true"><div class="k">Where agents operate</div>${TIERS.slice().reverse().map((t,k)=>{const j=4-k;return`<span class="${j===c.lt?"on":(i===5&&j===4?"next":"")}">${t}</span>`}).join("")}</div>
+  <div class="gkey">${c.key}</div></div>
+ <div class="col"><div class="head"><div class="eyebrow">Chapter ${c.n} · ${TIERS[c.lt]} · ${c.yrs}</div><h2>${c.q}</h2><p class="lede">${c.role}</p></div>
+ ${c.steps.map((s,k)=>`<div class="step" data-step="${k}"><div><p>${s}</p>${k===c.steps.length-1?`<a class="read" href="${c.url}">Read the chapter <span aria-hidden="true">→</span></a>`:""}</div></div>`).join("")}
+ </div></div></section>`).join("");
+/* ---------- live scenes: one small world of agents per chapter ---------- */
+function rng(s){return()=>(s=s*16807%2147483647)/2147483647}
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+const gauss=r=>{let u=0;for(let k=0;k<4;k++)u+=r();return(u-2)/1.15};
+function palOf(sec){const s=getComputedStyle(sec);const v=k=>s.getPropertyValue(k).trim();return{bg:v("--bg"),ink:v("--ink"),dim:v("--dim"),ghost:v("--ghost"),acc:v("--acc"),node:v("--node"),under:v("--ink")}}
+// map unit coordinates into a box that leaves room for the ladder (top) and key (bottom)
+function box(sc,aspect){const mob=sc.w<700;const aw=sc.w*(mob?.9:.84),ah=sc.h*(mob?.66:.66);let bw=aw,bh=bw/aspect;if(bh>ah){bh=ah;bw=bh*aspect}
+ const ox=(sc.w-bw)/2,oy=sc.h*(mob?.2:.17)+(ah-bh)/2;return(x,y)=>[ox+x*bw,oy+y*bh]}
+function flow(sc,a,b,dur,col,r,sq,done){sc.flows.push({a,b,t0:sc.t,dur,col,r,sq,done})}
+function drawFlows(sc){const c=sc.ctx;sc.flows=sc.flows.filter(f=>{const u=(sc.t-f.t0)/f.dur;if(u>=1){f.done&&f.done();return false}const e=ease(Math.max(0,u));
+ const x=f.a[0]+(f.b[0]-f.a[0])*e,y=f.a[1]+(f.b[1]-f.a[1])*e;c.fillStyle=f.col;c.globalAlpha=Math.min(1,u*5,(1-u)*5);
+ if(f.sq)c.fillRect(x-f.r,y-f.r,f.r*2,f.r*2);else{c.beginPath();c.arc(x,y,f.r,0,7);c.fill()}c.globalAlpha=1;return true})}
+const dot=(c,x,y,r,fill,stroke,lw)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||1.5;c.stroke()}};
+const line=(c,a,b,col,lw,dash)=>{c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle=col;c.lineWidth=lw||1;c.setLineDash(dash||[]);c.stroke();c.setLineDash([])};
+const label=(sc,txt,x,y,col,size,font,align)=>{const c=sc.ctx;c.font=`${size}px ${font||MONO}`;c.fillStyle=col;c.textAlign=align||"left";c.fillText(txt,x,y)};
+const SCENES=[
+ { // I: a genetic algorithm evolving a light cone profile, scored by 2D ray tracing (same model as the chapter page)
+  RIN:1,ROUT:.6,LEN:1.35,K:4,ANG:[-24,-18,-12,-6,0,6,12,18,24],
+  pts(gn){const p=[[this.RIN,0]];for(let k=0;k<this.K;k++)p.push([gn[k],this.LEN*(k+1)/(this.K+1)]);p.push([this.ROUT,this.LEN]);return p},
+  trace(gn,deg,x0,keep){const P=this.pts(gn),segs=[],LEN=this.LEN;for(let i=0;i<P.length-1;i++){segs.push([P[i][0],P[i][1],P[i+1][0],P[i+1][1]]);segs.push([-P[i][0],P[i][1],-P[i+1][0],P[i+1][1]])}
+   let x=x0,y=0,a=deg*Math.PI/180,dx=Math.sin(a),dy=Math.cos(a),w=1;const path=keep?[[x,y]]:null;
+   for(let b=0;b<14;b++){let tb=Infinity,hs=null;
+    for(const sg of segs){const ex=sg[2]-sg[0],ey=sg[3]-sg[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;const t=((sg[0]-x)*ey-(sg[1]-y)*ex)/den,u=((sg[0]-x)*dy-(sg[1]-y)*dx)/den;if(t>1e-7&&u>=0&&u<=1&&t<tb){tb=t;hs=sg}}
+    const tE=dy>0?(LEN-y)/dy:Infinity,tT=dy<0?-y/dy:Infinity;
+    if(tE<tb&&tE<tT){x+=dx*tE;y=LEN;if(keep)path.push([x,y]);return{w:Math.abs(x)<=this.ROUT+1e-9?w:0,path}}
+    if(tT<tb){x+=dx*tT;y=0;if(keep)path.push([x,y]);return{w:0,path}}
+    if(!hs)return{w:0,path};x+=dx*tb;y+=dy*tb;if(keep)path.push([x,y]);
+    let nx=hs[3]-hs[1],ny=-(hs[2]-hs[0]);const nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;const d=dx*nx+dy*ny;dx-=2*d*nx;dy-=2*d*ny;w*=.85}
+   return{w:0,path}},
+  fit(gn){let s=0,n=0;for(const d of this.ANG)for(let i=0;i<13;i++){s+=this.trace(gn,d,-this.RIN+(i+.5)/13*2*this.RIN,false).w;n++}return s/n},
+  init(sc){const r=sc.r=rng(9),R=this.RIN,O=this.ROUT;sc.pop=Array.from({length:22},()=>{const g=Array.from({length:this.K},(_,k)=>{const lin=R+(O-R)*(k+1)/(this.K+1);return Math.max(O*.9,Math.min(R*1.02,lin+(r()*2-1)*.18))});return{g,f:this.fit(g)}});
+   sc.pop.sort((a,b)=>b.f-a.f);sc.pop.push(...sc.pop.splice(0,1));sc.best=sc.pop[sc.pop.length-1];sc.gen=0;sc.next=0;sc.ang=0;sc.nextA=0},
+  tick(sc){if(sc.t>sc.nextA){sc.nextA=sc.t+.5;sc.ang++}
+   if(sc.step<1||sc.t<sc.next||sc.gen>=60)return;sc.next=sc.t+(sc.step===2?.12:.3);const r=sc.r,pop=sc.pop.slice().sort((a,b)=>b.f-a.f),R=this.RIN,O=this.ROUT;
+   const nxt=pop.slice(0,4).map(o=>({g:o.g.slice(),f:o.f})),tour=()=>{const a=pop[Math.floor(r()*pop.length)],b=pop[Math.floor(r()*pop.length)];return a.f>b.f?a:b};
+   while(nxt.length<pop.length){const a=tour(),b=tour(),c=a.g.map((v,i)=>r()<.5?v:b.g[i]);for(let i=0;i<this.K;i++)if(r()<.35)c[i]=Math.max(O*.85,Math.min(R*1.05,c[i]+(r()*2-1)*.06));nxt.push({g:c,f:this.fit(c)})}
+   sc.pop=nxt;sc.best=nxt.reduce((a,b)=>b.f>a.f?b:a);sc.gen++},
+  draw(sc){const c=sc.ctx,pal=sc.pal,mob=sc.w<480,s=Math.min(sc.w*(mob?.2:.17),sc.h*.165),cx=sc.w*(mob?.5:.36),top=sc.h*.38,X=v=>cx+v*s,Y=v=>top+v*s;
+   const wall=(gn,col,lw,al)=>{const P=this.pts(gn);c.globalAlpha=al;c.strokeStyle=col;c.lineWidth=lw;c.lineJoin="round";for(const k of[1,-1]){c.beginPath();P.forEach((p,i)=>i?c.lineTo(X(k*p[0]),Y(p[1])):c.moveTo(X(k*p[0]),Y(p[1])));c.stroke()}c.globalAlpha=1};
+   if(sc.step>=1)sc.pop.forEach(o=>{if(o!==sc.best)wall(o.g,pal.dim,1,.45)});
+   const d=this.ANG[sc.ang%this.ANG.length],a=d*Math.PI/180;
+   for(let i=0;i<11;i++){const x=-this.RIN+(i+.5)/11*2*this.RIN,rr=this.trace(sc.best.g,d,x,true),ok=rr.w>0;c.beginPath();c.moveTo(X(x-Math.sin(a)*1.1),Y(-Math.cos(a)*1.1));rr.path.forEach(p=>c.lineTo(X(p[0]),Y(p[1])));c.strokeStyle=ok?pal.acc:pal.dim;c.lineWidth=ok?1.6:1;c.globalAlpha=ok?.95:.6;c.stroke();c.globalAlpha=1}
+   wall(sc.best.g,pal.ink,3.5,1);
+   const tw=this.ROUT*s,ty=Y(this.LEN);c.beginPath();c.moveTo(X(-this.ROUT),ty);c.quadraticCurveTo(cx,ty-tw*.35,X(this.ROUT),ty);c.lineTo(X(this.ROUT),ty+tw*1.5);c.quadraticCurveTo(cx,ty+tw*1.8,X(-this.ROUT),ty+tw*1.5);c.closePath();c.fillStyle=pal.ghost;c.fill();c.strokeStyle=pal.dim;c.lineWidth=1;c.stroke();
+   line(c,[X(-this.ROUT),ty],[X(this.ROUT),ty],pal.acc,3);
+   if(!mob){label(sc,"HEXAGONAL ENTRANCE",X(this.RIN)+14,Y(0)+4,pal.dim,10.5);label(sc,"MIRRORED WALL",X(this.pts(sc.best.g)[2][0])+14,Y(this.LEN*.5),pal.dim,10.5);label(sc,"PHOTOMULTIPLIER TUBE",X(this.ROUT)+14,ty+tw,pal.dim,10.5);
+    label(sc,`LIGHT FROM THE MIRROR, ${Math.abs(d)}° ${d<0?"LEFT":d>0?"RIGHT":"HEAD ON"}`,X(this.RIN)+14,Y(-.55),pal.dim,10.5)}
+   const gx=mob?X(-this.RIN):X(this.RIN)+14,gy=mob?ty+tw*2.3:ty+tw+30;
+   if(sc.step>=1){label(sc,"GENERATION "+sc.gen,gx,gy,pal.ink,10.5);if(sc.step===1)label(sc,"GREY: THE POPULATION",gx,gy+16,pal.dim,10.5)}
+   if(sc.step===2){const bx=gx,by=gy+30,bw=mob?sc.w*.3:s*1.3;label(sc,"VERITAS: LIGHT COLLECTED",bx,by,pal.dim,10.5);[[.55,"BEFORE  55%",pal.dim],[.75,"EVOLVED  75%",pal.acc]].forEach(([v,t,col],k)=>{const yy=by+12+k*22;c.fillStyle=col;c.fillRect(bx,yy,bw*v,10);label(sc,t,bx+bw*v+8,yy+9,col,10.5)})}}
+ },
+ { // II: paper models of the two tournament games (TAC SCM, TAC AA), then the payoff landscape their simulations approximate
+  hf(u,v){const g=(x,y,s)=>Math.exp(-((u-x)**2+(v-y)**2)/(2*s*s));return Math.min(1,1.0*g(.68,.34,.15)+.72*g(.28,.62,.12)+.5*g(.58,.76,.09)+.32*g(.18,.24,.1)+.05*Math.sin(u*19+v*7)*Math.sin(v*15-u*5))},
+  NL:10,M:300,
+  build(sc){const M=this.M,NL=this.NL,H=new Float32Array(M*M);for(let y=0;y<M;y++)for(let x=0;x<M;x++)H[y*M+x]=this.hf((x+.5)/M,(y+.5)/M);
+   const ramp=[[226,214,186],[238,230,208],[247,242,228],[240,206,186],[214,120,98],[184,50,42]],col=t=>{const x=t*(ramp.length-1),i=Math.min(ramp.length-2,Math.floor(x)),f=x-i;return ramp[i].map((c,k)=>Math.round(c+(ramp[i+1][k]-c)*f))};
+   const mk=()=>{const c=document.createElement("canvas");c.width=c.height=M;return c};
+   sc.layers=[];for(let k=0;k<=NL;k++){const L=k?k/(NL+1):-1,top=mk(),side=mk(),sh=mk(),c=col(k/NL),sd=c.map(v=>Math.round(v*.74));
+    const it=top.getContext("2d").createImageData(M,M),is=side.getContext("2d").createImageData(M,M),tmp=mk(),ib=tmp.getContext("2d").createImageData(M,M);
+    for(let i=0;i<M*M;i++){const a=k?Math.max(0,Math.min(1,(H[i]-L)/.008+.5)):1;if(!a)continue;const j=i*4;it.data.set([c[0],c[1],c[2],a*255],j);is.data.set([sd[0],sd[1],sd[2],a*255],j);ib.data.set([40,30,20,a*110],j)}
+    top.getContext("2d").putImageData(it,0,0);side.getContext("2d").putImageData(is,0,0);tmp.getContext("2d").putImageData(ib,0,0);
+    const x=sh.getContext("2d");x.filter="blur(5px)";x.drawImage(tmp,0,0);sc.layers.push({top,side,sh})}},
+  COMP:[[196,168,214],[150,190,200],[226,196,140],[180,206,160]],
+  ADV:[[214,120,98],[150,190,200],[226,196,140],[196,168,214],[180,206,160],[232,170,150],[170,180,214],[210,200,170]],
+  FAC:[[.3,.4],[.5,.4],[.7,.4],[.3,.6],[.5,.6],[.7,.6]],DM:4,
+  init(sc){sc.r=rng(11);sc.rise=.1;sc.next=0;sc.samples=[];sc.path=0;sc.mode="";sc.chg=0;this.build(sc);
+   sc.route=[[.12,.14],[.2,.3],[.27,.5],[.28,.62],[.4,.55],[.52,.45],[.62,.37],[.68,.34]];
+   sc.bids=this.ADV.map(()=>.3+sc.r()*.5);sc.slots=[0,1,2,3];sc.nextA=0},
+  modeOf(st){return st<=1?"scm":st===2?"aa":"land"},
+  tick(sc){const r=sc.r,P=sc.P,mode=this.modeOf(sc.step);if(!P||mode!==sc.mode)return;
+   if(mode==="scm"){if(sc.t<sc.next)return;sc.next=sc.t+.07;
+    const pickF=()=>sc.step===1&&r()<.4?this.DM:Math.floor(r()*6);
+    if(r()<.5){const k=Math.floor(r()*8),f=this.FAC[pickF()],a=P(.12+k*.105,.13,sc.hs*1.2),b=P(f[0],f[1],sc.hf*1.1);flow(sc,a,b,1.4,`rgb(${this.COMP[k>>1].map(v=>Math.round(v*.8))})`,3.2,true)}
+    else{const fi=pickF(),f=this.FAC[fi],k=Math.floor(r()*12),a=P(f[0],f[1],sc.hf*1.1),b=P(.08+k*.077,.87,6);flow(sc,a,b,1.4,sc.step===1&&fi===this.DM?sc.pal.acc:sc.pal.ink,3,true)}}
+   else if(mode==="aa"){if(sc.t<sc.nextA)return;sc.nextA=sc.t+1.1;
+    sc.bids=sc.bids.map(b=>Math.max(.12,Math.min(1,b+(r()-.5)*.35)));sc.slots=sc.bids.map((b,i)=>[b,i]).sort((a,b)=>b[0]-a[0]).slice(0,4).map(x=>x[1]);
+    const q=Math.floor(r()*6);flow(sc,P(.95,.25+q*.1,6),P(.42,.5,10),.5,sc.pal.ink,2.6,false,()=>{const s=Math.floor(r()*4),w=sc.slots[s];if(sc.P)flow(sc,sc.P(.52+s*.085,.5,12),sc.P(.14,.12+w*.108,sc.ha*1.1),.9,sc.pal.acc,2.6,false)})}
+   else{if(sc.t<sc.next)return;sc.next=sc.t+.18;sc.samples.push({u:.05+r()*.9,v:.05+r()*.9,t:sc.t});if(sc.samples.length>46)sc.samples.shift()}},
+  draw(sc,dt){const c=sc.ctx,pal=sc.pal,mob=sc.w<480,M=this.M,NL=this.NL,mode=this.modeOf(sc.step);
+   const hw=Math.min(sc.w*(mob?.44:.36),sc.h*.62),hh=hw*.5,cx=sc.w*(mob?.5:.44),top=sc.h*(mob?.3:.24);
+   const P=sc.P=(u,v,z)=>[cx+(u-v)*hw,top+(u+v)*hh-z];
+   if(mode!==sc.mode){sc.mode=mode;sc.chg=sc.t;sc.flows=[];sc.rise=.1;sc.path=0;sc.hold=0}
+   const fade=dt?Math.min(1,(sc.t-sc.chg)*2.5):1;c.globalAlpha=fade;
+   const sh=(rgb,f)=>`rgb(${rgb.map(v=>Math.round(v*f)).join(",")})`;
+   const box=(u,v,du,dv,z,h,rgb,shadow)=>{const q=(a,b,zz)=>P(a,b,zz),poly=pts=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};
+    const b0=q(u-du,v-dv,z),b1=q(u+du,v-dv,z),b2=q(u+du,v+dv,z),b3=q(u-du,v+dv,z),t0=q(u-du,v-dv,z+h),t1=q(u+du,v-dv,z+h),t2=q(u+du,v+dv,z+h),t3=q(u-du,v+dv,z+h);
+    if(shadow){c.save();c.shadowColor="rgba(60,40,20,.3)";c.shadowBlur=shadow;c.shadowOffsetX=shadow*.6;c.shadowOffsetY=shadow*.8;c.fillStyle=sh(rgb,.7);poly([b0,b1,b2,b3]);c.restore()}
+    c.fillStyle=sh(rgb,.84);poly([b1,b2,t2,t1]);c.fillStyle=sh(rgb,.7);poly([b3,b2,t2,t3]);c.fillStyle=sh(rgb,1);poly([t0,t1,t2,t3])};
+   const slab=()=>box(.5,.5,.5,.5,0,hw*.035,[232,224,200],18);
+   if(mode==="scm"){slab();const z0=hw*.035;sc.hs=z0+hw*.05;sc.hf=z0+hw*.09;
+    for(let k=0;k<8;k++)box(.12+k*.105,.13,.035,.035,z0,hw*.05,this.COMP[k>>1],6);
+    this.FAC.forEach((f,i)=>{const dm=sc.step===1&&i===this.DM;box(f[0],f[1],.06,.06,z0,dm?hw*.14:hw*.09,dm?[200,66,52]:[247,242,228],10)});
+    for(let k=0;k<12;k++)box(.08+k*.077,.87,.018,.018,z0,hw*.025,[214,204,178],4);
+    drawFlows(sc);
+    const s=P(.04,.13,sc.hs),cu=P(.04,.87,z0+10),fc=P(.78,.66,z0+hw*.04);
+    label(sc,"SUPPLIERS · 4 KINDS OF PART",s[0]+10,s[1]-14,pal.dim,10.5);
+    label(sc,"CUSTOMERS",cu[0]-14,cu[1]+4,pal.dim,10.5,null,"right");
+    label(sc,"6 PC MAKERS, EVERY ONE AN AGENT",fc[0]+14,fc[1]+4,pal.ink,10.5);
+    if(sc.step===1){const f=this.FAC[this.DM],pk=P(f[0],f[1],z0+hw*.14);line(c,pk,[pk[0],pk[1]-40],pal.ink,1.4);c.fillStyle=pal.acc;c.beginPath();c.moveTo(pk[0],pk[1]-40);c.lineTo(pk[0]+18,pk[1]-34);c.lineTo(pk[0],pk[1]-28);c.fill();
+     label(sc,"DeepMaize",pk[0]-10,pk[1]-30,pal.ink,18,DISP,"right");label(sc,"1ST · 2008, 2009",pk[0]-10,pk[1]-14,pal.acc,10.5,null,"right")}
+    label(sc,"TAC SUPPLY CHAIN MANAGEMENT · 220 SIMULATED DAYS PER GAME",cx-hw,top+2*hh+44,pal.dim,10.5)}
+   else if(mode==="aa"){slab();const z0=hw*.035;sc.ha=z0+hw*.06;
+    this.ADV.forEach((rgb,i)=>{const v=.12+i*.108;box(.14,v,.04,.04,z0,hw*.06,rgb,6);const b=sc.bids[i];sc.bh=sc.bh||sc.bids.slice();sc.bh[i]+=(b-sc.bh[i])*Math.min(1,(dt||1)*4);box(.14,v,.012,.012,z0+hw*.06,hw*.16*sc.bh[i],rgb,0)});
+    box(.62,.5,.22,.3,z0,4,[250,247,238],14);box(.42,.5,.018,.2,z0+4,3,[226,218,196],0);
+    for(let s=0;s<4;s++){const w=sc.slots[s];box(.52+s*.085,.5,.03,.24,z0+4,3+(3-s)*2,this.ADV[w],4)}
+    for(let k=0;k<6;k++){const p=P(.95,.25+k*.1,z0+6);dot(c,p[0],p[1],3.2,pal.dim)}
+    drawFlows(sc);
+    const a=P(.14,.98,z0),pg=P(.84,.2,z0+4),se=P(.95,.8,z0+6);
+    label(sc,"ADVERTISER AGENTS AND THEIR BIDS",a[0]-20,a[1]+22,pal.ink,10.5);
+    label(sc,"AD SLOTS ON A RESULTS PAGE",pg[0]+12,pg[1]-6,pal.dim,10.5);
+    label(sc,"SEARCHERS",se[0]+12,se[1]+4,pal.dim,10.5);
+    label(sc,"TAC AD AUCTIONS · A GAME I CO-DESIGNED AND ARCHITECTED",cx-hw,top+2*hh+44,pal.acc,10.5)}
+   else{const tgt=1;sc.rise+=(tgt-sc.rise)*Math.min(1,(dt||0)*2.2);if(!dt)sc.rise=tgt;const dz=hw*.045*sc.rise;
+    const zAt=(u,v)=>Math.floor(this.hf(u,v)*(NL+1))*dz;
+    for(let k=0;k<=NL;k++){const Ly=sc.layers[k],z=k*dz,th=Math.max(2,dz*.55);
+     const put=(img,ox,oy,al)=>{c.save();c.globalAlpha=al*fade;c.transform(hw/M,hh/M,-hw/M,hh/M,cx+ox,top-z+oy);c.drawImage(img,0,0);c.restore()};
+     if(k)put(Ly.sh,dz*.5+3,dz*.9+4,Math.min(1,.25+sc.rise));put(Ly.side,0,th,1);put(Ly.top,0,0,1)}
+    sc.samples.forEach(s=>{const age=sc.t-s.t,[x,y]=P(s.u,s.v,zAt(s.u,s.v));c.globalAlpha=fade*Math.min(1,age*4)*Math.max(.35,1-age/4);dot(c,x,y,2.6,pal.ink);c.globalAlpha=fade});
+    sc.path=Math.min(sc.route.length-1,sc.path+(dt||9)*1.6);if(sc.path>=sc.route.length-1.001&&dt){sc.hold=(sc.hold||0)+dt;if(sc.hold>2.4){sc.path=0;sc.hold=0}}
+    const pts=[];for(let i=0;i<=Math.floor(sc.path);i++)pts.push(sc.route[i]);const f=sc.path%1,i0=Math.floor(sc.path);if(i0<sc.route.length-1){const a=sc.route[i0],b=sc.route[i0+1];pts.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f])}
+    c.beginPath();pts.forEach((q,i)=>{const s=P(q[0],q[1],zAt(q[0],q[1])+2);i?c.lineTo(s[0],s[1]):c.moveTo(s[0],s[1])});c.strokeStyle=pal.acc;c.lineWidth=2.6;c.lineJoin="round";c.setLineDash([]);c.stroke();
+    pts.forEach((q,i)=>{if(i<pts.length-1||i===sc.route.length-1){const s=P(q[0],q[1],zAt(q[0],q[1])+2);dot(c,s[0],s[1],4.2,pal.bg,pal.acc,2)}});
+    label(sc,"STRATEGY EXPLORATION: WHICH STRATEGY TO SIMULATE NEXT",cx-hw,top+2*hh+44,pal.acc,10.5)}
+   c.globalAlpha=1}
+ },
+ { // III: real-time bidding as a glowing isometric model: publisher, exchange, bidding agents, reserve plane
+  BD:[[.46,.14],[.58,.14],[.7,.14],[.82,.14],[.94,.14]],
+  init(sc){sc.r=rng(5);sc.next=0;sc.auc=null;sc.pulse=-9;sc.paid=-9},
+  pubs(sc){return sc.step===2?[[.1,.1],[.1,.34],[.1,.58]]:[[.1,.34]]},
+  tick(sc){if(sc.t<sc.next||!sc.P)return;const r=sc.r,P=sc.P,z=sc.z0;sc.next=sc.t+1.5;const ps=this.pubs(sc),pi=Math.floor(r()*ps.length),pb=ps[pi];
+   flow(sc,P(pb[0]+.06,pb[1],z+3),P(.34,.62,z+3),.55,sc.pal.ink,3.5,true,()=>{const bids=Array.from({length:5},()=>.2+r()*.8),res=.62,m=Math.max(...bids);let w=bids.indexOf(m);if(sc.step>=1&&m<res)w=-1;
+    sc.auc={v:bids,t:sc.t,w,pi};sc.pulse=sc.t;
+    if(w>=0&&sc.P)flow(sc,sc.P(.5,.56,z+3),sc.P(pb[0]+.06,pb[1],z+3),.7,sc.pal.acc,4,false,()=>{sc.paid=sc.t})})},
+  draw(sc,dt){const c=sc.ctx,pal=sc.pal,mob=sc.w<480;
+   const hw=Math.min(sc.w*(mob?.44:.36),sc.h*.62),hh=hw*.5,cx=sc.w*(mob?.5:.44),top=sc.h*(mob?.3:.24),z0=sc.z0=0;
+   const P=sc.P=(u,v,z)=>[cx+(u-v)*hw,top+(u+v)*hh-z];
+   const hex=pal.ink,amb=pal.acc,rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+   // floor grid, fading toward the edges
+   c.lineWidth=1;for(let k=0;k<=20;k++){const f=k/20,a=.05+.13*Math.sin(Math.PI*f);c.strokeStyle=rgba(hex,a);
+    c.beginPath();let p=P(f,0,0),q=P(f,1,0);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);p=P(0,f,0);q=P(1,f,0);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}
+   const glass=(u,v,du,dv,z,h,col,a,glow)=>{const q=(x,y,zz)=>P(x,y,zz),poly=(pts,fill)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle=fill;c.fill()};
+    const b=[q(u-du,v-dv,z),q(u+du,v-dv,z),q(u+du,v+dv,z),q(u-du,v+dv,z)],t=[q(u-du,v-dv,z+h),q(u+du,v-dv,z+h),q(u+du,v+dv,z+h),q(u-du,v+dv,z+h)];
+    poly([b[1],b[2],t[2],t[1]],rgba(col,a*.55));poly([b[3],b[2],t[2],t[3]],rgba(col,a*.35));poly(t,rgba(col,a));
+    c.save();if(glow){c.shadowColor=col;c.shadowBlur=glow}c.strokeStyle=rgba(col,Math.min(1,a*2.4+.25));c.lineWidth=1.2;c.beginPath();
+    [[t[0],t[1]],[t[1],t[2]],[t[2],t[3]],[t[3],t[0]],[b[1],t[1]],[b[2],t[2]],[b[3],t[3]],[b[1],b[2]],[b[2],b[3]]].forEach(([p,o])=>{c.moveTo(p[0],p[1]);c.lineTo(o[0],o[1])});c.stroke();
+    c.strokeStyle=rgba(col,.18);c.beginPath();[[b[0],b[1]],[b[0],b[3]],[b[0],t[0]]].forEach(([p,o])=>{c.moveTo(p[0],p[1]);c.lineTo(o[0],o[1])});c.stroke();c.restore()};
+   const A=sc.auc,age=A?sc.t-A.t:9,pz=Math.max(0,1-(sc.t-sc.pulse)*1.5);
+   // trails on the floor
+   const ps=this.pubs(sc);c.save();c.setLineDash([3,5]);c.strokeStyle=rgba(hex,.35);c.lineWidth=1.2;c.beginPath();
+   ps.forEach(pb=>{const a=P(pb[0]+.06,pb[1],1),b=P(.34,.62,1);c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])});
+   for(let i=0;i<5;i++){const a=P(.5,.56,1),b=P(this.BD[i][0],this.BD[i][1],1);c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])}c.stroke();c.restore();
+   // publishers: stacked pages
+   const gold=sc.t-sc.paid<.6?1-(sc.t-sc.paid)/.6:0;
+   ps.forEach((pb,j)=>{const big=ps.length===1;for(let k=0;k<5;k++)glass(pb[0],pb[1],big?.05:.04,big?.08:.06,z0+k*hw*(big?.05:.035),hw*.012,hex,.16+k*.03,6);
+    if(gold&&A&&(A.pi===j||ps.length===1))glass(pb[0],pb[1],big?.05:.04,big?.08:.06,z0,hw*(big?.22:.15),amb,.12*gold,18)});
+   // the exchange: a stepped tower that flashes on every auction
+   [[.1,.1,0,.07],[.075,.075,.07,.07],[.05,.05,.14,.1]].forEach(([du,dv,zz,h])=>glass(.44,.62,du,dv,z0+zz*hw,h*hw,hex,.2+.25*pz,8+16*pz));
+   // bidding agents and their bids
+   const res=.62,H=hw*.42,base=hw*.05;
+   for(let i=0;i<5;i++){const [u,v]=this.BD[i];glass(u,v,.03,.03,z0,base,hex,.22,6);
+    if(A&&age<1.3){const g=Math.min(1,age/.3),fo=age>1?1-(age-1)/.3:1,b=A.v[i],win=i===A.w,lo=sc.step>=1&&b<res;
+     glass(u,v,.016,.016,z0+base,H*b*g,win?amb:hex,(win?.45:lo?.07:.18)*fo,win?20:4)}}
+   drawFlows(sc);
+   if(sc.step>=1){const zr=z0+base+H*res;c.save();c.shadowColor=amb;c.shadowBlur=10;
+    const q=[P(.4,.08,zr),P(1,.08,zr),P(1,.2,zr),P(.4,.2,zr)];c.beginPath();q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle=rgba(amb,.13);c.fill();c.strokeStyle=rgba(amb,.85);c.lineWidth=1.2;c.stroke();c.restore();
+    label(sc,"RESERVE PRICE",q[2][0]+12,q[2][1]+4,amb,10.5)}
+   const pl=P(.1,ps.length>1?.72:.48,0),ex=P(.44,.74,0),bd=P(.94,.08,base+H);
+   label(sc,ps.length>1?"PUBLISHERS":"PUBLISHER",pl[0]-14,pl[1]+6,pal.dim,10.5,null,"right");
+   label(sc,"AD EXCHANGE",ex[0]-14,ex[1]+18,pal.dim,10.5,null,"right");
+   label(sc,"BIDDING AGENTS",bd[0]+14,bd[1],pal.dim,10.5);
+   label(sc,["EVERY IMPRESSION, ITS OWN AUCTION, IN A FRACTION OF A SECOND","BIDS BELOW THE RESERVE PRICE CANNOT WIN","MANY PUBLISHERS, ONE EXCHANGE, AGENTS ON EVERY BID"][sc.step],cx-hw,top+2*hh+44,sc.step===1?amb:pal.dim,10.5)}
+ },
+ { // IV: a tilt-shift miniature market: advertisers as painted blocks (height = bid), searches as marbles rolling to the auction, gold agents
+  COL:[[226,214,190],[204,128,102],[112,164,172],[218,184,124],[172,152,194],[150,180,140]],
+  init(sc){const r=rng(3);sc.r=r;sc.next=0;sc.beams=[];sc.cars=[];sc.ads=[];for(let i=0;i<7;i++)for(let j=0;j<6;j++)sc.ads.push({u:.1+i*.11,v:.1+j*.155,b:.25+r()*.75,ph:r()*7,ag:r()<.34,col:this.COL[Math.floor(r()*6)]});sc.ads.sort((a,b)=>a.u+a.v-b.u-b.v);sc.off=document.createElement("canvas");sc.off2=document.createElement("canvas")},
+  tick(sc){if(sc.t<sc.next)return;const r=sc.r;sc.next=sc.t+(sc.step===2?.4:.7);sc.cars.push({t:sc.t,lane:r()<.5?0:1});if(sc.cars.length>12)sc.cars.shift();
+   const n=sc.step===0?3:sc.step===1?6:13;for(let k=0;k<n;k++){const a=sc.ads[Math.floor(r()*sc.ads.length)];const auto=sc.step===2||(sc.step===1&&a.ag);if(sc.step===1&&k<3&&!auto)continue;sc.beams.push({a,t0:sc.t+1+r()*.2,auto})}},
+  draw(sc,dt){const C=sc.ctx,pal=sc.pal,mob=sc.w<480,d=sc.cv.width/sc.w;
+   for(const o of [sc.off,sc.off2])if(o.width!==sc.cv.width||o.height!==sc.cv.height){o.width=sc.cv.width;o.height=sc.cv.height}
+   const c=sc.off.getContext("2d");c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,sc.w,sc.h);
+   const hw=Math.min(sc.w*(mob?.38:.31),sc.h*.56),hh=hw*.5,cx=sc.w*(mob?.46:.4),top=sc.h*(mob?.32:.27);
+   const P=(u,v,z)=>[cx+(u-v)*hw,top+(u+v)*hh-z];
+   const rgb=(a,f,al)=>`rgba(${a.map(x=>Math.min(255,Math.round(x*f))).join(",")},${al==null?1:al})`;
+   const poly=(pts,fill)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle=fill;c.fill()};
+   const hull=pts=>{pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of pts.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))};
+   const solid=(u,v,du,dv,h,col,win,lit)=>{const b=[P(u-du,v-dv,0),P(u+du,v-dv,0),P(u+du,v+dv,0),P(u-du,v+dv,0)],t=[P(u-du,v-dv,h),P(u+du,v-dv,h),P(u+du,v+dv,h),P(u-du,v+dv,h)];
+    poly([b[1],b[2],t[2],t[1]],rgb(col,.62));poly([b[3],b[2],t[2],t[3]],rgb(col,.8));poly(t,rgb(col,1.06));
+    if(win){const fl=Math.max(1,Math.floor(h/(hw*.032)));for(let f=0;f<fl;f++){const z=h*(f+.55)/fl;for(const s of [.3,.7]){
+     const p1=P(u+du,v-dv+2*dv*s,z),p2=P(u-du+2*du*s,v+dv,z);c.fillStyle=lit?"rgba(255,214,120,.95)":"rgba(255,236,190,.28)";c.fillRect(p1[0]-1,p1[1]-1.5,2,3);c.fillRect(p2[0]-1,p2[1]-1.5,2,3)}}}};
+   // ground
+   const gc=[38,58,64];poly([P(-.04,-.06,0),P(1.26,-.06,0),P(1.26,1.04,0),P(-.04,1.04,0)],rgb(gc,1));
+   poly([P(-.04,1.04,0),P(1.26,1.04,0),P(1.26,1.04,-hw*.05),P(-.04,1.04,-hw*.05)],rgb(gc,.6));poly([P(1.26,-.06,0),P(1.26,1.04,0),P(1.26,1.04,-hw*.05),P(1.26,-.06,-hw*.05)],rgb(gc,.45));
+   
+   // the search road
+   poly([P(.935,-.06,0),P(.965,-.06,0),P(.965,.5,0),P(.935,.5,0)],"rgb(22,34,40)");
+   const MH=hw*.3;
+   sc.ads.forEach(a=>{let tgt=a.b;if(sc.step===2)tgt=Math.max(.15,Math.min(1,a.b+.28*Math.sin(sc.t*1.3+a.ph)));a.h=a.h==null?tgt:a.h+(tgt-a.h)*Math.min(1,(dt||1)*3);
+    const h=MH*a.h,s=[P(a.u-.035,a.v-.035,0),P(a.u+.035,a.v-.035,0),P(a.u+.035,a.v+.035,0),P(a.u-.035,a.v+.035,0)],L=a.h*.16;
+    poly(hull(s.concat([P(a.u-.035+L,a.v-.035-L*.25,0),P(a.u+.035+L,a.v-.035-L*.25,0),P(a.u+.035+L,a.v+.035-L*.25,0),P(a.u-.035+L,a.v+.035-L*.25,0)])),"rgba(5,10,25,.35)")});
+   // auction house beside the road
+   const G=[1.04,.5];poly(hull([P(.98,.44,0),P(1.1,.44,0),P(1.1,.56,0),P(.98,.56,0),P(1.14,.42,0),P(1.15,.54,0)]),"rgba(5,10,25,.35)");
+   solid(G[0],G[1],.06,.06,hw*.1,[236,232,222],false);
+   const cars=sc.cars.map(k=>({k,v:-.06+Math.min(1,(sc.t-k.t)/1)*.56})).filter(o=>sc.t-o.k.t<1.4);
+   const order=sc.ads.map(a=>({s:a.u+a.v,f:()=>{const auto=sc.step===2||(sc.step===1&&a.ag);solid(a.u,a.v,.035,.035,MH*a.h,a.col,false,false);
+    if(auto){const bob=Math.sin(sc.t*2.4+a.ph)*2.5,p=P(a.u,a.v,MH*a.h+12+bob);c.save();c.shadowColor=pal.acc;c.shadowBlur=10;c.fillStyle=pal.acc;c.beginPath();c.moveTo(p[0],p[1]-4.5);c.lineTo(p[0]+3.6,p[1]);c.lineTo(p[0],p[1]+4.5);c.lineTo(p[0]-3.6,p[1]);c.closePath();c.fill();c.restore()}}}));
+   cars.forEach(o=>order.push({s:.95+o.v,f:()=>{const p=P(.95,o.v,4);c.save();c.shadowColor="#fff2c8";c.shadowBlur=8;const g=c.createRadialGradient(p[0]-1.2,p[1]-1.5,.5,p[0],p[1],4.2);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#c9d6f0");c.fillStyle=g;c.beginPath();c.arc(p[0],p[1],4,0,7);c.fill();c.restore()}}));
+   order.sort((a,b)=>a.s-b.s).forEach(o=>o.f());
+   const gp=P(G[0],G[1],hw*.1+hw*.16),last=sc.cars.length?sc.cars[sc.cars.length-1]:null,pulse=last?Math.max(0,1-Math.abs(sc.t-last.t-1)*2.5):0;
+   // bids arc from rooftops (or agents) to the auction house
+   sc.beams=sc.beams.filter(bm=>{const u=(sc.t-bm.t0)/.7;if(u>1.4)return false;if(u<0)return true;const a=bm.a,A=P(a.u,a.v,MH*(a.h||a.b)+(bm.auto?12:0)),Cp=[(A[0]+gp[0])/2,Math.min(A[1],gp[1])-hw*.22];
+    const pt=s=>[(1-s)**2*A[0]+2*(1-s)*s*Cp[0]+s*s*gp[0],(1-s)**2*A[1]+2*(1-s)*s*Cp[1]+s*s*gp[1]];const e=Math.min(1,u),s0=Math.max(0,e-.5),fo=u>1?(1.4-u)/.4:1;
+    c.beginPath();for(let k=0;k<=12;k++){const p=pt(s0+(e-s0)*k/12);k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.save();if(bm.auto){c.shadowColor=pal.acc;c.shadowBlur=8}c.strokeStyle=bm.auto?`rgba(255,209,102,${.9*fo})`:`rgba(234,241,255,${.5*fo})`;c.lineWidth=bm.auto?1.8:1.2;c.stroke();c.restore();return true});
+   c.save();c.shadowColor="#fff2c8";c.shadowBlur=10+14*pulse;c.strokeStyle=`rgba(255,242,200,${.7+.3*pulse})`;c.lineWidth=2;c.beginPath();c.ellipse(gp[0],gp[1],10+3*pulse,16+5*pulse,0,0,7);c.stroke();c.restore();
+   const base=P(G[0],G[1],hw*.1);c.strokeStyle="rgba(255,242,200,.5)";c.lineWidth=1;c.beginPath();c.moveTo(base[0],base[1]);c.lineTo(gp[0],gp[1]+16);c.stroke();
+   // tilt-shift: blur above and below a sharp band through the middle of the city
+   const ok="filter" in C;C.save();C.setTransform(1,0,0,1,0,0);
+   if(ok){C.filter=`blur(${(3.4*d).toFixed(1)}px) saturate(1.25)`;C.drawImage(sc.off,0,0);C.filter="none";
+    const m=sc.off2.getContext("2d");m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation="source-over";m.clearRect(0,0,sc.off2.width,sc.off2.height);m.filter="saturate(1.25)";m.drawImage(sc.off,0,0);m.filter="none";
+    const y0=(top+hh*.35)*d,y1=(top+hh*1.25)*d,gr=m.createLinearGradient(0,y0-hh*.9*d,0,y1+hh*.9*d);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.38,"rgba(0,0,0,1)");gr.addColorStop(.62,"rgba(0,0,0,1)");gr.addColorStop(1,"rgba(0,0,0,0)");
+    m.globalCompositeOperation="destination-in";m.fillStyle=gr;m.fillRect(0,0,sc.off2.width,sc.off2.height);m.globalCompositeOperation="source-over";C.drawImage(sc.off2,0,0)}
+   else C.drawImage(sc.off,0,0);C.restore();
+   const ah=P(1.1,.56,0);label(sc,"THE AUCTION: ONE PER SEARCH",ah[0]+10,ah[1]+16,pal.ink,10.5);
+   const sr=P(.95,-.06,0);label(sc,"SEARCHES ROLL IN",sr[0]+10,sr[1]-8,pal.dim,10.5);
+   label(sc,sc.step===0?"ADVERTISERS, BIDS SET BY HAND":"ADVERTISERS WITH BIDDING AGENTS",cx-hw*1.05,top+2*hh+30,sc.step?pal.acc:pal.dim,10.5);
+   label(sc,["BLOCK HEIGHT IS THE BID · THE MARKET NEVER CLOSES","AN ADVERTISER STATES A GOAL; AN AGENT BIDS","AUTO-BIDDING: BIDS ADAPT TO EVERY AUCTION"][sc.step],cx-hw*1.05,top+2*hh+50,sc.step?pal.acc:pal.dim,10.5)}
+ },
+ { // V: an atom: the ad network as a nucleus, sites and apps as electrons on 3D orbits; Xandr arrives as a second nucleus and they bond
+  init(sc){const r=sc.r=rng(17);sc.next=0;sc.rot=0;sc.grow=0;sc.x=0;sc.trips=[];
+   const unit=()=>{const z=r()*2-1,a=r()*7,s=Math.sqrt(1-z*z);return[Math.cos(a)*s,Math.sin(a)*s,z]};
+   const basis=n=>{const t=Math.abs(n[0])<.9?[1,0,0]:[0,1,0];let u=[n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]];const l=Math.hypot(...u);u=u.map(x=>x/l);const v=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];return[u,v]};
+   const shells=(nOrb,per)=>{const o=[];for(let k=0;k<nOrb;k++){const rad=.42+.58*(k/(nOrb-1))+(r()-.5)*.08,[u,v]=basis(unit()),sp=(.9+r()*.4)*.9/Math.pow(rad,1.5)*(r()<.5?1:-1);for(let j=0;j<per;j++)o.push({rad,u,v,sp,ph:j/per*6.283+r()*.4,k})}return o};
+   sc.A=shells(14,6);sc.B=shells(10,6);sc.S=Array.from({length:16},(_,i)=>({tilt:(r()-.5)*2.2,ph:i/16*6.283,sp:.7+r()*.3}));
+   const spr=(col,hi)=>{const s=document.createElement("canvas");s.width=s.height=48;const g=s.getContext("2d"),gr=g.createRadialGradient(18,16,2,24,24,22);gr.addColorStop(0,hi);gr.addColorStop(.55,col);gr.addColorStop(1,"rgba(40,10,70,.95)");g.fillStyle=gr;g.beginPath();g.arc(24,24,22,0,7);g.fill();return s};
+   sc.sA=spr("#d8c8ea","#ffffff");sc.sB=spr("#a46ad8","#f2e4ff")},
+  tick(sc){if(sc.t<sc.next)return;const r=sc.r;sc.next=sc.t+(sc.step===0?.12:.05);const n=Math.floor(sc.A.length*(.5+.5*sc.grow));const useB=sc.x>.5&&r()<.4;sc.trips.push({g:useB?1:0,i:Math.floor(r()*(useB?sc.B.length:n)),t:sc.t,out:r()<.5});if(sc.trips.length>60)sc.trips.shift()},
+  draw(sc,dt){const c=sc.ctx,pal=sc.pal,mob=sc.w<480;
+   sc.rot+=(dt||0)*.12;sc.grow+=((sc.step>=1?1:0)-sc.grow)*Math.min(1,(dt||1)*1.2);
+   if(sc.step===2)sc.x=dt?Math.min(1,sc.x+dt*.4):1;else sc.x=dt?Math.max(0,sc.x-dt*1.5):0;
+   const sm=u=>u<=0?0:u>=1?1:u*u*(3-2*u),ap=sm(sc.x),R=Math.min(sc.w*(mob?.3:.19),sc.h*.24)*(1-.18*ap),sep=R*(2.7-1.45*ap),cy=sc.h*.48,mid=sc.w*(mob?.48:.4),cA=mid-(sc.x>0?sep/2:0),cB=cA+sep,tilt=-.35,D=5,T=sc.t;
+   const pr=(p,cx,s)=>{let[x,y,z]=p;const ca=Math.cos(sc.rot),sa=Math.sin(sc.rot);[x,z]=[x*ca+z*sa,-x*sa+z*ca];const ct=Math.cos(tilt),st=Math.sin(tilt);[y,z]=[y*ct-z*st,y*st+z*ct];const f=D/(D+z);return[cx+x*s*f,cy+y*s*f,z,f]};
+   const orb=(e,tt)=>{const a=e.ph+e.sp*tt;return[e.rad*(Math.cos(a)*e.u[0]+Math.sin(a)*e.v[0]),e.rad*(Math.cos(a)*e.u[1]+Math.sin(a)*e.v[1]),e.rad*(Math.cos(a)*e.u[2]+Math.sin(a)*e.v[2])]};
+   // shared electrons trace a figure-eight around both nuclei: a lemniscate whose foci are the nuclei
+   const fig=(e,tt)=>{const a=e.ph+e.sp*tt,s=Math.sin(a),dd=1+s*s,L=(sep/R)/2*Math.SQRT2*1.18,x=L*Math.cos(a)/dd,y=L*s*Math.cos(a)/dd;return[x,y*Math.cos(e.tilt),y*Math.sin(e.tilt)]};
+   // soft shadow and electron-cloud glow
+   const glow=(x,a)=>{const g=c.createRadialGradient(x,cy,0,x,cy,R*1.15);g.addColorStop(0,`rgba(138,79,190,${.16*a})`);g.addColorStop(1,"rgba(138,79,190,0)");c.fillStyle=g;c.beginPath();c.arc(x,cy,R*1.15,0,7);c.fill()};
+   const shadow=(x,a)=>{const g=c.createRadialGradient(x,cy+R*1.35,0,x,cy+R*1.35,R);g.addColorStop(0,`rgba(59,26,92,${.14*a})`);g.addColorStop(1,"rgba(59,26,92,0)");c.fillStyle=g;c.beginPath();c.ellipse(x,cy+R*1.35,R,R*.22,0,0,7);c.fill()};
+   shadow(cA,1);glow(cA,1);if(sc.x>.01){shadow(cB,ap);glow(cB,ap)}
+   const nA=Math.floor(sc.A.length*(.5+.5*sc.grow)),items=[];
+   // faint orbit rings, one per shell
+   const ring=(e,cx,a)=>{c.strokeStyle=`rgba(138,79,190,${.13*a})`;c.lineWidth=1;c.beginPath();for(let k=0;k<=48;k++){const an=k/48*6.283,p=pr([e.rad*(Math.cos(an)*e.u[0]+Math.sin(an)*e.v[0]),e.rad*(Math.cos(an)*e.u[1]+Math.sin(an)*e.v[1]),e.rad*(Math.cos(an)*e.u[2]+Math.sin(an)*e.v[2])],cx,R);k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.stroke()};
+   sc.A.slice(0,nA).forEach((e,i)=>{if(i%6===0)ring(e,cA,1)});if(sc.x>.01)sc.B.forEach((e,i)=>{if(i%6===0)ring(e,cB,ap)});
+   const add=(fn,cx,spr,a,s)=>{const p=pr(fn(T),cx,R);items.push({z:p[2],f:()=>{for(let k=4;k>=1;k--){const q=pr(fn(T-k*.05),cx,R);c.globalAlpha=a*.12*(5-k);c.drawImage(spr,q[0]-s*.6*q[3],q[1]-s*.6*q[3],s*1.2*q[3],s*1.2*q[3])}c.globalAlpha=a;const ss=s*p[3];c.drawImage(spr,p[0]-ss,p[1]-ss,2*ss,2*ss);c.globalAlpha=1}})};
+   sc.A.slice(0,nA).forEach(e=>add(tt=>orb(e,tt),cA,sc.sA,1,3.6));
+   if(sc.x>.01)sc.B.forEach(e=>add(tt=>orb(e,tt),cB,sc.sB,Math.min(1,sc.x*4),3.8));
+   const sh=sm((sc.x-.55)/.45);if(sh>0)sc.S.forEach((e,i)=>add(tt=>fig(e,tt),(cA+cB)/2,i%2?sc.sA:sc.sB,sh,3.8));
+   const nuc=(cx,a)=>items.push({z:0,f:()=>{c.save();c.globalAlpha=a;c.shadowColor=pal.acc;c.shadowBlur=22;const s=R*.15,g=c.createRadialGradient(cx-s*.35,cy-s*.35,1,cx,cy,s);g.addColorStop(0,"#f6eaff");g.addColorStop(.5,pal.acc);g.addColorStop(1,pal.ink);c.fillStyle=g;c.beginPath();c.arc(cx,cy,s,0,7);c.fill();c.restore()}});
+   nuc(cA,1);if(sc.x>.01)nuc(cB,ap);
+   items.sort((a,b)=>b.z-a.z).forEach(o=>o.f());
+   // auctions: a flash of light between the nucleus and one electron
+   sc.trips=sc.trips.filter(tr=>{const u=(sc.t-tr.t)/.6;if(u>1)return false;const e=tr.g?sc.B[tr.i]:sc.A[tr.i];if(!e)return false;const cx=tr.g?cB:cA,q=pr(orb(e,T),cx,R);c.strokeStyle=`rgba(138,79,190,${.6*(1-u)})`;c.lineWidth=1.4;c.beginPath();c.moveTo(cx,cy);c.lineTo(q[0],q[1]);c.stroke();return true});
+   label(sc,"AD NETWORK",cA-R*.2,cy+R*.15+16,pal.ink,10.5,MONO,"right");
+   if(sc.x>.01){c.globalAlpha=ap;label(sc,"XANDR",cB+R*.2,cy+R*.15+16,pal.acc,10.5);c.globalAlpha=1}
+   label(sc,["SITES AND APPS IN ORBIT · EVERY AD SOLD BY AUCTION, NO PERSON IN THE LOOP","THE NETWORK GROWS: MULTI-YEAR DOUBLE-DIGIT GROWTH","XANDR JOINS"][sc.step],sc.w*(mob?.06:.1),cy+R*1.75/(1-.18*ap)*.95,sc.step===2?pal.acc:pal.ink,10.5)}
+ },
+ { // VI: a 3D graph of buyers and sellers. Habit pulls buyers toward the same sellers like gravity; agents break the pull and find better matches
+  init(sc){const r=sc.r=rng(29);sc.next=0;sc.trips=[];sc.rings=[];sc.g=1;sc.opt=0;sc.snap=-9;sc.prev=0;
+   sc.sellers=Array.from({length:7},()=>({p:[.6+r()*.6,-.75+r()*1.5,-.7+r()*1.4],ph:r()*7,mt:(r()-.5)*1.4}));
+   sc.people=Array.from({length:14},(_,i)=>{const hs=r()<.55?0:r()<.7?1:2;let bs=Math.floor(r()*7);if(bs===hs)bs=(bs+3)%7;const a=r()*6.283,b=r()*3.14;return{h:[-1.3+r()*.8,-.8+r()*1.6,-.8+r()*1.6],hs,bs,o:[.22*Math.cos(a)*Math.sin(b),.22*Math.cos(b),.22*Math.sin(a)*Math.sin(b)],ph:r()*7,mt:(r()-.5)*1.4}});
+   sc.edges=[];sc.people.forEach(pp=>{const seen=new Set([pp.hs]);sc.edges.push({a:pp,b:sc.sellers[pp.hs],kind:"habit",lit:-9});seen.add(pp.bs);sc.edges.push({a:pp,b:sc.sellers[pp.bs],kind:"best",lit:-9});for(let j=0;j<2;j++){const s=Math.floor(r()*7);if(seen.has(s))continue;seen.add(s);sc.edges.push({a:pp,b:sc.sellers[s],kind:"other",lit:-9})}})},
+  tick(sc){if(sc.t<sc.next)return;const r=sc.r;sc.next=sc.t+(sc.step===0?.6:.16);
+   const pool=sc.step===0?sc.edges.filter(e=>e.kind==="habit"):sc.step===1?sc.edges.filter(e=>e.kind!=="habit"):sc.edges.filter(e=>e.kind==="best"||r()<.15&&e.kind==="other");
+   if(!pool.length)return;const e=pool[Math.floor(r()*pool.length)];e.lit=sc.t;sc.trips.push({e,t:sc.t,agent:sc.step>=1,dur:sc.step===0?2.8:1.3})},
+  draw(sc,dt){const c=sc.ctx,pal=sc.pal,mob=sc.w<480,Y=pal.acc,k=Math.min(1,(dt||1)*1.4);
+   if(sc.prev===0&&sc.step>=1)sc.snap=sc.t;sc.prev=sc.step;
+   sc.g+=((sc.step===0?1:0)-sc.g)*k;sc.opt+=((sc.step===2?1:0)-sc.opt)*k;
+   const cx=sc.w*(mob?.5:.45),cy=sc.h*.5,S=Math.min(sc.w*(mob?.34:.25),sc.h*.34),D=4,yaw=.45*Math.sin(sc.t*.18),pit=-.32;
+   const pr=v=>{let[x,y,z]=v;const ca=Math.cos(yaw),sa=Math.sin(yaw);[x,z]=[x*ca+z*sa,-x*sa+z*ca];const cp=Math.cos(pit),sp=Math.sin(pit);[y,z]=[y*cp-z*sp,y*sp+z*cp];const f=D/(D+z);return[cx+x*S*f,cy+y*S*f,z,f]};
+   // habit acts like gravity: each buyer is pulled into a tight cluster around its usual seller
+   sc.people.forEach(n=>{const s=sc.sellers[n.hs].p,w=sc.g*.82,wob=.03*Math.sin(sc.t*1.3+n.ph);n.cur=[0,1,2].map(i=>n.h[i]+(s[i]+n.o[i]-.32*(i===0?1:0)-n.h[i])*w+(i===1?wob:0))});
+   const curve=(e,u)=>{const a=e.a.cur,b=e.b.p,m=[(a[0]+b[0])/2,(a[1]+b[1])/2-.24,(a[2]+b[2])/2];return[0,1,2].map(i=>(1-u)**2*a[i]+2*(1-u)*u*m[i]+u*u*b[i])};
+   const path=(e,al,col,lw)=>{if(al<=.01)return;c.beginPath();for(let i=0;i<=20;i++){const q=pr(curve(e,i/20));i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.strokeStyle=col.replace("A",al.toFixed(3));c.lineWidth=lw;c.stroke()};
+   // gravity wells under the incumbents, sized by how many buyers they hold
+   sc.sellers.forEach((s,i)=>{const n=sc.people.filter(p=>p.hs===i).length;if(!n||sc.g<.02)return;const q=pr(s.p),R=S*(.12+.05*n)*q[3],g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],R);g.addColorStop(0,`rgba(169,180,196,${.22*sc.g})`);g.addColorStop(1,"rgba(169,180,196,0)");c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],R,0,7);c.fill()});
+   sc.edges.forEach(e=>{const hot=Math.max(0,1-(sc.t-e.lit)/1.5);
+    if(e.kind==="habit")path(e,.5*sc.g,"rgba(200,205,215,A)",1.6);
+    else if(sc.step>=1){if(e.kind==="best"&&sc.opt>.01)path(e,.25+.6*sc.opt,"rgba(255,230,0,A)",1.8);else path(e,hot>0?.15+.5*hot:.08*(1-sc.g),hot>0?"rgba(255,230,0,A)":"rgba(246,245,240,A)",hot>0?1.3:1)}});
+   // the moment the pull breaks: a flash where each habit edge snaps
+   const su=(sc.t-sc.snap)/.8;if(su>=0&&su<1)sc.edges.forEach(e=>{if(e.kind!=="habit")return;const q=pr(curve(e,.5));c.strokeStyle=`rgba(255,230,0,${.9*(1-su)})`;c.lineWidth=1.4;c.beginPath();c.arc(q[0],q[1],3+su*14,0,7);c.stroke()});
+   const items=[];
+   const sphere=(q,rad,warm)=>{const g=c.createRadialGradient(q[0]-rad*.4,q[1]-rad*.45,rad*.08,q[0],q[1],rad*1.05);g.addColorStop(0,warm?"#fff6dc":"#ffffff");g.addColorStop(.5,warm?"#c9b68a":"#a9b4c4");g.addColorStop(1,"#141413");c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],rad,0,7);c.fill()};
+   const orb=v=>{const q=pr(v),R=3.2*q[3]*S/180;const g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],R*3);g.addColorStop(0,"rgba(255,255,220,1)");g.addColorStop(.3,"rgba(255,230,0,1)");g.addColorStop(1,"rgba(255,230,0,0)");c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],R*3,0,7);c.fill()};
+   const agentAt=(n,pos,rr)=>{const a=n.ph+sc.t*2.2;return[pos[0]+rr*Math.cos(a),pos[1]+rr*Math.sin(a)*Math.sin(n.mt),pos[2]+rr*Math.sin(a)*Math.cos(n.mt)]};
+   const node=(n,pos,seller)=>{const q=pr(pos);n.q=q;const rad=(seller?11:7.5)*q[3]*S/180;items.push({z:q[2],f:()=>sphere(q,rad,seller)});
+    if(sc.step>=1&&(!seller||sc.step===2)){const m=agentAt(n,pos,seller?.13:.1),mq=pr(m);items.push({z:mq[2],f:()=>orb(m)})}};
+   sc.people.forEach(n=>node(n,n.cur,false));sc.sellers.forEach(n=>node(n,n.p,true));
+   items.sort((a,b)=>b.z-a.z).forEach(o=>o.f());
+   sc.trips=sc.trips.filter(tr=>{const u=(sc.t-tr.t)/tr.dur;if(u>1){if(sc.step===2&&tr.agent)sc.rings.push({n:tr.e.a,t:sc.t});return false}const kk=u<.5?u*2:2-u*2,q=pr(curve(tr.e,kk*kk*(3-2*kk)));
+    if(tr.agent){c.fillStyle="rgba(255,230,0,.25)";c.beginPath();c.arc(q[0],q[1],6,0,7);c.fill();c.fillStyle="rgba(255,240,120,1)";c.beginPath();c.arc(q[0],q[1],2.4,0,7);c.fill()}else{c.fillStyle="rgba(246,245,240,.6)";c.beginPath();c.arc(q[0],q[1],2,0,7);c.fill()}return true});
+   sc.rings=sc.rings.filter(rg=>{const u=(sc.t-rg.t)/1.1;if(u>1||!rg.n.q)return false;const q=rg.n.q;c.strokeStyle=`rgba(255,230,0,${.9*(1-u)})`;c.lineWidth=1.6;c.beginPath();c.arc(q[0],q[1],6+u*20,0,7);c.stroke();return true});
+   const pl=pr([-.9,.88,0]),sl=pr([.9,.88,0]);
+   label(sc,"BUYERS",pl[0],pl[1]+18,pal.dim,10.5,MONO,"center");label(sc,"SELLERS",sl[0],sl[1]+18,pal.dim,10.5,MONO,"center");
+   const ly=cy+S*1.02+12,lx=sc.w*(mob?.06:.1);
+   dot(c,lx+4,ly-4,4,"#a9b4c4");label(sc,"BUYERS",lx+14,ly,pal.dim,10.5);dot(c,lx+84,ly-4,5,"#c9b68a");label(sc,"SELLERS",lx+96,ly,pal.dim,10.5);dot(c,lx+176,ly-4,3,Y);label(sc,"AGENTS",lx+186,ly,pal.dim,10.5);
+   label(sc,["HABIT PULLS EACH BUYER TOWARD THE SAME FEW SELLERS","AGENTS BREAK THE PULL AND EXPLORE","AGENTS ON BOTH SIDES FIND BETTER MATCHES · A RING IS A PURCHASE"][sc.step],lx,ly+22,sc.step?Y:pal.dim,10.5)}
+ }
+];
+const scenes=[...host.querySelectorAll(".ch")].map(sec=>{const i=+sec.dataset.i,cv=sec.querySelector("canvas");return{sec,i,cv,ctx:cv.getContext("2d"),pal:palOf(sec),step:0,t:0,flows:[],vis:false,def:SCENES[i]}});
+function size(sc){const b=sc.cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);sc.w=b.width;sc.h=b.height;sc.cv.width=Math.round(b.width*d);sc.cv.height=Math.round(b.height*d);sc.ctx.setTransform(d,0,0,d,0,0)}
+function frame(sc,dt){sc.t+=dt;sc.def.tick(sc);const c=sc.ctx;c.clearRect(0,0,sc.w,sc.h);c.textBaseline="alphabetic";sc.def.draw(sc,dt)}
+scenes.forEach(sc=>{size(sc);sc.def.init(sc);frame(sc,0)});
+scenes.forEach(sc=>new ResizeObserver(()=>{size(sc);frame(sc,0)}).observe(sc.cv));
+// settle a scene without animation: run its world forward, then draw once
+function settle(sc){for(let k=0;k<150;k++){sc.t+=1/30;sc.def.tick(sc);sc.flows=sc.flows.filter(f=>{if(sc.t-f.t0>=f.dur){f.done&&f.done();return false}return true});if(sc.def.draw&&k%10===0){}}
+ frame(sc,0)}
+let last=0;function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;scenes.forEach(sc=>{if(sc.vis)frame(sc,dt)});requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const sc=scenes.find(s=>s.sec.querySelector(".gfx")===e.target);if(sc)sc.vis=e.isIntersecting}));
+scenes.forEach(sc=>vio.observe(sc.sec.querySelector(".gfx")));
+function setStep(sc,k){if(sc.step===k)return;sc.step=k;if(reduce)settle(sc)}
+const mob=matchMedia("(max-width:899px)").matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const st=e.target.closest(".step"),sec=st.closest(".ch"),sc=scenes[+sec.dataset.i];sec.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",s===st));setStep(sc,+st.dataset.step)}),{rootMargin:mob?"-62% 0px -18% 0px":"-45% 0px -45% 0px"});
+host.querySelectorAll(".step>div").forEach(s=>io.observe(s));
+// fixed mini chart: where are we on the climb
+const mini=document.getElementById("mini");
+const miniSvg=el("svg",{viewBox:`0 ${TOP-50} ${W} ${H-TOP+10}`,width:134,height:86},mini);const cap=document.createElement("div");cap.className="cap";mini.appendChild(cap);
+let miniAt=-2;
+function setMini(i){if(i===miniAt)return;miniAt=i;if(i<0){mini.hidden=true;return}mini.hidden=false;const sc=scenes[i];mini.style.setProperty("--mini-bg",sc.pal.bg);mini.style.setProperty("--mini-ink",sc.pal.ink);
+ chart(miniSvg,{...sc.pal,under:sc.pal.bg},{focus:i,upto:i,labels:false,field:false,future:false});cap.textContent=`${CH[i].n} of VI · ${TIERS[CH[i].lt]}`}
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setMini(+e.target.dataset.i)}),{rootMargin:"-50% 0px -50% 0px"});
+scenes.forEach(sc=>io2.observe(sc.sec));
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setMini(-1)}),{rootMargin:"-50% 0px -50% 0px"});
+["top","end"].forEach(id=>io3.observe(document.getElementById(id)));document.querySelectorAll(".inter").forEach(x=>io3.observe(x));
+})();
+</script>
 </body>
 </html>

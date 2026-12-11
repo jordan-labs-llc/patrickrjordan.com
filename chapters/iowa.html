@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PC8KNJ6FE8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PC8KNJ6FE8');</script>
+<title>Gathering light · Patrick R. Jordan</title>
+<meta name="description" content="Chapter I, 1998 to 2004: genetic algorithms that shaped the light cones of gamma-ray telescopes at Iowa State.">
+<link rel="canonical" href="https://patrickrjordan.com/chapters/iowa.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gathering light · Patrick R. Jordan">
+<meta property="og:description" content="Chapter I, 1998 to 2004: genetic algorithms that shaped the light cones of gamma-ray telescopes at Iowa State.">
+<meta property="og:url" content="https://patrickrjordan.com/chapters/iowa.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: the first chapter of a monograph, a teenager in a physics lab writing software for telescopes
+   IDEA an optics plate from the 2004 paper: a light cone in section, with ray paths drawn through it
+   PICTURE a live genetic algorithm evolving a cone profile scored by ray tracing; camera face and fitness curve beside it
+   COLOUR the chapter series' white ground and black ink; the scene is the same idea at night (ink sky), Cherenkov light in the series' yellow
+   TYPE Hanken Grotesk for display, labels and data; Newsreader for narrative prose
+   LAYOUT laptop: title and lede across the top, scene full width with readout and controls in its quiet lower-left; phone: title, scene, controls, then sections in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe7);--mute:light-dark(#5d5d58,#a3a29b);--plane:light-dark(#efefeb,#242422);--plane2:light-dark(#d8d8d4,#33332f);--rule:light-dark(#c9c9c4,#3b3b38);--hi:#ffe600;--sky:#0d0d0c;--sky2:#26261f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);font:500 14px/1 "Hanken Grotesk",system-ui,sans-serif;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;height:56px}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}
+nav .home{font-weight:800;font-size:16px}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;color:var(--mute)}
+h1{font:800 clamp(36px,4.6vw,58px)/1.02 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font:800 clamp(28px,3.2vw,40px)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+h3{font:700 19px/1.25 "Hanken Grotesk",sans-serif;margin:0 0 8px}
+p{margin:0 0 1em;max-width:36em}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.when{font:700 15px/1.3 "Hanken Grotesk",sans-serif;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.when span{background:var(--plane);padding:5px 9px;border-radius:3px;font-weight:500}
+.lede{font-size:clamp(17px,1.5vw,19px);margin:0}
+.scene{position:relative;background:linear-gradient(var(--sky),var(--sky2));border-radius:4px;overflow:hidden;color:#ecebe7}
+.fig{position:relative;height:clamp(420px,52vw,620px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 13px "Hanken Grotesk",sans-serif;fill:#ecebe7;paint-order:stroke;stroke:var(--sky);stroke-width:4px}
+.hud{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);display:flex;flex-direction:column;gap:12px;font:400 14px/1.4 "Hanken Grotesk",sans-serif;max-width:300px}
+.read{display:flex;gap:20px}
+.read b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05;color:var(--hi)}
+.read small{color:#bdbcb4;font-size:13px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1 "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border:1px solid #ecebe7;background:transparent;color:#ecebe7;border-radius:3px;cursor:pointer}
+button:hover{background:#ecebe7;color:#111}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button.go{background:var(--hi);color:#111;border-color:var(--hi)}
+.note{font:500 13px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:28px}
+.step{border-top:2px solid var(--ink);padding-top:14px;font:400 15px/1.5 "Hanken Grotesk",sans-serif}
+.step svg{width:100%;height:110px;display:block;margin-bottom:12px;background:var(--plane);border-radius:3px}
+.step p{margin:0}
+.mine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;font:400 15px/1.45 "Hanken Grotesk",sans-serif;margin:0;border-top:2px solid var(--ink);padding-top:16px}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.facts .tbc{color:var(--mute)}
+.confirm{display:inline-flex;gap:8px;align-items:center;font:500 13px/1.3 "Hanken Grotesk",sans-serif;background:var(--plane);padding:6px 10px;border-radius:3px;margin-top:14px}
+.confirm::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hi);outline:1px solid var(--ink)}
+.tl .row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font:400 15px/1.45 "Hanken Grotesk",sans-serif;align-items:start}
+.tl .row b{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.tl .row.me{background:linear-gradient(90deg,var(--hi) 0 6px,transparent 6px);padding-left:18px;margin-left:-18px}
+.tl .bar{height:6px;background:var(--plane2);border-radius:3px;margin-top:6px;position:relative}
+.tl .bar i{position:absolute;top:-3px;height:12px;min-width:12px;border-radius:6px;background:var(--ink)}
+.tl .me .bar i{background:var(--hi);outline:1.5px solid var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px)}
+.big{font:800 clamp(48px,7vw,96px)/.95 "Hanken Grotesk",sans-serif;letter-spacing:-.04em}
+.coda{background:var(--ink);color:var(--bg)}
+.coda .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.coda a.btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:1px solid currentColor;padding:0 16px;border-radius:3px;font:600 15px/1 "Hanken Grotesk",sans-serif;margin:0 8px 8px 0}
+.coda a.btn:hover{background:var(--hi);color:#111;border-color:var(--hi)}
+.src{font:400 14px/1.5 "Hanken Grotesk",sans-serif;color:var(--mute);columns:2 320px;column-gap:40px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.src a{overflow-wrap:anywhere}
+@media(max-width:900px){.head,.coda .wrap,.mine,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fig{height:460px}.hud{max-width:none;right:12px}.read b{font-size:24px}.steps{grid-template-columns:minmax(0,1fr)}nav .links{gap:14px}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:28px}
+.why div{border-top:2px solid var(--ink);padding-top:14px;font:400 15px/1.5 "Hanken Grotesk",sans-serif}
+.why p{margin:0 0 8px}
+.why small{display:block;font-size:13px;color:var(--mute);border-left:3px solid var(--hi);padding-left:10px}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="#top">Patrick R. Jordan</a><div class="links"><a href="#why">Why it matters</a><a href="#how">How it works</a><a href="#mine">My part</a><a href="#field">The field</a></div></div></nav>
+
+<header class="band" id="top" style="padding-bottom:20px"><div class="wrap head">
+  <div>
+    <div class="when">Gathering light <span>Iowa State University</span><span>1998 to 2004</span></div>
+    <h1>Evolving the shape of a light cone</h1>
+  </div>
+  <p class="lede">I started in Frank Krennrich's gamma ray astronomy lab at Iowa State while still in high school, and stayed until I finished degrees in mathematics and computer engineering. As a research programmer, I used genetic algorithms to design the light cones that sit in front of every pixel of a Cherenkov telescope camera. Our 2004 design went into the VERITAS cameras.</p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="scene">
+    <div class="fig" id="fig" role="img" aria-label="Cross-section of a light cone above a photomultiplier tube. Rays of light from the mirror enter the hexagonal opening, reflect off the cone wall and reach the tube. A genetic algorithm evolves the wall shape, and the share of light reaching the tube rises."><svg id="svg"></svg></div>
+    <div class="hud">
+      <div class="read"><div><b id="rLight">–</b><small>light reaching the tube</small></div><div><b id="rBase">–</b><small>bare tube, no cone</small></div><div><b id="rGen">0</b><small>generations</small></div></div>
+      <div class="ctrls"><button class="go" id="opt">Evolve</button><button id="scr">Restart</button></div>
+    </div>
+  </div>
+  <p class="note">An illustration in two dimensions, not the original code: a population of cone profiles is scored by tracing light arriving from across the mirror, and the best profiles breed the next generation. Walls reflect 85% of the light at each bounce. Grey curves are the population; yellow is the best so far.</p>
+</div></section>
+
+<section class="band" id="why" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Why chase this light</h2>
+  <p>Very high energy gamma rays carry hundreds of billions of times the energy of visible light. Nothing hot can make them; only particles accelerated to extreme energies can. And unlike the charged cosmic rays that rain on Earth, whose paths magnetic fields scramble, gamma rays travel in straight lines. They point back to the universe's particle accelerators, and that made this young field one of the most productive in astrophysics.</p>
+  <div class="why" id="whyg"></div>
+</div></section>
+
+<section class="band" id="how" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Catching a flash that lasts a few billionths of a second</h2>
+  <p>Very high energy gamma rays never reach the ground. They hit the upper atmosphere and set off a cascade of particles moving faster than light travels in air. The cascade gives off a brief cone of blue Cherenkov light. A ground telescope with a big enough mirror and a fast enough camera can photograph it, and the shape of the image tells a gamma ray apart from the far more common cosmic rays.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="mine" style="border-top:1px solid var(--rule)"><div class="wrap mine">
+  <div>
+    <h2>My part: a cone shaped by evolution</h2>
+    <p>A camera is a honeycomb of round photomultiplier tubes, and light that falls in the gaps between them is lost. A light cone sits in front of each tube: a hexagonal mouth that tiles the camera with no gaps, narrowing to the round face of the tube, with a mirrored wall that bounces stray light inward. It also rejects light from outside the mirror, which is mostly background.</p>
+    <p>The best shape is not obvious, so I evolved it. My genetic algorithm bred populations of cone profiles, scored each by tracing simulated light through it, and kept the best. Krennrich and I published the result in 2004: a hybrid that starts as a hexagon and becomes a Winston cone at the exit. The VERITAS camera paper credits this geometry with raising light collection at the photocathodes from 55% to 75%.</p>
+    <p>It was my first taste of what became the theme of my career: using search and simulation to design something too complex to tune by hand.</p>
+  </div>
+  <div>
+    <dl class="facts" id="facts"></dl>
+  </div>
+</div></section>
+
+<section class="band" id="field" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>How the field grew</h2>
+    <p>When I joined, ground-based gamma ray astronomy was barely ten years old, with a handful of known sources. Iowa State was part of the collaboration around the Whipple 10 m telescope in Arizona, the instrument that founded the field, and in 2000 it became one of nine founding institutions of VERITAS, the four-telescope array that succeeded it.</p>
+    <p>The arrays that came online as I left, H.E.S.S., MAGIC and VERITAS, turned a handful of sources into a catalogue. The next one, the Cherenkov Telescope Array Observatory, is being built now.</p>
+    <div style="margin-top:24px"><div class="big">1 → 250+</div><p class="note" style="margin-top:6px">Very high energy gamma ray sources known: the Crab Nebula alone in 1989, more than 250 today.</p></div>
+  </div>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band coda"><div class="wrap">
+  <h2 style="margin:0">Next: the simulated market</h2>
+  <div><p>From optimizing an instrument to reasoning about other optimizers: graduate school at Michigan, building trading agents.</p><a class="btn" href="michigan.html">Next chapter</a><a class="btn" href="/">All chapters</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <h3>Sources</h3>
+  <ul class="src">
+    <li><a href="https://arxiv.org/abs/2406.15037">The development of ground-based gamma-ray astronomy: a historical overview of the pioneering experiments (2024)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/VERITAS">VERITAS: history, founding institutions and instrument</a></li>
+    <li><a href="https://inspirehep.net/files/a2444ad8fc5effd54604856c883f7fb3">Krennrich et al., Whipple-VERITAS: a status report (2004)</a></li>
+    <li><a href="https://arxiv.org/abs/0709.4517">Focal Plane Instrumentation of VERITAS (2007), which cites Jordan and Krennrich 2004 for the cone design</a></li>
+    <li><a href="https://arxiv.org/abs/1404.2734">Design and optimization of light concentrators for CTA (2014)</a></li>
+    <li><a href="https://arxiv.org/abs/2406.15037">Historical overview (above) for discoveries and dates</a>; M82: VERITAS Collaboration, Nature 462, 770 (2009); TXS 0506+056: IceCube et al., Science 361 (2018)</li>
+    <li>My own account of my role, 2026</li>
+  </ul>
+  <p class="note">© 2026 Patrick R. Jordan · Opinions are my own.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// What I know about my role; null values are still to be confirmed
+const FACTS=[["Where","Gamma ray astronomy lab, Iowa State University, Ames"],["When","1998 to 2004, from high school through my undergraduate degrees"],["Role","Research programmer"],["Worked with","Frank Krennrich, Stephan LeBohec and others"],["Telescopes","The Whipple 10 m and the VERITAS prototype"],["Method","Genetic algorithms that evolved the shape of the light cones"],["Paper","Jordan and Krennrich, The Design of Light Concentrators for a 12 m Čerenkov Telescope, 2004"],["Also","Co-author on papers on stereoscopic analysis for Cherenkov telescope arrays, and on a multi-time-scale trigger to search for sub-millisecond bursts"],["Impact","Cone geometry used in VERITAS: 4 cameras of 499 pixels each. Light collection at the photocathodes rose from 55% to 75%."]];
+$("#facts").innerHTML=FACTS.map(f=>`<dt>${f[0]}</dt><dd class="${f[1]?"":"tbc"}">${f[1]||"To confirm"}</dd>`).join("");
+
+const WHY=[["Where cosmic rays come from","For a century the sources of cosmic rays were a mystery. Gamma ray images of supernova remnants show particles being accelerated in their shock waves.","2004: H.E.S.S. resolves the shell of supernova remnant RX J1713.7-3946"],
+["Engines of distant galaxies","Supermassive black holes launch jets that glow in gamma rays. Flares lasting minutes showed the emitting regions are tiny and moving at nearly light speed.","1992: Whipple detects Markarian 421, the first gamma ray source beyond our galaxy"],
+["Cosmic rays and star birth","Galaxies forming stars furiously are full of cosmic rays, linking the life cycle of stars to particle acceleration.","2009: VERITAS detects the starburst galaxy M82 (Nature), with Iowa State researchers"],
+["The light of the whole universe","High energy gamma rays are absorbed by starlight on the way to Earth, so distant blazars measure the faint glow of every star that has ever shone.","Extragalactic background light, constrained by TeV blazar spectra"],
+["Tests of fundamental physics","Sharp flares from billions of light years away test whether light of every energy travels at the same speed, and gamma rays are a prime place to look for dark matter.","2008: MAGIC uses flares of Markarian 501 to probe the speed of light"],
+["A new astronomy of messengers","Gamma ray telescopes now follow up neutrinos and gravitational waves, joining different messengers from the same event.","2017: a neutrino from blazar TXS 0506+056, confirmed in gamma rays"]];
+$("#whyg").innerHTML=WHY.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p><small>${w[2]}</small></div>`).join("");
+const TL=[[1968,1968,"The Whipple 10 m telescope begins operating on Mount Hopkins, Arizona",0],[1983,1983,"Whipple gets an imaging camera, the start of the imaging technique",0],[1989,1989,"Whipple detects the Crab Nebula: the field's first very high energy source",0],[1998,2004,"My years in the lab at Iowa State",1],[2000,2000,"VERITAS collaboration forms; Iowa State is one of nine founding institutions",0],[2004,2004,"Our light concentrator design for a 12 m telescope is published",1],[2002,2004,"H.E.S.S. in Namibia and MAGIC in La Palma come online",0],[2007,2007,"The four-telescope VERITAS array begins science operations",0],[2012,2012,"Okumura optimizes cone profiles with Bézier curves; optimized cones become standard practice for CTA",0],[2020,2020,"VERITAS has detected 63 sources",0],[2026,2026,"More than 250 sources known; CTAO under construction",0]];
+const a=1965,b=2026,X=y=>(y-a)/(b-a)*100;
+$("#tl").innerHTML=TL.map(r=>`<div class="row ${r[3]?"me":""}"><b>${r[0]===r[1]?r[0]:r[0]+"–"+String(r[1]).slice(2)}</b><div>${r[2]}<div class="bar"><i style="left:${X(r[0])}%;width:${Math.max(0,X(r[1])-X(r[0]))}%"></i></div></div></div>`).join("");
+
+// Small step drawings
+const STEPS=[["A gamma ray hits the atmosphere","High in the atmosphere, it converts into a cascade of electrons, positrons and more gamma rays.",`<path d="M50 6 L50 40" stroke="var(--ink)" stroke-width="2"/><path d="M50 40 L38 70 M50 40 L62 70 M38 70 L30 100 M38 70 L44 100 M62 70 L56 100 M62 70 L70 100" stroke="var(--ink)" stroke-width="1.5" fill="none"/>`],
+["The cascade flashes blue","Particles outrun light in air and give off Cherenkov light: a flash a few nanoseconds long, spread over a pool on the ground.",`<path d="M50 10 L20 100 L80 100 Z" fill="var(--hi)" opacity=".55"/><path d="M50 10 L20 100 M50 10 L80 100" stroke="var(--ink)" stroke-width="1.2"/>`],
+["Mirrors gather it","A large dish of mirror facets collects the light and focuses it onto a camera of fast photomultiplier tubes.",`<path d="M15 90 Q50 60 85 90" stroke="var(--ink)" stroke-width="5" fill="none" stroke-dasharray="9 3"/><path d="M25 82 L50 25 M50 75 L50 25 M75 82 L50 25" stroke="var(--hi)" stroke-width="2"/><rect x="42" y="16" width="16" height="9" fill="var(--ink)"/>`],
+["The image is the answer","Gamma ray images are compact ellipses that point back to the source; cosmic ray images are ragged. Shape alone rejects most of the background.",`<g id="hx">${Array.from({length:30},(_, i)=>{const c=i%6,r=Math.floor(i/6);const x=22+c*11+(r%2)*5.5,y=18+r*18;return `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="var(--ink)" stroke-width=".8"/>`}).join("")}</g><ellipse cx="50" cy="54" rx="22" ry="8" transform="rotate(-30 50 54)" fill="var(--hi)" opacity=".8"/>`]];
+$("#steps").innerHTML=STEPS.map(s=>`<div class="step"><svg viewBox="0 0 100 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+
+// The scene: a genetic algorithm evolving a light cone profile, scored by 2D ray tracing
+let seed=9;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const RIN=1,ROUT=.6,LEN=1.35,K=4,REFL=.85,ANG=[-24,-18,-12,-6,0,6,12,18,24],XS=15;
+const ptsOf=gn=>{const p=[[RIN,0]];for(let k=0;k<K;k++)p.push([gn[k],LEN*(k+1)/(K+1)]);p.push([ROUT,LEN]);return p};
+function trace(gn,deg,x0,keep){const P=ptsOf(gn),segs=[];for(let i=0;i<P.length-1;i++){segs.push([P[i][0],P[i][1],P[i+1][0],P[i+1][1]]);segs.push([-P[i][0],P[i][1],-P[i+1][0],P[i+1][1]])}
+ let x=x0,y=0,a=deg*Math.PI/180,dx=Math.sin(a),dy=Math.cos(a),w=1;const path=keep?[[x,y]]:null;
+ for(let b=0;b<14;b++){let tb=Infinity,hs=null;
+  for(const sg of segs){const ex=sg[2]-sg[0],ey=sg[3]-sg[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;const t=((sg[0]-x)*ey-(sg[1]-y)*ex)/den,u=((sg[0]-x)*dy-(sg[1]-y)*dx)/den;if(t>1e-7&&u>=0&&u<=1&&t<tb){tb=t;hs=sg}}
+  const tExit=dy>0?(LEN-y)/dy:Infinity,tTop=dy<0?-y/dy:Infinity;
+  if(tExit<tb&&tExit<tTop){x+=dx*tExit;y=LEN;if(keep)path.push([x,y]);return{w:Math.abs(x)<=ROUT+1e-9?w:0,path}}
+  if(tTop<tb){x+=dx*tTop;y=0;if(keep)path.push([x,y]);return{w:0,path}}
+  if(!hs)return{w:0,path};x+=dx*tb;y+=dy*tb;if(keep)path.push([x,y]);
+  let nx=hs[3]-hs[1],ny=-(hs[2]-hs[0]);const nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;const d=dx*nx+dy*ny;dx-=2*d*nx;dy-=2*d*ny;w*=REFL}
+ return{w:0,path}}
+function fit(gn){let s=0,n=0;for(const d of ANG)for(let i=0;i<XS;i++){const x=-RIN+(i+.5)/XS*2*RIN;s+=trace(gn,d,x,false).w;n++}return s/n}
+// bare tube: only light landing on the round face counts, cone-free
+const BASE=ROUT/RIN;
+const rand=()=>Array.from({length:K},(_,k)=>{const lin=RIN+(ROUT-RIN)*(k+1)/(K+1);return Math.max(ROUT*.9,Math.min(RIN*1.02,lin+(rnd()*2-1)*.18))});
+let pop=[],gen=0,best=null,hist=[],running=false,raf=0,showA=0;
+function restart(){seed=9;pop=Array.from({length:24},()=>{const g=rand();return{g,f:fit(g)}});gen=0;hist=[];pick()}
+function pick(){pop.sort((a,b)=>b.f-a.f);best=pop[0];hist.push(best.f)}
+function evolve(){const nxt=pop.slice(0,4).map(o=>({g:o.g.slice(),f:o.f}));const tour=()=>{const a=pop[Math.floor(rnd()*pop.length)],b=pop[Math.floor(rnd()*pop.length)];return a.f>b.f?a:b};
+ while(nxt.length<pop.length){const a=tour(),b=tour();const c=a.g.map((v,i)=>rnd()<.5?v:b.g[i]);for(let i=0;i<K;i++)if(rnd()<.35)c[i]=Math.max(ROUT*.85,Math.min(RIN*1.05,c[i]+(rnd()*2-1)*.06));nxt.push({g:c,f:fit(c)})}
+ pop=nxt;gen++;pick()}
+restart();
+const fig=$("#fig"),svg=$("#svg");
+function draw(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const small=W<600;
+ const sc=Math.min(small?W*.3:W*.17,H*.27),cx=small?W*.5:W*.36,top=H*(small?.2:.16),X=v=>cx+v*sc,Y=v=>top+v*sc;
+ let o="";let s2=5;const r2=()=>(s2=s2*16807%2147483647)/2147483647;
+ for(let i=0;i<60;i++)o+=`<circle cx="${r2()*W}" cy="${r2()*H}" r="${r2()*1.1+.3}" fill="#ecebe7" opacity="${.15+r2()*.35}"/>`;
+ // population
+ for(const ind of pop.slice(1)){const P=ptsOf(ind.g);for(const sgn of[1,-1])o+=`<polyline points="${P.map(p=>X(sgn*p[0])+","+Y(p[1])).join(" ")}" fill="none" stroke="#8c8b84" stroke-width="1" opacity=".35"/>`}
+ // rays through best
+ const d=ANG[showA%ANG.length];
+ for(let i=0;i<11;i++){const x=-RIN+(i+.5)/11*2*RIN;const r=trace(best.g,d,x,true);const a=d*Math.PI/180;const pre=`M${X(x-Math.sin(a)*1.1)} ${Y(-Math.cos(a)*1.1)} L${X(x)} ${Y(0)}`;
+  o+=`<path d="${pre} ${r.path.map(p=>"L"+X(p[0])+" "+Y(p[1])).join(" ")}" fill="none" stroke="${r.w>0?"var(--hi)":"#8c8b84"}" stroke-width="${r.w>0?1.6:1}" opacity="${r.w>0?.95:.7}"/>`}
+ // best wall
+ const P=ptsOf(best.g);for(const sgn of[1,-1])o+=`<polyline points="${P.map(p=>X(sgn*p[0])+","+Y(p[1])).join(" ")}" fill="none" stroke="#ecebe7" stroke-width="4" stroke-linejoin="round"/>`;
+ // tube
+ const tw=ROUT*sc;o+=`<path d="M${X(-ROUT)} ${Y(LEN)} Q${cx} ${Y(LEN)-tw*.35} ${X(ROUT)} ${Y(LEN)} L${X(ROUT)} ${Y(LEN)+tw*1.6} Q${cx} ${Y(LEN)+tw*1.9} ${X(-ROUT)} ${Y(LEN)+tw*1.6} Z" fill="#3a3a35" stroke="#8c8b84"/><line x1="${X(-ROUT)}" x2="${X(ROUT)}" y1="${Y(LEN)}" y2="${Y(LEN)}" stroke="var(--hi)" stroke-width="3"/>`;
+ // labels
+ if(!small){o+=`<text x="${X(RIN)+14}" y="${Y(0)+4}">Hexagonal entrance</text><text x="${X(P[2][0])+14}" y="${Y(P[2][1])}">Mirrored wall</text><text x="${X(ROUT)+14}" y="${Y(LEN)+tw}">Photomultiplier tube</text><text x="${X(-RIN)-14}" y="${Y(.15)}" text-anchor="end">Light from the mirror, ${Math.abs(d)}° ${d<0?"left":d>0?"right":"head on"}</text>`}
+ // camera face inset and fitness curve
+ const iw=small?92:Math.min(220,W*.22),ix=W-iw-(small?12:28),iy=small?12:28,hr=iw/12;
+ o+=`<g transform="translate(${ix} ${iy})"><rect width="${iw}" height="${iw*.8}" fill="#0d0d0c" stroke="#55544e"/>`;
+ for(let r=0;r<6;r++)for(let c=0;c<6;c++){const x=hr*1.6+c*hr*1.75+(r%2)*hr*.87,y=hr*1.4+r*hr*1.5;if(x>iw-hr)continue;const h=Array.from({length:6},(_,k)=>{const t=Math.PI/3*k+Math.PI/6;return(x+Math.cos(t)*hr*.98)+","+(y+Math.sin(t)*hr*.98)}).join(" ");o+=`<polygon points="${h}" fill="#26261f" stroke="#8c8b84" stroke-width=".7"/><circle cx="${x}" cy="${y}" r="${hr*.6}" fill="#55544e"/>`}
+ o+=`<text x="0" y="${iw*.8+18}">Camera face: hexagons tile, tubes do not</text></g>`;
+ if(!small){const gw=iw,gh=90,gx=ix,gy=iy+iw*.8+40;const mx=Math.max(30,hist.length-1);o+=`<g transform="translate(${gx} ${gy})"><line x1="0" x2="${gw}" y1="${gh}" y2="${gh}" stroke="#55544e"/><line x1="0" x2="${gw}" y1="${gh-(BASE)*gh}" y2="${gh-(BASE)*gh}" stroke="#8c8b84" stroke-dasharray="3 4"/><polyline points="${hist.map((f,i)=>(i/mx*gw)+","+(gh-f*gh)).join(" ")}" fill="none" stroke="var(--hi)" stroke-width="2.5"/><text x="0" y="${gh+18}">Best score by generation</text></g>`}
+ svg.innerHTML=o;
+ $("#rLight").textContent=Math.round(best.f*100)+"%";$("#rBase").textContent=Math.round(BASE*100)+"%";$("#rGen").textContent=gen;
+}
+let tick=0;
+function loop(){if(running&&gen<60){evolve()}tick++;if(tick%2===0)showA++;draw();if(running&&gen<60)raf=setTimeout(loop,160);else{running=false;$("#opt").textContent="Evolve"}}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#opt").onclick=()=>{if(reduce){for(let k=0;k<60;k++)evolve();draw();return}if(running){clearTimeout(raf);running=false;$("#opt").textContent="Evolve";return}running=true;$("#opt").textContent="Pause";loop()};
+$("#scr").onclick=()=>{clearTimeout(raf);running=false;$("#opt").textContent="Evolve";restart();draw()};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+draw();
+if(!reduce){running=true;$("#opt").textContent="Pause";setTimeout(loop,600)}
+}
+</script>
+</body>
+</html>

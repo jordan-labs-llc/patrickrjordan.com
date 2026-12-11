@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PC8KNJ6FE8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PC8KNJ6FE8');</script>
+<title>The simulated market · Patrick R. Jordan</title>
+<meta name="description" content="Chapter II, 2005 to 2010: trading agents, TAC SCM and TAC Ad Auctions, and empirical game theory at Michigan.">
+<link rel="canonical" href="https://patrickrjordan.com/chapters/michigan.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The simulated market · Patrick R. Jordan">
+<meta property="og:description" content="Chapter II, 2005 to 2010: trading agents, TAC SCM and TAC Ad Auctions, and empirical game theory at Michigan.">
+<meta property="og:url" content="https://patrickrjordan.com/chapters/michigan.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and exact: one chapter of a monograph, written for a reader who wants to see the work itself
+   IDEA a figure plate from the dissertation: the empirical game being built from simulation, sample by sample
+   PICTURE a live deviation graph over every profile of a 4-player, 3-strategy game; arrows are profitable deviations, yellow marks the equilibrium; one toggle rearranges it by regret (the contour deviation graph from the thesis)
+   COLOUR white ground, black ink, concrete planes, safety yellow only for equilibrium and Patrick's own contributions; night #1a1a19
+   TYPE Hanken Grotesk for display, labels and data; Newsreader for narrative prose
+   LAYOUT laptop: title and finding across the top, the figure wide on the left with its live readout and controls on the right; phone: title, figure, controls, then sections in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe7);--mute:light-dark(#5d5d58,#a3a29b);--plane:light-dark(#efefeb,#242422);--plane2:light-dark(#d8d8d4,#33332f);--rule:light-dark(#c9c9c4,#3b3b38);--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);font:500 14px/1 "Hanken Grotesk",system-ui,sans-serif;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;height:56px}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}
+nav .home{font-weight:800;font-size:16px}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;color:var(--mute)}
+h1{font:800 clamp(36px,4.6vw,58px)/1.02 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font:800 clamp(28px,3.2vw,40px)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+h3{font:700 19px/1.25 "Hanken Grotesk",sans-serif;margin:0 0 8px}
+p{margin:0 0 1em;max-width:36em}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;padding-bottom:0}
+.when{font:700 15px/1.3 "Hanken Grotesk",sans-serif;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.when span{background:var(--plane);padding:5px 9px;border-radius:3px;font-weight:500}
+.lede{font-size:clamp(17px,1.5vw,19px);margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);background:var(--plane);border-radius:4px;padding:clamp(12px,2vw,28px)}
+.fig{position:relative;min-height:420px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--plane);stroke-width:4px}
+.panel{font:400 15px/1.45 "Hanken Grotesk",sans-serif;display:flex;flex-direction:column;gap:18px}
+.panel h3{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stats div{background:var(--bg);padding:10px 12px}
+.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stats small{color:var(--mute);font-size:13px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1 "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+button:hover{background:var(--plane2)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;border-radius:0}
+.seg button+button{border-left:1px solid var(--ink)}
+.lbl{font-weight:700;font-size:13px;color:var(--mute);margin-bottom:6px}
+.sel{background:var(--bg);border:1px solid var(--rule);padding:12px;border-radius:3px;min-height:120px}
+.sel table{width:100%;border-collapse:collapse;font-size:14px}
+.sel td,.sel th{padding:3px 0;text-align:left}
+.sel td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px/1.3 "Hanken Grotesk",sans-serif;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--ink)}
+.note{font:500 13px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute);margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.arena{border-top:2px solid var(--ink);padding-top:18px}
+.arena dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font:400 15px/1.45 "Hanken Grotesk",sans-serif;margin:16px 0 0}
+.arena dt{font-weight:700}
+.arena dd{margin:0}
+.ledger{width:100%;border-collapse:collapse;font:400 15px/1.45 "Hanken Grotesk",sans-serif}
+.ledger th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+.ledger td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger em{font-style:normal;font-weight:700}
+.ledger .v{color:var(--mute);font-size:14px}
+.ledger mark{background:var(--hi);color:#111;padding:0 4px;border-radius:2px}
+.tl{position:relative;margin-top:24px}
+.tl .row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font:400 15px/1.45 "Hanken Grotesk",sans-serif;align-items:start}
+.tl .row b{font-variant-numeric:tabular-nums;font-weight:800}
+.tl .row.me{background:linear-gradient(90deg,var(--hi) 0 6px,transparent 6px);padding-left:18px;margin-left:-18px}
+.tl .bar{height:6px;background:var(--plane2);border-radius:3px;margin-top:6px;position:relative}
+.tl .bar i{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.tl .me .bar i{background:var(--hi);outline:1.5px solid var(--ink)}
+.coda{background:var(--ink);color:var(--bg)}
+.coda .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.coda a.btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:1px solid currentColor;padding:0 16px;border-radius:3px;font:600 15px/1 "Hanken Grotesk",sans-serif;margin:0 8px 8px 0}
+.coda a.btn:hover{background:var(--hi);color:#111;border-color:var(--hi)}
+.src{font:400 14px/1.5 "Hanken Grotesk",sans-serif;color:var(--mute);columns:2 320px;column-gap:40px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.src a{overflow-wrap:anywhere}
+.confirm{display:inline-flex;gap:8px;align-items:center;font:500 13px/1.3 "Hanken Grotesk",sans-serif;background:var(--plane);padding:6px 10px;border-radius:3px}
+.confirm::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hi);outline:1px solid var(--ink)}
+@media(max-width:900px){.head,.coda .wrap{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.ledger thead{display:none}.ledger tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--rule)}.ledger td{border:0;padding:2px 0}.fig{min-height:320px}nav .links{gap:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="#top">Patrick R. Jordan</a><div class="links"><a href="#lab">The method</a><a href="#arenas">The arenas</a><a href="#work">The work</a><a href="#field">The field</a><a href="#legacy">Where it went</a></div></div></nav>
+
+<header class="band" id="top" style="padding-bottom:20px"><div class="wrap head">
+  <div>
+    <div class="when">The simulated market <span>University of Michigan</span><span>2005 to 2010</span></div>
+    <h1>Approximating games too large to solve</h1>
+  </div>
+  <p class="lede">In Michael Wellman's Strategic Reasoning Group, my colleagues and I built software agents that traded in simulated supply chains and ad auctions. The games were far too large to write down. My dissertation made it rigorous to <em>approximate</em> them instead: simulate, estimate a game, solve it, and decide what to simulate next. The same method picked the strategies that made our supply chain agent, DeepMaize, champion in 2008 and 2009.</p>
+</div></header>
+
+<section class="band" id="lab" style="padding-top:0"><div class="wrap">
+  <div class="stage">
+    <div class="fig" id="fig" role="img" aria-label="Deviation graph of a four-player, three-strategy empirical game. Circles are strategy profiles, arrows show deviations that pay, and the yellow circle is the estimated equilibrium."><svg id="svg"></svg></div>
+    <div class="panel">
+      <div>
+        <h3>An empirical game, being built</h3>
+        <p style="margin:6px 0 0;font-size:15px">Four advertisers each pick one of three bidding strategies. Every circle is one way the four could choose. The simulator returns noisy payoffs; arrows show where one player would profit by switching. Where no arrow leaves, the estimate says there is an equilibrium.</p>
+      </div>
+      <div class="stats">
+        <div><b id="sSamples">0</b><small>simulations run</small></div>
+        <div><b id="sEq">–</b><small>estimated equilibrium</small></div>
+        <div><b id="sErr">–</b><small>worst payoff error</small></div>
+        <div><b id="sTrue">–</b><small>matches the true game</small></div>
+      </div>
+      <div>
+        <div class="lbl">Simulator</div>
+        <div class="ctrls"><button id="play" aria-pressed="false">Run</button><button id="step">Step 10</button><button id="reset">Reset</button></div>
+      </div>
+      <div>
+        <div class="lbl">Where to spend simulations</div>
+        <div class="seg" role="group" aria-label="Sampling policy"><button id="pU" aria-pressed="true">Evenly</button><button id="pG" aria-pressed="false">Near equilibrium</button></div>
+      </div>
+      <div>
+        <div class="lbl">Layout</div>
+        <div class="seg" role="group" aria-label="Layout"><button id="lS" aria-pressed="true">Simplex</button><button id="lC" aria-pressed="false">By regret</button></div>
+      </div>
+      <div class="sel" id="sel" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="key" style="margin-top:12px"><span><i style="background:var(--hi)"></i>Estimated equilibrium</span><span><i style="background:var(--bg)"></i>Low regret</span><span><i style="background:var(--plane2)"></i>High regret</span><span>Arrow width: how much the switch pays</span></div>
+  <p class="note">A toy game for illustration, with payoffs invented to behave like congestion among similar bidders. The two switches are ideas from the dissertation: choosing which profiles to simulate under a budget, and the contour deviation graph, which stacks profiles by regret.</p>
+</div></section>
+
+<section class="band" id="arenas" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Two arenas, one question</h2>
+  <p>The Trading Agent Competition posed market games as open challenges to the research community. Teams from around the world built agents, and the tournaments produced exactly the kind of evidence an empirical game needs.</p>
+  <div class="two" style="margin-top:28px">
+    <div class="arena">
+      <h3>Supply chain management</h3>
+      <p>Agents play PC manufacturers: buying components from suppliers, assembling, and bidding for customer orders, all under uncertainty about what rivals will do.</p>
+      <dl><dt>2006</dt><dd>An agent controlled by value-based decomposition (ACM EC); market efficiency and the bullwhip effect across tournaments</dd><dt>2007</dt><dd>Forecasting market prices; an empirical game-theoretic analysis of the whole game (AAMAS)</dd><dt>2007 to 2008</dt><dd>On the DeepMaize team, we chose each year's agent from dozens of candidate strategies by empirical game analysis. Early-game procurement proved the most critical part of agent design.</dd><dt>Record</dt><dd>Our team placed in the top four every year, and first every year I was team lead</dd><dt>2008</dt><dd>DeepMaize wins the TAC/SCM tournament</dd><dt>2009</dt><dd>An unaltered DeepMaize 08 wins again, by $0.34M on average over TacTex</dd></dl>
+    </div>
+    <div class="arena">
+      <h3>Ad auctions, designed from scratch</h3>
+      <p>With Wellman, I designed a new game that captures the strategic core of sponsored search, years before I worked on real advertising products.</p>
+      <dl><dt>Game</dt><dd>8 advertisers run a simulated 2-month campaign: 16 query types, a keyword auction for each every day, limited sales capacity and limited information</dd><dt>Build</dt><dd>I architected the game server and led a development team of three graduate students and five undergraduates</dd><dt>2009</dt><dd>15 teams enter the first tournament, with finals at IJCAI in July</dd><dt>Finding</dt><dd>The winners controlled spend by focusing on high-value queries</dd><dt>Design</dt><dd>Reserve scores matter most: with an optimal reserve, three advertisers earned the publisher more than eight with none. Bid smoothing can hurt revenue once reserves are set well.</dd><dt>2010</dt><dd>Strategy and mechanism lessons from the first tournament (ACM EC)</dd></dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="work" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>What the dissertation added</h2>
+  <p>Each of my papers answered a practical question about approximating a game. A 2024 survey of the field still credits several of them by name.</p>
+  <div style="overflow-x:auto"><table class="ledger">
+    <thead><tr><th>Year</th><th>The question</th><th>The contribution</th></tr></thead>
+    <tbody id="ledger"></tbody>
+  </table></div>
+  <p class="note">Highlighted items are cited in Wellman et al., <em>Empirical Game-Theoretic Analysis: A Survey</em> (2024). Open source from this era is still on GitHub: egat (Empirical Game Analysis Toolkit), tac-aa, tasim and tac-dfa.</p>
+</div></section>
+
+<section class="band" id="field" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>How the field grew</h2>
+      <p>Empirical game-theoretic analysis began as a way to study trading agents. Within a decade it became how large AI labs evaluate agents that learn by playing each other. In 2017, DeepMind's Policy-Space Response Oracles framework "spurred a significant expansion of interest" in it, and strategy exploration, the problem our 2010 paper named, became the central question of that line of research.</p>
+      <p>My 2026 keynote on agentic commerce cites that 2010 paper. The method I helped build in a simulated market is the one I now apply to real ones.</p>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</div></section>
+
+<section class="band" id="legacy" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>Where the ideas went</h2>
+      <p>In 2017, DeepMind recast the empirical game loop for deep reinforcement learning as Policy-Space Response Oracles: train a new policy as a best response, add it to the game, solve, repeat. The deciding question in every variant since is which strategies to add next. The 2024 PSRO survey traces that question to our 2010 paper, and in 2022 the MRCP regret we introduced was proposed as the yardstick for comparing exploration methods.</p>
+      <p>Three ideas from these years run through everything since, including the agents I build now: approximate the game you cannot solve, rank strategies by how they fare against rational opponents rather than by tournament luck, and spend the simulation budget where it changes the answer.</p>
+    </div>
+    <div class="tl" id="leg"></div>
+  </div>
+  <p class="note">Lines of work that the 2024 PSRO survey connects to PSRO and to the strategy exploration problem. Influence is through the shared framework, not a claim that each cites my work.</p>
+</div></section>
+
+<section class="band coda"><div class="wrap">
+  <h2 style="margin:0">Next: from simulated markets to real ones</h2>
+  <div><p>After the PhD, the same questions moved to auctions with real advertisers and real money.</p><a class="btn" href="yahoo.html">Next chapter</a><a class="btn" href="iowa.html">Previous chapter</a><a class="btn" href="/">All chapters</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <h3>Sources</h3>
+  <ul class="src">
+    <li>Jordan, P. R. Practical Strategic Reasoning with Applications in Market Games. PhD dissertation, University of Michigan, 2010. Committee: Wellman (chair), MacKie-Mason, Singh Baveja, Sami, Parkes.</li>
+    <li><a href="https://arxiv.org/abs/2403.04018">Wellman, Tuyls, Greenwald: Empirical Game-Theoretic Analysis, A Survey (2024)</a></li>
+    <li><a href="https://www.csauthors.net/patrick-r-jordan">Publication list, 2006 to 2012</a></li>
+    <li><a href="https://researchr.org/publication/JordanWB10">Strategy and mechanism lessons from the first ad auctions TAC (EC 2010)</a></li>
+    <li><a href="https://www.cs.utexas.edu/~TacTex/tacaa.html">TAC Ad Auctions game rules (UT Austin TacTex)</a></li>
+    <li><a href="https://arxiv.org/abs/2403.02227">Bighashdel et al., Policy Space Response Oracles: A Survey (IJCAI 2024)</a></li>
+  </ul>
+  <p class="note">© 2026 Patrick R. Jordan · Opinions are my own.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// Ledger: Patrick's papers 2006 to 2010 and what each added
+const LEDGER=[
+ ["2006","How should a supply chain agent decide?","<em>Value-based decomposition</em> for controlling a TAC SCM agent, with Kiekintveld, Miller and Wellman. ACM EC.",0],
+ ["2007","How do we get precise payoffs from noisy simulations?","<em>Control variates</em> that reduce the variance of TAC/SCM payoff estimates, extended in the dissertation to a family of methods.",0],
+ ["2007","Which strategies hold up against everyone else?","<em>NE-regret</em> as a way to rank strategies in an empirical game of TAC SCM. AAMAS.",1],
+ ["2008","Which profiles should we simulate?","<em>The revealed payoff model</em> and a search for approximate equilibria that maximises information gained per simulation, with Vorobeychik. AAMAS.",1],
+ ["2009","Which game model should we trust?","<em>Cross-validation</em> to choose among models built from the same data: generalisation risk minimisation. AAMAS.",1],
+ ["2009","What would a good ad auction game look like?","<em>The TAC Ad Auctions game</em>, designed for the Trading Agent Competition.",0],
+ ["2010","Which new strategies are worth adding?","<em>Strategy exploration</em>: with Schvartzman and Wellman, named the problem and introduced minimum-regret constrained profiles (MRCP), plus a policy that reaches approximately closed strategy sets in fewer steps. AAMAS.",1],
+ ["2010","Do competitions rank agents the way researchers need?","<em>NE-response ranking</em>, applied to the 2009 Computer Poker Competition, showing where bankroll rankings misalign entrants' incentives with research goals.",0],
+ ["2010","Where do the hard parts of a game live?","<em>Approximate formations</em>: algorithms that find closed subsets of strategies. AAAI.",0],
+ ["2010","How do we see an empirical game?","<em>The contour deviation graph</em>, a picture of a game organised by regret (dissertation, chapter 3). Shown above.",1]
+];
+$("#ledger").innerHTML=LEDGER.map(r=>`<tr><td>${r[0]}</td><td class="v">${r[1]}</td><td>${r[3]?"<mark>Cited in 2024 survey</mark> ":""}${r[2]}</td></tr>`).join("");
+
+// Downstream lines of work
+const LEG=[[2010,"Strategy exploration named; MRCP introduced (Jordan, Schvartzman and Wellman)",1],[2017,"PSRO: deep reinforcement learning as the oracle in the empirical game loop (Lanctot et al., NeurIPS)",0],[2019,"AlphaStar reaches Grandmaster in StarCraft II with a league of agents, PSRO-inspired (Vinyals et al., Nature)",0],[2019,"α-Rank and rectified Nash: new ways to rank and grow populations of agents",0],[2020,"Pipeline PSRO scales the loop to Barrage Stratego",0],[2021,"Joint PSRO extends it to correlated equilibria; diversity-driven PSRO",0],[2022,"MRCP regret proposed as the standard for evaluating strategy exploration (Wang, Ma and Wellman, AAMAS)",1],[2023,"Applications widen: security games, sequential auctions, chess, red teaming of language models",0]];
+$("#leg").innerHTML=LEG.map(r=>`<div class="row ${r[2]?"me":""}"><b>${r[0]}</b><div>${r[1]}</div></div>`).join("");
+// Field timeline
+const TL=[[2000,"The idea of an empirical game, defined by a restricted strategy set, first appears (Armantier et al.)",0],[2002,"Walsh et al. argue for equilibrium analysis of games built from simulation",0],[2003,"Wellman's group at Michigan begins a sustained research programme",0],[2006,"Wellman names the approach empirical game-theoretic analysis",0],[2006,"My papers on supply chain agents, then regret, sampling, model selection, exploration and formations, through 2010",1],[2017,"DeepMind's PSRO puts strategy exploration at the centre of multi-agent learning",0],[2019,"EGTA is used to study learned agents in Go, Capture the Flag and StarCraft; α-Rank ranks agents",0],[2024,"Wellman, Tuyls and Greenwald publish a survey of the field",0]];
+const t0=2000,t1=2024;
+$("#tl").innerHTML=TL.map(r=>`<div class="row ${r[2]?"me":""}"><b>${r[0]}</b><div>${r[1]}<div class="bar"><i style="left:${(r[0]-t0)/(t1-t0)*100}%"></i></div></div></div>`).join("");
+
+// The empirical game: 4 symmetric players, 3 strategies, congestion-style payoffs
+const N=4,S=["Aggressive","ROI target","Budget pacer"],SH=["Agg","ROI","Pace"];
+const A=[10,8,6],B=[3,1.6,1];
+const truth=(s,n)=>A[s]-B[s]*n[s];
+const P=[];for(let a=N;a>=0;a--)for(let b=N-a;b>=0;b--)P.push([a,b,N-a-b]);
+const key=n=>n.join("");const idx={};P.forEach((n,i)=>idx[key(n)]=i);
+const EDGES=[];P.forEach((n,i)=>{for(let s=0;s<3;s++)if(n[s])for(let t=0;t<3;t++)if(t!==s){const m=n.slice();m[s]--;m[t]++;EDGES.push([i,idx[key(m)],s,t])}});
+let seed=42;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
+const SD=2.6;
+let st,policy="U",layout="S",selected=null,running=false,timer=0;
+function reset(){seed=42;st=P.map(()=>({k:0,sum:[0,0,0]}));total=0;for(let r=0;r<3;r++)P.forEach((_,i)=>sample(i));}
+let total=0;
+function sample(i){const n=P[i],c=st[i];c.k++;total++;for(let s=0;s<3;s++)if(n[s])c.sum[s]+=truth(s,n)+gauss()*SD}
+const est=(i,s)=>st[i].k?st[i].sum[s]/st[i].k:0;
+function regret(i,f){const n=P[i];let r=-Infinity;for(let s=0;s<3;s++)if(n[s])for(let t=0;t<3;t++)if(t!==s){const m=n.slice();m[s]--;m[t]++;r=Math.max(r,f(idx[key(m)],t)-f(i,s))}return r}
+const estR=i=>regret(i,est),trueR=i=>regret(i,(j,s)=>truth(s,P[j]));
+function pick(){
+ if(policy==="G"&&rnd()<.75){const ord=P.map((_,i)=>i).sort((a,b)=>estR(a)-estR(b)).slice(0,4);return ord.reduce((a,b)=>st[b].k<st[a].k?b:a)}
+ return P.map((_,i)=>i).reduce((a,b)=>st[b].k<st[a].k?b:a)}
+const fmt=n=>n.map((c,s)=>c?`${c} ${SH[s]}`:"").filter(Boolean).join(", ");
+
+const svg=$("#svg"),fig=$("#fig");let pos=P.map(()=>({x:0,y:0})),target=pos;
+function layoutPts(W,H){
+ const small=W<460,m=small?30:46;
+ if(layout==="S"){const side=Math.min(W-m*2,(H-m*2-20)/0.866),ox=(W-side)/2,oy=(H+side*.866)/2;
+  const C=[[ox+side/2,oy-side*.866],[ox,oy],[ox+side,oy]];
+  return P.map(n=>({x:(n[0]*C[0][0]+n[1]*C[1][0]+n[2]*C[2][0])/N,y:(n[0]*C[0][1]+n[1]*C[1][1]+n[2]*C[2][1])/N}))}
+ const R=P.map((_,i)=>Math.max(0,estR(i))),mx=Math.max(...R,1),lv=R.map(r=>Math.round(r/mx*5));
+ const rows={};lv.forEach((l,i)=>(rows[l]=rows[l]||[]).push(i));const out=[];
+ Object.keys(rows).forEach(l=>{const ids=rows[l].sort((a,b)=>P[b][0]-P[a][0]||P[b][1]-P[a][1]);ids.forEach((i,k)=>{out[i]={x:m+(W-m*2)*(k+.5)/ids.length,y:m+10+(H-m*2-20)*(+l/5)}})});
+ return out}
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+ target=layoutPts(W,H);pos=pos.map((p,i)=>p.x?p:target[i]);
+ const r=W<460?11:16;let eq=[];P.forEach((_,i)=>{if(estR(i)<=0)eq.push(i)});
+ let out=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+ if(layout==="C"){for(let l=0;l<=5;l++){const y=(W<460?30:46)+10+(H-(W<460?60:92)-20)*l/5;out+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-dasharray="2 4"/>`}
+  out+=`<text x="4" y="18" style="font-weight:500">Regret 0</text><text x="4" y="${H-6}" style="font-weight:500">Highest regret</text>`}
+ for(const [i,j,s,t] of EDGES){const g=est(j,t)-est(i,s);if(g<=0)continue;const a=pos[i],b=pos[j],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<2*r+6)continue;const ux=dx/L,uy=dy/L;
+  out+=`<line x1="${a.x+ux*(r+2)}" y1="${a.y+uy*(r+2)}" x2="${b.x-ux*(r+5)}" y2="${b.y-uy*(r+5)}" stroke="var(--ink)" style="color:var(--ink)" stroke-opacity=".75" stroke-width="${Math.min(5,.6+g*.55).toFixed(2)}" marker-end="url(#ah)"/>`}
+ const R=P.map((_,i)=>Math.max(0,estR(i))),mx=Math.max(...R,1);
+ P.forEach((n,i)=>{const p=pos[i],isEq=eq.includes(i),shade=R[i]/mx;
+  out+=`<g data-i="${i}" style="cursor:pointer" tabindex="0" role="button" aria-label="Profile ${fmt(n)}"><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${isEq?"var(--hi)":`color-mix(in srgb,var(--plane2) ${Math.round(shade*100)}%,var(--bg))`}" stroke="var(--ink)" stroke-width="${selected===i?3:1.3}"/></g>`});
+ if(layout==="S"&&W>=360){const c=[P.findIndex(n=>n[0]===N),P.findIndex(n=>n[1]===N),P.findIndex(n=>n[2]===N)];
+  out+=`<text x="${pos[c[0]].x}" y="${pos[c[0]].y-r-10}" text-anchor="middle">All ${S[0].toLowerCase()}</text><text x="${pos[c[1]].x-r}" y="${pos[c[1]].y+r+20}" text-anchor="start">All ${S[1]}</text><text x="${pos[c[2]].x+r}" y="${pos[c[2]].y+r+20}" text-anchor="end">All ${S[2].toLowerCase()}</text>`}
+ svg.innerHTML=out;
+ // readouts
+ $("#sSamples").textContent=total.toLocaleString();
+ $("#sEq").textContent=eq.length?eq.map(i=>P[i].join("·")).join(" / "):"none yet";
+ let err=0;P.forEach((n,i)=>{for(let s=0;s<3;s++)if(n[s])err=Math.max(err,Math.abs(est(i,s)-truth(s,n)))});$("#sErr").textContent=err.toFixed(1);
+ const tq=P.map((_,i)=>i).filter(i=>trueR(i)<=0);$("#sTrue").textContent=eq.length&&eq.length===tq.length&&eq.every(i=>tq.includes(i))?"Yes":"Not yet";
+ showSel();
+}
+function showSel(){
+ const i=selected??P.findIndex((_,j)=>estR(j)<=0);const box=$("#sel");
+ if(i<0){box.innerHTML='<div class="lbl">Profile</div>Select a circle to see its estimated payoffs.';return}
+ const n=P[i];
+ box.innerHTML=`<div class="lbl">Profile ${n.join("·")}: ${fmt(n)}</div><table><tr><th>Strategy</th><th style="text-align:right">Estimate</th><th style="text-align:right">True</th></tr>${n.map((c,s)=>c?`<tr><td>${S[s]}</td><td class="n">${est(i,s).toFixed(2)}</td><td class="n">${truth(s,n).toFixed(2)}</td></tr>`:"").join("")}</table><div class="note" style="margin-top:6px">${st[i].k} simulations · estimated regret ${Math.max(0,estR(i)).toFixed(2)}</div>`;
+}
+let anim=0;
+function animate(){const W=fig.clientWidth,H=fig.clientHeight;target=layoutPts(W,H);let moving=false;pos=pos.map((p,i)=>{const t=target[i],nx=p.x+(t.x-p.x)*.18,ny=p.y+(t.y-p.y)*.18;if(Math.abs(t.x-nx)>.5||Math.abs(t.y-ny)>.5)moving=true;return{x:nx,y:ny}});draw();if(moving)anim=requestAnimationFrame(animate);else{pos=target;draw()}}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function relayout(){cancelAnimationFrame(anim);if(reduce){pos=layoutPts(fig.clientWidth,fig.clientHeight);draw()}else animate()}
+function run(k){for(let q=0;q<k;q++)sample(pick());if(layout==="C")relayout();else draw()}
+function setRun(on){running=on;$("#play").setAttribute("aria-pressed",on);$("#play").textContent=on?"Pause":"Run";clearInterval(timer);if(on)timer=setInterval(()=>{run(3);if(total>1500)setRun(false)},180)}
+$("#play").onclick=()=>setRun(!running);
+$("#step").onclick=()=>run(10);
+$("#reset").onclick=()=>{setRun(false);reset();selected=null;relayout()};
+const seg=(a,b,fn)=>{a.onclick=()=>{a.setAttribute("aria-pressed","true");b.setAttribute("aria-pressed","false");fn()}};
+seg($("#pU"),$("#pG"),()=>policy="U");seg($("#pG"),$("#pU"),()=>policy="G");
+seg($("#lS"),$("#lC"),()=>{layout="S";relayout()});seg($("#lC"),$("#lS"),()=>{layout="C";relayout()});
+svg.addEventListener("click",e=>{const g=e.target.closest("g[data-i]");if(g){selected=+g.dataset.i;draw()}});
+svg.addEventListener("keydown",e=>{const g=e.target.closest("g[data-i]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();selected=+g.dataset.i;draw()}});
+reset();
+const ro=new ResizeObserver(()=>{pos=layoutPts(fig.clientWidth,fig.clientHeight);draw()});ro.observe(fig);
+if(!reduce)setRun(true);
+}
+</script>
+</body>
+</html>
